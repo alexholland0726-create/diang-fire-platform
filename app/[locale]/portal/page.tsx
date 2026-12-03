@@ -8,6 +8,7 @@ import {
   type LucideIcon
 } from "lucide-react";
 import { BrandLogo } from "@/components/brand-logo";
+import { SiteFooter } from "@/components/site-footer";
 import type { Locale } from "@/lib/site";
 
 export default function PortalPage({ params }: { params: { locale: Locale } }) {
@@ -57,6 +58,7 @@ export default function PortalPage({ params }: { params: { locale: Locale } }) {
           ))}
         </div>
       </section>
+      <SiteFooter locale={params.locale} />
     </main>
   );
 }

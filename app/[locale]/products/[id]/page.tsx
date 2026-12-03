@@ -2,6 +2,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft, ArrowRight, CheckCircle2, FileText, ShieldCheck } from "lucide-react";
 import { BrandLogo } from "@/components/brand-logo";
+import { SiteFooter } from "@/components/site-footer";
 import { getProduct } from "@/lib/db";
 import { type Locale } from "@/lib/site";
 
@@ -46,7 +47,7 @@ export default function ProductDetailPage({ params }: { params: { locale: Locale
           </Link>
           <Link
             href={`/${locale}/products`}
-            className="inline-flex h-10 items-center gap-2 rounded-md border border-ink/10 px-4 text-sm font-semibold text-ink hover:border-gold hover:text-gold"
+            className="inline-flex h-11 items-center gap-2 rounded-md border border-ink/10 px-4 text-sm font-semibold text-ink hover:border-gold hover:text-gold"
           >
             <ArrowLeft className="h-4 w-4" />
             {isZh ? "产品中心" : "Products"}
@@ -54,20 +55,22 @@ export default function ProductDetailPage({ params }: { params: { locale: Locale
         </div>
       </header>
 
-      <section className="bg-mist px-5 py-10 md:py-14">
+      <section className="bg-mist px-5 py-8 md:py-14">
         <div className="mx-auto grid max-w-7xl gap-8 lg:grid-cols-[1.05fr_0.95fr] lg:items-center">
           <div>
-            <Link
-              href={`/${locale}/products`}
-              className="inline-flex items-center gap-2 text-sm font-semibold text-steel hover:text-gold"
-            >
-              <ArrowLeft className="h-4 w-4" />
-              {isZh ? "返回产品列表" : "Back to products"}
-            </Link>
-            <div className="mt-8 inline-flex rounded-md bg-ink px-3 py-2 text-sm font-semibold text-gold">
+            <div className="mb-6">
+              <Link
+                href={`/${locale}/products`}
+                className="inline-flex items-center gap-2 text-sm font-semibold text-steel hover:text-gold"
+              >
+                <ArrowLeft className="h-4 w-4" />
+                {isZh ? "返回产品列表" : "Back to products"}
+              </Link>
+            </div>
+            <div className="inline-flex rounded-md bg-ink px-3 py-2 text-sm font-semibold text-gold">
               {isZh ? product.categoryNameZh : product.categoryNameEn}
             </div>
-            <h1 className="mt-5 max-w-3xl text-4xl font-semibold leading-tight text-ink md:text-5xl">
+            <h1 className="mt-5 max-w-3xl text-balance text-[28px] font-semibold leading-snug text-ink sm:text-4xl sm:leading-tight md:text-5xl">
               {name}
             </h1>
             {summary ? <p className="mt-5 max-w-2xl leading-8 text-steel">{summary}</p> : null}
@@ -87,7 +90,7 @@ export default function ProductDetailPage({ params }: { params: { locale: Locale
               </Link>
             </div>
           </div>
-          <div className="overflow-hidden rounded-md border border-ink/10 bg-ink shadow-soft">
+          <div className="overflow-hidden rounded-md border border-ink/10 bg-mist shadow-soft">
             <div
               className="aspect-[4/3] bg-cover bg-center"
               style={{ backgroundImage: `url(${heroImage})` }}
@@ -107,9 +110,9 @@ export default function ProductDetailPage({ params }: { params: { locale: Locale
         </div>
       </section>
 
-      <section className="px-5 py-12 md:py-16">
+      <section className="px-5 py-10 md:py-16">
         <div className="mx-auto grid max-w-7xl gap-6 lg:grid-cols-[1fr_360px]">
-          <article className="rounded-md border border-ink/10 bg-white p-6 shadow-soft md:p-8">
+          <article className="rounded-md border border-ink/10 bg-white p-5 shadow-soft md:p-8">
             <div className="flex items-center gap-2 text-sm font-semibold uppercase tracking-[0.16em] text-gold">
               <FileText className="h-4 w-4" />
               {isZh ? "产品说明" : "Product Details"}
@@ -135,7 +138,7 @@ export default function ProductDetailPage({ params }: { params: { locale: Locale
             )}
           </article>
 
-          <aside className="rounded-md bg-ink p-6 text-white shadow-soft">
+          <aside className="rounded-md bg-ink p-5 text-white shadow-soft md:p-6">
             <ShieldCheck className="h-8 w-8 text-gold" />
             <h2 className="mt-5 text-2xl font-semibold">
               {isZh ? "采购咨询提示" : "Sourcing Notes"}
@@ -148,6 +151,7 @@ export default function ProductDetailPage({ params }: { params: { locale: Locale
           </aside>
         </div>
       </section>
+      <SiteFooter locale={locale} />
     </main>
   );
 }

@@ -2,6 +2,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft, ArrowRight, FileText } from "lucide-react";
 import { BrandLogo } from "@/components/brand-logo";
+import { SiteFooter } from "@/components/site-footer";
 import { getProductCategoryLinks, insightItems } from "@/lib/routes";
 import { type Locale } from "@/lib/site";
 
@@ -29,7 +30,7 @@ export default function InsightDetailPage({ params }: { params: { locale: Locale
       <section className="bg-ink px-5 py-14 text-white">
         <div className="mx-auto max-w-7xl">
           <div className="text-sm font-semibold uppercase tracking-[0.18em] text-gold">{isZh ? "知识库详情" : "Insight Detail"}</div>
-          <h1 className="mt-4 max-w-3xl text-4xl font-semibold md:text-5xl">{title}</h1>
+          <h1 className="mt-4 max-w-3xl text-balance text-[28px] font-semibold leading-snug sm:text-4xl md:text-5xl">{title}</h1>
           <p className="mt-5 max-w-2xl leading-8 text-white/70">{isZh ? item.descZh : item.descEn}</p>
         </div>
       </section>
@@ -53,6 +54,7 @@ export default function InsightDetailPage({ params }: { params: { locale: Locale
           </aside>
         </div>
       </section>
+      <SiteFooter locale={locale} />
     </main>
   );
 }

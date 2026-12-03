@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { Mail, MapPin, Phone, Plus } from "lucide-react";
 import { BrandLogo } from "@/components/brand-logo";
+import { SiteFooter } from "@/components/site-footer";
 import { InquiryForm } from "@/components/inquiry-form";
 import { productCategories, site, type Locale } from "@/lib/site";
 
@@ -82,6 +83,7 @@ export default function InquiryPage({
           </section>
         </aside>
       </section>
+      <SiteFooter locale={params.locale} />
     </main>
   );
 }

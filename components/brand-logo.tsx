@@ -18,6 +18,7 @@ export function BrandLogo({ compact = false, inverse = false }: BrandLogoProps) 
         <img
           src="/brand/da-icon-white.png"
           alt="DA"
+          loading="eager"
           className="h-full w-full object-contain"
         />
       </div>

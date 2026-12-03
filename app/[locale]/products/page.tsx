@@ -1,6 +1,8 @@
 import Link from "next/link";
+import { redirect } from "next/navigation";
 import { ArrowRight, Boxes, Globe2, Search, ShieldCheck } from "lucide-react";
 import { BrandLogo } from "@/components/brand-logo";
+import { SiteFooter } from "@/components/site-footer";
 import { listCategories, listProducts } from "@/lib/db";
 import { productCategories, type Locale } from "@/lib/site";
 
@@ -19,7 +21,6 @@ const categoryVisuals: Record<string, string> = {
   "fire-emergency-equipment": "/site-images/respiratory-scba-cylinder.jpg",
   firewear: "/site-images/firewear-firefighter-portrait.jpg",
   extinguishing: "/site-images/extinguishing-water-foam.jpg",
-  "emergency-lighting": "/site-images/emergency-lighting-flashlight.jpg",
   "industrial-safety": "/site-images/industrial-respirator-team.jpg"
 };
 
@@ -106,6 +107,13 @@ export default function ProductsPage({
       : categoryCards.filter((category) => category.key === activeCategory);
   const shownProductCount = shownCategories.reduce((total, category) => total + category.products.length, 0);
 
+  // P0-06: a removed or unknown category (for example the delisted empty
+  // emergency-lighting category) goes back to the product centre instead
+  // of rendering an empty page.
+  if (activeCategory !== "all" && shownCategories.length === 0) {
+    redirect(`/${locale}/products`);
+  }
+
   return (
     <main className="min-h-screen bg-mist">
       <header className="sticky top-0 z-40 border-b border-ink/10 bg-white/95 backdrop-blur">
@@ -131,7 +139,7 @@ export default function ProductsPage({
         </div>
       </header>
 
-      <section className="group relative overflow-hidden px-5 py-12 text-white md:py-16">
+      <section className="group relative overflow-hidden px-5 py-10 text-white md:py-16">
         <div
           className="absolute inset-0 bg-cover bg-center transition duration-700 ease-out group-hover:scale-105"
           style={{ backgroundImage: `url(${visibleProducts[0]?.imageUrl || fallbackImage})` }}
@@ -148,7 +156,7 @@ export default function ProductsPage({
                 <Boxes className="h-4 w-4" />
                 {isZh ? "产品中心" : "Products"}
               </div>
-              <h1 className="mt-5 max-w-3xl text-4xl font-semibold leading-tight md:text-5xl">
+              <h1 className="mt-5 max-w-3xl text-balance text-[28px] font-semibold leading-snug sm:text-4xl sm:leading-tight md:text-5xl">
                 {isZh ? "消防救援装备与工业安全产品" : "Fire Rescue and Industrial Safety Products"}
               </h1>
               <p className="mt-5 max-w-2xl leading-8 text-white/70">
@@ -179,10 +187,10 @@ export default function ProductsPage({
                 <Search className="h-4 w-4 text-gold" />
                 {isZh ? "产品分类" : "Categories"}
               </div>
-              <div className="space-y-2">
+              <div className="grid grid-cols-2 gap-2 lg:block lg:space-y-2">
                 <Link
                   href={categoryHref("all")}
-                  className={`flex items-center justify-between rounded-md px-3 py-3 text-sm font-semibold ${
+                  className={`flex min-w-0 items-center justify-between gap-2 rounded-md px-3 py-2.5 text-sm font-semibold ${
                     activeCategory === "all" ? "bg-ink text-white" : "text-ink hover:bg-mist"
                   }`}
                 >
@@ -193,12 +201,12 @@ export default function ProductsPage({
                   <Link
                     key={category.key}
                     href={categoryHref(category.key)}
-                    className={`flex items-center justify-between rounded-md px-3 py-3 text-sm font-semibold ${
+                    className={`flex min-w-0 items-center justify-between gap-2 rounded-md px-3 py-2.5 text-sm font-semibold ${
                       activeCategory === category.key ? "bg-ink text-white" : "text-ink hover:bg-mist"
                     }`}
                   >
-                    <span>{isZh ? category.zh : category.en}</span>
-                    <span className="text-xs opacity-70">{category.products.length}</span>
+                    <span className="min-w-0 truncate">{isZh ? category.zh : category.en}</span>
+                    <span className="shrink-0 text-xs opacity-70">{category.products.length}</span>
                   </Link>
                 ))}
               </div>
@@ -208,10 +216,10 @@ export default function ProductsPage({
                 <Boxes className="h-4 w-4 text-gold" />
                 {isZh ? "品牌筛选" : "Brands"}
               </div>
-              <div className="space-y-2">
+              <div className="grid grid-cols-2 gap-2 lg:block lg:space-y-2">
                 <Link
                   href={brandHref("all")}
-                  className={`flex items-center justify-between rounded-md px-3 py-3 text-sm font-semibold ${
+                  className={`flex min-w-0 items-center justify-between gap-2 rounded-md px-3 py-2.5 text-sm font-semibold ${
                     activeBrand === "all" ? "bg-ink text-white" : "text-ink hover:bg-mist"
                   }`}
                 >
@@ -222,12 +230,12 @@ export default function ProductsPage({
                   <Link
                     key={brand}
                     href={brandHref(brand)}
-                    className={`flex items-center justify-between rounded-md px-3 py-3 text-sm font-semibold ${
+                    className={`flex min-w-0 items-center justify-between gap-2 rounded-md px-3 py-2.5 text-sm font-semibold ${
                       activeBrand === brand ? "bg-ink text-white" : "text-ink hover:bg-mist"
                     }`}
                   >
-                    <span>{brand}</span>
-                    <span className="text-xs opacity-70">{allPublishedProducts.filter((product) => product.brand === brand).length}</span>
+                    <span className="min-w-0 truncate">{brand}</span>
+                    <span className="shrink-0 text-xs opacity-70">{allPublishedProducts.filter((product) => product.brand === brand).length}</span>
                   </Link>
                 ))}
               </div>
@@ -287,7 +295,7 @@ export default function ProductsPage({
                         <Link
                           href={`/${locale}/products/${product.id}`}
                           aria-label={isZh ? `查看${product.nameZh}详情` : `View details for ${product.nameEn || product.nameZh}`}
-                          className="group/image relative block h-48 bg-ink bg-cover bg-center"
+                          className="group/image relative block h-48 bg-mist bg-cover bg-center"
                           style={{ backgroundImage: `url(${product.imageUrl || fallbackImage})` }}
                         >
                           <div className="absolute inset-0 bg-gradient-to-t from-ink/86 via-ink/30 to-transparent" />
@@ -306,14 +314,14 @@ export default function ProductsPage({
                           <div className="mt-5 flex flex-wrap gap-3">
                             <Link
                               href={`/${locale}/products/${product.id}`}
-                              className="inline-flex items-center gap-2 text-sm font-semibold text-ink hover:text-gold"
+                              className="inline-flex min-h-11 items-center gap-2 py-2 text-sm font-semibold text-ink hover:text-gold"
                             >
                               {isZh ? "查看详情" : "Details"}
                               <ArrowRight className="h-4 w-4 text-gold" />
                             </Link>
                             <Link
                               href={`/${locale}/inquiry?category=${encodeURIComponent(isZh ? category.zh : category.en)}&product=${encodeURIComponent(isZh ? product.nameZh : product.nameEn || product.nameZh)}`}
-                              className="inline-flex items-center gap-2 text-sm font-semibold text-steel hover:text-gold"
+                              className="inline-flex min-h-11 items-center gap-2 py-2 text-sm font-semibold text-steel hover:text-gold"
                             >
                               {isZh ? "询价" : "Inquire"}
                             </Link>
@@ -326,12 +334,12 @@ export default function ProductsPage({
                   <div className="rounded-md border border-dashed border-ink/20 bg-mist p-6 text-sm leading-7 text-steel">
                     <div className="flex items-center gap-2 font-semibold text-ink">
                       <ShieldCheck className="h-4 w-4 text-gold" />
-                      {isZh ? "该分类暂未录入产品" : "No products in this category yet"}
+                      {isZh ? "该分类目前没有可展示的产品" : "No products to show in this category yet"}
                     </div>
                     <p className="mt-2">
                       {isZh
-                        ? "可以先提交该分类的采购需求，后台录入产品后这里会自动展示。"
-                        : "You can still submit a quote request for this category. Products will appear here after they are added in admin."}
+                        ? "您可以直接提交该分类的采购需求，我们会为您匹配合适的供货方案。"
+                        : "You can still submit a quote request for this category and we will match a supply plan for you."}
                     </p>
                   </div>
                 )}
@@ -341,6 +349,7 @@ export default function ProductsPage({
           </div>
         </div>
       </section>
+      <SiteFooter locale={locale} />
     </main>
   );
 }

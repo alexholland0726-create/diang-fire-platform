@@ -51,8 +51,8 @@ export const productCategories = [
     descEn: "For rescue, disaster response, and emergency operations, covering rescue tools, lighting, communication, and support gear.",
     serviceZh: "适合装备清单配置、项目询价和批量采购。",
     serviceEn: "Suitable for equipment lists, project inquiries, and batch sourcing.",
-    itemsZh: ["破拆工具", "救援绳索", "应急照明", "通信装备"],
-    itemsEn: ["Forcible entry tools", "Rescue ropes", "Emergency lighting", "Communication gear"]
+    itemsZh: ["破拆工具", "救援绳索", "通信装备"],
+    itemsEn: ["Forcible entry tools", "Rescue ropes", "Communication gear"]
   },
   {
     key: "respiratory-protection",
@@ -86,17 +86,6 @@ export const productCategories = [
     serviceEn: "Supports scenario configuration, quantity planning, and document archiving.",
     itemsZh: ["水基灭火器", "干粉灭火器", "二氧化碳灭火器", "专用灭火装置"],
     itemsEn: ["Water-based extinguishers", "Dry powder units", "CO2 extinguishers", "Special systems"]
-  },
-  {
-    key: "emergency-lighting",
-    zh: "应急照明",
-    en: "Emergency Lighting",
-    descZh: "包括移动照明、防爆照明、应急标志和现场照明系统，服务抢险和工业现场。",
-    descEn: "Includes portable, explosion-proof, emergency signage, and scene lighting for rescue and industrial sites.",
-    serviceZh: "适合现场应急、巡检维保和项目配套。",
-    serviceEn: "Suitable for emergency response, inspection, maintenance, and project support.",
-    itemsZh: ["移动照明灯", "防爆照明", "应急标志灯", "现场照明系统"],
-    itemsEn: ["Portable lighting", "Explosion-proof lighting", "Emergency signage", "Scene lighting systems"]
   },
   {
     key: "industrial-safety",

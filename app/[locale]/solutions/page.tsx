@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { ArrowRight, Building2 } from "lucide-react";
 import { BrandLogo } from "@/components/brand-logo";
+import { SiteFooter } from "@/components/site-footer";
 import { getMarkets, getSolutions } from "@/lib/routes";
 import { type Locale } from "@/lib/site";
 
@@ -23,7 +24,7 @@ export default function SolutionsPage({ params }: { params: { locale: Locale } }
       <section className="bg-ink px-5 py-14 text-white">
         <div className="mx-auto max-w-7xl">
           <div className="text-sm font-semibold uppercase tracking-[0.18em] text-gold">{isZh ? "解决方案" : "Solutions"}</div>
-          <h1 className="mt-4 max-w-3xl text-4xl font-semibold md:text-5xl">{isZh ? "按场景进入产品、资料和询价" : "Enter Products, Documents, and Quotes by Scenario"}</h1>
+          <h1 className="mt-4 max-w-3xl text-balance text-[28px] font-semibold leading-snug sm:text-4xl md:text-5xl">{isZh ? "按场景进入产品、资料和询价" : "Enter Products, Documents, and Quotes by Scenario"}</h1>
           <p className="mt-5 max-w-2xl leading-8 text-white/70">{isZh ? "每个方案页都会继续下钻到适用行业、产品分类和采购需求。" : "Each solution links to markets, product categories, and quote workflows."}</p>
         </div>
       </section>
@@ -48,6 +49,7 @@ export default function SolutionsPage({ params }: { params: { locale: Locale } }
           ))}
         </div>
       </section>
+      <SiteFooter locale={locale} />
     </main>
   );
 }

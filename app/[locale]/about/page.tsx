@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { ArrowRight, Mail, MapPin, Phone, ShieldCheck } from "lucide-react";
 import { BrandLogo } from "@/components/brand-logo";
+import { SiteFooter } from "@/components/site-footer";
 import { site, type Locale } from "@/lib/site";
 
 export const dynamic = "force-dynamic";
@@ -20,7 +21,7 @@ export default function AboutPage({ params }: { params: { locale: Locale } }) {
       <section className="bg-ink px-5 py-14 text-white">
         <div className="mx-auto max-w-7xl">
           <div className="text-sm font-semibold uppercase tracking-[0.18em] text-gold">{isZh ? "关于我们" : "About"}</div>
-          <h1 className="mt-4 max-w-3xl text-4xl font-semibold md:text-5xl">{isZh ? site.nameZh : site.nameEn}</h1>
+          <h1 className="mt-4 max-w-3xl text-balance text-[28px] font-semibold leading-snug sm:text-4xl md:text-5xl">{isZh ? site.nameZh : site.nameEn}</h1>
           <p className="mt-5 max-w-2xl leading-8 text-white/70">{isZh ? "消防救援装备与工业安全产品采购服务商，提供产品选型、询价、资料和项目跟进。" : "A sourcing service provider for fire rescue equipment and industrial safety products."}</p>
         </div>
       </section>
@@ -47,6 +48,7 @@ export default function AboutPage({ params }: { params: { locale: Locale } }) {
           </aside>
         </div>
       </section>
+      <SiteFooter locale={locale} />
     </main>
   );
 }
