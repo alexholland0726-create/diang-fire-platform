@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { ArrowRight, FileText } from "lucide-react";
 import { BrandLogo } from "@/components/brand-logo";
+import { SiteFooter } from "@/components/site-footer";
 import { insightItems } from "@/lib/routes";
 import { type Locale } from "@/lib/site";
 
@@ -21,7 +22,7 @@ export default function InsightsPage({ params }: { params: { locale: Locale } })
       <section className="bg-ink px-5 py-14 text-white">
         <div className="mx-auto max-w-7xl">
           <div className="text-sm font-semibold uppercase tracking-[0.18em] text-gold">{isZh ? "知识库" : "Insights"}</div>
-          <h1 className="mt-4 max-w-3xl text-4xl font-semibold md:text-5xl">{isZh ? "资料、选型和服务记录入口" : "Documents, Selection, and Service Knowledge"}</h1>
+          <h1 className="mt-4 max-w-3xl text-balance text-[28px] font-semibold leading-snug sm:text-4xl md:text-5xl">{isZh ? "资料、选型和服务记录入口" : "Documents, Selection, and Service Knowledge"}</h1>
         </div>
       </section>
       <section className="px-5 py-10">
@@ -36,6 +37,7 @@ export default function InsightsPage({ params }: { params: { locale: Locale } })
           ))}
         </div>
       </section>
+      <SiteFooter locale={locale} />
     </main>
   );
 }

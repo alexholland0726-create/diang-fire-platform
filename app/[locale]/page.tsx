@@ -1,4 +1,5 @@
-﻿import Link from "next/link";
+import Image from "next/image";
+import Link from "next/link";
 import {
   ArrowRight,
   BarChart3,
@@ -18,6 +19,7 @@ import {
   type LucideIcon
 } from "lucide-react";
 import { BrandLogo } from "@/components/brand-logo";
+import { SiteFooter } from "@/components/site-footer";
 import { listCategories, listProducts } from "@/lib/db";
 import {
   dictionary,
@@ -40,7 +42,6 @@ const categoryVisuals: Record<string, string> = {
   "respiratory-protection": "/site-images/respiratory-scba-cylinder.jpg",
   firewear: "/site-images/firewear-firefighter-portrait.jpg",
   extinguishing: "/site-images/extinguishing-water-foam.jpg",
-  "emergency-lighting": "/site-images/emergency-lighting-flashlight.jpg",
   "industrial-safety": "/site-images/industrial-respirator-team.jpg"
 };
 
@@ -52,14 +53,6 @@ const marketVisuals = [
 ];
 
 export const dynamic = "force-dynamic";
-
-function WindowBadge({ code }: { code: string }) {
-  return (
-    <span className="absolute left-3 top-3 z-20 rounded-md border border-gold/70 bg-ink/86 px-2.5 py-1 text-xs font-bold tracking-wide text-gold shadow-[0_10px_24px_rgba(0,0,0,0.28)] backdrop-blur">
-      {code}
-    </span>
-  );
-}
 
 export default function HomePage({ params }: { params: { locale: Locale } }) {
   const locale = params.locale === "en" ? "en" : "zh";
@@ -204,7 +197,7 @@ export default function HomePage({ params }: { params: { locale: Locale } }) {
         <div className="mx-auto flex h-10 max-w-7xl items-center justify-between px-5 text-xs">
           <div className="flex items-center gap-2 text-white/72">
             <Newspaper className="h-4 w-4 text-gold" />
-            {isZh ? "最新：帝昂消防装备采购与客户服务平台第一版建设中" : "Latest: Diang sourcing and client service platform is in progress"}
+            {isZh ? "采购咨询：021-58073572 · sales@da-fire.com" : "Sourcing inquiries: 021-58073572 · sales@da-fire.com"}
           </div>
           <div className="flex items-center gap-5 text-white/64">
             <Link href={`/${locale}/insights/product-documents`} className="hover:text-white">{isZh ? "资料中心" : "Resource Center"}</Link>
@@ -249,7 +242,7 @@ export default function HomePage({ params }: { params: { locale: Locale } }) {
               <summary className="grid h-10 w-10 cursor-pointer list-none place-items-center rounded-md border border-ink/10 text-ink [&::-webkit-details-marker]:hidden">
                 <Menu className="h-5 w-5" />
               </summary>
-              <div className="absolute right-0 top-12 z-50 w-56 rounded-md border border-ink/10 bg-white p-2 shadow-soft">
+              <div className="absolute right-0 top-12 z-50 max-h-[calc(100svh-88px)] w-56 overflow-y-auto rounded-md border border-ink/10 bg-white p-2 shadow-soft">
                 {navLinks.map((item) => (
                   <a key={item.label} href={item.href} className="block rounded-md px-3 py-3 text-sm font-semibold text-ink hover:bg-mist">
                     {item.label}
@@ -257,9 +250,6 @@ export default function HomePage({ params }: { params: { locale: Locale } }) {
                 ))}
                 <Link href={`/${locale}/portal`} className="mt-1 block rounded-md bg-ink px-3 py-3 text-sm font-semibold text-white">
                   {t.customer}
-                </Link>
-                <Link href={`/${locale}/admin`} className="mt-1 block rounded-md border border-ink/10 px-3 py-3 text-sm font-semibold text-ink">
-                  {t.admin}
                 </Link>
                 <Link href={`/${locale}/about`} className="mt-1 block rounded-md border border-ink/10 px-3 py-3 text-sm font-semibold text-ink">
                   {isZh ? "联系我们" : "Contact"}
@@ -271,24 +261,27 @@ export default function HomePage({ params }: { params: { locale: Locale } }) {
       </header>
 
       <section id="top" className="relative overflow-hidden bg-ink text-white">
-        <WindowBadge code="H01" />
-        <div
-          className="absolute inset-0 bg-cover bg-center opacity-75"
-          style={{ backgroundImage: `url(${heroImage})` }}
+        <Image
+          src={heroImage}
+          alt=""
+          fill
+          priority
+          sizes="100vw"
+          className="object-cover opacity-75"
         />
         <div className="industrial-grid absolute inset-0" />
         <div className="absolute inset-0 bg-[radial-gradient(circle_at_78%_24%,rgba(201,154,73,0.10),transparent_28%),linear-gradient(100deg,rgba(11,23,41,0.86)_0%,rgba(11,23,41,0.76)_42%,rgba(11,23,41,0.34)_100%)]" />
-        <div className="relative mx-auto flex min-h-[calc(100svh-72px)] max-w-7xl items-center px-5 py-12 md:min-h-[calc(100vh-72px)]">
+        <div className="relative mx-auto flex min-h-[540px] max-w-7xl items-center px-5 py-10 sm:min-h-[calc(100svh-72px)] md:min-h-[calc(100vh-72px)] md:py-12">
           <div className="max-w-4xl">
             <div className="mb-7 inline-flex items-center gap-3 border-l-2 border-gold bg-white/8 px-4 py-2 text-sm text-white/80">
               <ShieldCheck className="h-4 w-4 text-gold" />
               {isZh ? "B2B消防装备采购与客户服务平台" : "B2B sourcing and service platform"}
             </div>
-            <h1 className="max-w-4xl text-3xl font-semibold leading-tight tracking-normal sm:text-4xl md:text-6xl">
+            <h1 className="max-w-4xl text-balance text-[27px] font-semibold leading-[1.45] tracking-normal sm:text-4xl sm:leading-tight md:text-6xl">
               {isZh ? (
                 <>
                   消防救援装备与工业安全
-                  <br />
+                  <br className="hidden sm:block" />
                   解决方案供应商
                 </>
               ) : (
@@ -311,7 +304,7 @@ export default function HomePage({ params }: { params: { locale: Locale } }) {
                 {t.ctaPortal}
               </Link>
             </div>
-            <div className="mt-8 grid max-w-4xl gap-3 sm:grid-cols-3 md:mt-12">
+            <div className="mt-6 grid max-w-4xl gap-3 sm:grid-cols-3 md:mt-12">
               {[
                 [
                   isZh ? "装备选型" : "Selection",
@@ -337,7 +330,7 @@ export default function HomePage({ params }: { params: { locale: Locale } }) {
       </section>
 
       <section
-        className="relative z-10 -mt-10 min-h-screen overflow-hidden px-5 pb-12 pt-12 md:-mt-14 md:pb-16 md:pt-16"
+        className="relative z-10 -mt-8 overflow-hidden px-5 pb-10 pt-10 md:-mt-14 md:min-h-screen md:pb-16 md:pt-16"
       >
         <div
           className="absolute inset-0 bg-no-repeat opacity-70"
@@ -399,16 +392,15 @@ export default function HomePage({ params }: { params: { locale: Locale } }) {
             <Link
               key={market.zh}
               href={`/${locale}/solutions/${market.en.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "")}`}
-              className="group relative min-h-[224px] overflow-hidden border-b border-white/10 p-5 text-white transition sm:border-r lg:border-b-0 lg:min-h-[248px]"
+              className="group relative min-h-[200px] overflow-hidden border-b border-white/10 p-5 text-white transition sm:border-r lg:border-b-0 lg:min-h-[248px]"
             >
-              <WindowBadge code={`H0${index + 2}`} />
               <div
                 className="absolute inset-0 bg-cover bg-center opacity-80 transition duration-700 ease-out group-hover:scale-110 group-hover:opacity-100"
                 style={{ backgroundImage: `url(${marketVisuals[index] || productPanelImage})` }}
               />
               <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(11,23,41,0.18)_0%,rgba(11,23,41,0.52)_58%,rgba(11,23,41,0.88)_100%)] transition duration-500 group-hover:bg-[linear-gradient(180deg,rgba(11,23,41,0.08)_0%,rgba(11,23,41,0.38)_58%,rgba(11,23,41,0.80)_100%)]" />
               <div className="industrial-grid absolute inset-0 opacity-25" />
-              <div className="relative flex h-full min-h-[186px] flex-col justify-end">
+              <div className="relative flex h-full min-h-[160px] flex-col justify-end lg:min-h-[186px]">
                 <div className="w-fit rounded-sm bg-ink/64 px-3 py-1 text-base font-semibold text-white shadow-[0_10px_24px_rgba(0,0,0,0.24)] backdrop-blur-md group-hover:text-gold">
                   {isZh ? market.zh : market.en}
                 </div>
@@ -422,16 +414,15 @@ export default function HomePage({ params }: { params: { locale: Locale } }) {
         </div>
         <div className="relative mx-auto mt-6 max-w-7xl md:mt-7">
           <div className="grid gap-6 lg:grid-cols-[0.9fr_1.1fr]">
-            <div className="relative overflow-hidden rounded-md border border-white/35 bg-white/72 p-7 text-ink shadow-[0_24px_80px_rgba(7,20,37,0.18)] backdrop-blur-md md:p-9">
-              <WindowBadge code="H05A" />
+            <div className="relative overflow-hidden rounded-md border border-white/35 bg-white/72 p-5 text-ink shadow-[0_24px_80px_rgba(7,20,37,0.18)] backdrop-blur-md md:p-9">
               <div className="absolute left-0 top-0 h-full w-1 bg-gold/90" />
               <div className="industrial-grid absolute inset-0 opacity-[0.08]" />
-              <div className="relative flex h-full flex-col justify-between gap-10">
+              <div className="relative flex h-full flex-col justify-between gap-6 lg:gap-10">
                 <div>
                   <div className="text-sm font-semibold uppercase tracking-[0.18em] text-gold">
                     {isZh ? "\u4e1a\u52a1\u7248\u56fe" : "Business Map"}
                   </div>
-                  <h2 className="mt-4 text-3xl font-semibold leading-tight md:text-5xl">
+                  <h2 className="mt-4 text-[26px] font-semibold leading-snug sm:text-3xl sm:leading-tight md:text-5xl">
                     {isZh ? "\u628a\u590d\u6742\u91c7\u8d2d\uff0c\u6574\u7406\u6210\u53ef\u6267\u884c\u7684\u88c5\u5907\u65b9\u6848" : "Turn complex sourcing into an executable equipment plan"}
                   </h2>
                   <p className="mt-5 max-w-xl leading-8 text-navy/88">
@@ -463,14 +454,13 @@ export default function HomePage({ params }: { params: { locale: Locale } }) {
             </div>
             <div className="grid gap-4 sm:grid-cols-2">
               {businessMap.map(([Icon, title, desc], index) => (
-                <article key={title} className="group relative min-h-[210px] overflow-hidden rounded-md border border-white/35 bg-white/68 p-6 text-ink shadow-[0_20px_70px_rgba(7,20,37,0.16)] backdrop-blur-md transition hover:-translate-y-1 hover:border-gold/60 hover:bg-white/82">
-                  <WindowBadge code={`H0${index + 6}`} />
+                <article key={title} className="group relative min-h-[190px] overflow-hidden rounded-md border border-white/35 bg-white/68 p-5 text-ink shadow-[0_20px_70px_rgba(7,20,37,0.16)] backdrop-blur-md transition hover:-translate-y-1 hover:border-gold/60 hover:bg-white/82 md:p-6">
                   <div className="industrial-grid absolute inset-0 opacity-[0.08]" />
                   <div className="relative">
                   <div className="grid h-11 w-11 place-items-center rounded-md bg-ink text-gold shadow-[0_12px_28px_rgba(0,0,0,0.12)] transition group-hover:bg-gold group-hover:text-ink">
                     <Icon className="h-5 w-5" />
                   </div>
-                  <h3 className="mt-5 text-xl font-semibold">{title}</h3>
+                  <h3 className="mt-4 text-lg font-semibold md:mt-5 md:text-xl">{title}</h3>
                   <p className="mt-3 leading-7 text-navy/84">{desc}</p>
                   </div>
                 </article>
@@ -480,14 +470,13 @@ export default function HomePage({ params }: { params: { locale: Locale } }) {
         </div>
       </section>
 
-      <section id="products" className="bg-[linear-gradient(180deg,#F6F8FB_0%,#FFFFFF_46%)] px-5 py-16 md:py-24">
+      <section id="products" className="bg-[linear-gradient(180deg,#F6F8FB_0%,#FFFFFF_46%)] px-5 py-10 md:py-24">
         <div className="mx-auto grid max-w-7xl gap-8 lg:grid-cols-[330px_1fr]">
           <div className="relative lg:sticky lg:top-28 lg:self-start">
-            <WindowBadge code="H10A" />
             <div className="text-sm font-semibold uppercase tracking-[0.18em] text-gold">
               {t.products}
             </div>
-            <h2 className="mt-4 text-3xl font-semibold leading-tight text-ink md:text-5xl">
+            <h2 className="mt-4 text-[26px] font-semibold leading-snug text-ink sm:text-3xl sm:leading-tight md:text-5xl">
               {isZh ? "把产品目录做成采购工作台" : "A Catalog That Works Like a Sourcing Desk"}
             </h2>
             <p className="mt-5 leading-8 text-steel">
@@ -513,7 +502,6 @@ export default function HomePage({ params }: { params: { locale: Locale } }) {
           </div>
           <div className="grid gap-4">
             <article className="group relative min-h-[290px] overflow-hidden rounded-md border border-ink/10 text-white shadow-soft">
-              <WindowBadge code="H10" />
               <div
                 className="diang-visual-drift absolute inset-0 bg-cover bg-center opacity-85 transition duration-700 ease-out group-hover:scale-110 group-hover:opacity-100"
                 style={{ backgroundImage: "url(/site-images/hero-fire-scene.jpg)" }}
@@ -561,8 +549,7 @@ export default function HomePage({ params }: { params: { locale: Locale } }) {
                 id={`category-${category.key}`}
                 className="group grid overflow-hidden rounded-md border border-ink/10 bg-white shadow-soft transition hover:-translate-y-1 hover:border-gold/70 md:grid-cols-[240px_1fr]"
               >
-                <div className="relative min-h-48 overflow-hidden p-6 text-white">
-                  <WindowBadge code={`H${String(index + 11).padStart(2, "0")}`} />
+                <div className="relative min-h-40 overflow-hidden p-5 text-white md:min-h-48 md:p-6">
                   <div
                     className="absolute inset-0 bg-cover bg-center transition duration-700 ease-out group-hover:scale-110"
                     style={{ backgroundImage: `url(${categoryVisuals[category.key] || category.products[0]?.imageUrl || productPanelImage})` }}
@@ -586,7 +573,7 @@ export default function HomePage({ params }: { params: { locale: Locale } }) {
                     </div>
                   </div>
                 </div>
-                <div className="p-6 md:p-8">
+                <div className="p-5 md:p-8">
                   <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-start">
                     <div>
                       <h3 className="text-xl font-semibold text-ink md:text-2xl">
@@ -598,7 +585,7 @@ export default function HomePage({ params }: { params: { locale: Locale } }) {
                     </div>
                     <Link
                       href={`/${locale}/products?category=${category.key}`}
-                      className="inline-flex h-10 shrink-0 items-center justify-center rounded-md border border-ink/10 px-4 text-sm font-semibold text-ink group-hover:border-gold group-hover:text-gold"
+                      className="inline-flex h-11 shrink-0 items-center justify-center rounded-md border border-ink/10 px-4 text-sm font-semibold text-ink group-hover:border-gold group-hover:text-gold"
                     >
                       {isZh ? "查看产品" : "View products"}
                     </Link>
@@ -611,7 +598,7 @@ export default function HomePage({ params }: { params: { locale: Locale } }) {
                       <Link
                         key={item}
                         href={`/${locale}/products?category=${category.key}&item=${encodeURIComponent(item)}`}
-                        className="rounded-full border border-ink/10 bg-mist px-3 py-2 text-sm text-steel transition hover:border-gold hover:bg-white hover:text-ink"
+                        className="rounded-full border border-ink/10 bg-mist px-3 py-2.5 text-sm text-steel transition hover:border-gold hover:bg-white hover:text-ink"
                       >
                         {item}
                       </Link>
@@ -634,24 +621,23 @@ export default function HomePage({ params }: { params: { locale: Locale } }) {
                             {isZh ? category.zh : category.en}
                           </h3>
                         </div>
-                        <Link href={`/${locale}/products?category=${category.key}`} className="inline-flex h-10 items-center justify-center rounded-md bg-ink px-4 text-sm font-semibold text-white hover:bg-gold hover:text-ink">
+                        <Link href={`/${locale}/products?category=${category.key}`} className="inline-flex h-11 items-center justify-center rounded-md bg-ink px-4 text-sm font-semibold text-white hover:bg-gold hover:text-ink">
                           {isZh ? "进入分类" : "Open category"}
                         </Link>
-                        <Link href={`/${locale}/inquiry?category=${encodeURIComponent(isZh ? category.zh : category.en)}`} className="inline-flex h-10 items-center justify-center rounded-md border border-ink/10 px-4 text-sm font-semibold text-ink hover:border-gold hover:text-gold">
+                        <Link href={`/${locale}/inquiry?category=${encodeURIComponent(isZh ? category.zh : category.en)}`} className="inline-flex h-11 items-center justify-center rounded-md border border-ink/10 px-4 text-sm font-semibold text-ink hover:border-gold hover:text-gold">
                           {isZh ? "咨询该分类" : "Inquire"}
                         </Link>
                       </div>
                       <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
                         {category.products.map((product, productIndex) => (
                           <article key={product.id} id={`product-${product.id}`} className="relative scroll-mt-28 overflow-hidden rounded-md border border-ink/10 bg-white">
-                            <WindowBadge code={`H${String(17 + categoryIndex * 10 + productIndex).padStart(2, "0")}`} />
                             <Link
                               href={`/${locale}/products/${product.id}`}
                               aria-label={isZh ? `查看${product.nameZh}详情` : `View details for ${product.nameEn || product.nameZh}`}
                               className="group/image block"
                             >
                               <div
-                                className="relative h-44 bg-ink bg-cover bg-center transition duration-500 group-hover/image:scale-[1.02]"
+                                className="relative h-48 bg-mist bg-cover bg-center transition duration-500 group-hover/image:scale-[1.02]"
                                 style={{ backgroundImage: `url(${product.imageUrl || productPanelImage})` }}
                               >
                                 <div className="absolute inset-0 bg-gradient-to-t from-ink/80 to-ink/8" />
@@ -684,15 +670,15 @@ export default function HomePage({ params }: { params: { locale: Locale } }) {
             ) : (
               <div className="rounded-md border border-dashed border-ink/20 bg-white p-6 text-sm leading-7 text-steel">
                 {isZh
-                  ? "后台暂时没有可展示产品。请在产品管理中创建产品，前台产品中心会自动展示。"
-                  : "No visible products yet. Create products in the admin panel and they will appear here automatically."}
+                  ? "暂时没有可展示的产品，请直接提交采购需求，我们会为您匹配供货方案。"
+                  : "No products to show yet. Submit a sourcing request and we will match a supply plan for you."}
               </div>
             )}
           </div>
         </div>
       </section>
 
-      <section id="markets" className="group/markets relative overflow-hidden bg-ink px-5 py-16 text-white md:py-24">
+      <section id="markets" className="group/markets relative overflow-hidden bg-ink px-5 py-10 text-white md:py-24">
         <div
           className="absolute inset-0 bg-no-repeat opacity-80 transition duration-700 ease-out group-hover/markets:opacity-100"
           style={{
@@ -709,7 +695,7 @@ export default function HomePage({ params }: { params: { locale: Locale } }) {
               <div className="text-sm font-semibold uppercase tracking-[0.18em] text-gold">
                 {isZh ? "应用行业" : "Markets"}
               </div>
-              <h2 className="mt-4 max-w-3xl text-3xl font-semibold md:text-5xl">
+              <h2 className="mt-4 max-w-3xl text-[26px] font-semibold leading-snug sm:text-3xl md:text-5xl">
                 {isZh ? "按行业场景进入产品和服务" : "Explore Products by Market"}
               </h2>
             </div>
@@ -720,8 +706,7 @@ export default function HomePage({ params }: { params: { locale: Locale } }) {
             </p>
           </div>
           <div className="grid gap-5 lg:grid-cols-[1.05fr_1fr]">
-            <article className="group relative min-h-96 overflow-hidden rounded-md border border-white/14 p-7 shadow-[0_24px_70px_rgba(0,0,0,0.22)]">
-              <WindowBadge code="H39" />
+            <article className="group relative min-h-[320px] overflow-hidden rounded-md border border-white/14 p-5 shadow-[0_24px_70px_rgba(0,0,0,0.22)] md:min-h-96 md:p-7">
               <div
                 className="absolute inset-0 bg-cover bg-center opacity-80 transition duration-700 ease-out group-hover:scale-105 group-hover:opacity-100"
                 style={{ backgroundImage: "url(/site-images/extinguishing-water-foam.jpg)" }}
@@ -734,7 +719,7 @@ export default function HomePage({ params }: { params: { locale: Locale } }) {
                   <div className="inline-flex rounded-full bg-gold px-3 py-1 text-xs font-bold text-ink">
                     {isZh ? "行业场景" : "Market Scenarios"}
                   </div>
-                  <h3 className="mt-6 max-w-xl text-3xl font-semibold leading-tight md:text-4xl">
+                  <h3 className="mt-6 max-w-xl text-2xl font-semibold leading-tight md:text-4xl">
                     {isZh ? "客户不是先找产品，而是先确认场景" : "Clients start from the environment, not the SKU"}
                   </h3>
                   <p className="mt-5 max-w-xl leading-8 text-white/80">
@@ -751,15 +736,14 @@ export default function HomePage({ params }: { params: { locale: Locale } }) {
             </article>
             <div className="grid gap-4 sm:grid-cols-2">
             {markets.map((market, index) => (
-              <article key={market.zh} className="group relative min-h-[238px] overflow-hidden rounded-md border border-white/14 p-6 text-white shadow-[0_18px_52px_rgba(0,0,0,0.20)]">
-                <WindowBadge code={`H${String(40 + index).padStart(2, "0")}`} />
+              <article key={market.zh} className="group relative min-h-[210px] overflow-hidden rounded-md border border-white/14 p-5 text-white shadow-[0_18px_52px_rgba(0,0,0,0.20)] md:p-6">
                 <div
                   className="absolute inset-0 bg-cover bg-center opacity-80 transition duration-700 ease-out group-hover:scale-110 group-hover:opacity-100"
                   style={{ backgroundImage: `url(${marketVisuals[index] || productPanelImage})` }}
                 />
                 <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(11,23,41,0.34)_0%,rgba(11,23,41,0.84)_100%)] transition duration-500 group-hover:bg-[linear-gradient(180deg,rgba(11,23,41,0.22)_0%,rgba(11,23,41,0.70)_100%)]" />
                 <div className="industrial-grid absolute inset-0 opacity-20" />
-                <div className="relative flex min-h-[190px] flex-col justify-end">
+                <div className="relative flex min-h-[168px] flex-col justify-end">
                   <div className="text-sm text-gold">0{index + 1}</div>
                   <h3 className="mt-4 text-2xl font-semibold">{isZh ? market.zh : market.en}</h3>
                   <p className="mt-4 leading-7 text-white/78">
@@ -776,14 +760,14 @@ export default function HomePage({ params }: { params: { locale: Locale } }) {
           </div>
         </div>
       </section>
-      <section id="solutions" className="bg-[#F3F5F8] px-5 py-16 md:py-24">
+      <section id="solutions" className="bg-[#F3F5F8] px-5 py-10 md:py-24">
         <div className="mx-auto max-w-7xl">
           <div className="mb-10 flex flex-col justify-between gap-6 md:flex-row md:items-end">
             <div>
               <div className="text-sm font-semibold uppercase tracking-[0.18em] text-gold">
                 {t.solutions}
               </div>
-              <h2 className="mt-4 max-w-3xl text-3xl font-semibold text-ink md:text-5xl">
+              <h2 className="mt-4 max-w-3xl text-[26px] font-semibold leading-snug text-ink sm:text-3xl md:text-5xl">
                 {isZh ? "从产品贸易延伸到项目服务" : "From Product Trading to Project Service"}
               </h2>
             </div>
@@ -794,8 +778,7 @@ export default function HomePage({ params }: { params: { locale: Locale } }) {
             </p>
           </div>
           <div className="grid gap-5 lg:grid-cols-[360px_1fr]">
-            <aside className="relative rounded-md bg-white p-7 shadow-soft">
-              <WindowBadge code="H49" />
+            <aside className="relative rounded-md bg-white p-5 shadow-soft md:p-7">
               <div className="text-sm font-semibold uppercase tracking-[0.18em] text-gold">
                 Service Chain
               </div>
@@ -818,8 +801,7 @@ export default function HomePage({ params }: { params: { locale: Locale } }) {
             </aside>
             <div className="grid gap-px overflow-hidden rounded-md border border-ink/10 bg-ink/10 lg:grid-cols-3">
             {solutions.map((solution, index) => (
-              <article key={solution.zh} className="group relative bg-white p-7 transition hover:bg-ink hover:text-white">
-                <WindowBadge code={`H${String(50 + index).padStart(2, "0")}`} />
+              <article key={solution.zh} className="group relative bg-white p-5 transition hover:bg-ink hover:text-white md:p-7">
                 <Building2 className="h-8 w-8 text-gold" />
                 <h3 className="mt-5 text-xl font-semibold text-ink group-hover:text-white">
                   {isZh ? solution.zh : solution.en}
@@ -834,32 +816,26 @@ export default function HomePage({ params }: { params: { locale: Locale } }) {
         </div>
       </section>
 
-      <section id="cases" className="bg-white px-5 py-16 md:py-24">
+      <section id="cases" className="bg-white px-5 py-10 md:py-24">
         <div className="mx-auto max-w-7xl">
           <div className="mb-10 flex flex-col justify-between gap-6 md:flex-row md:items-end">
             <div>
               <div className="text-sm font-semibold uppercase tracking-[0.18em] text-gold">
                 {isZh ? "案例场景" : "Case Scenarios"}
               </div>
-              <h2 className="mt-4 max-w-3xl text-3xl font-semibold text-ink md:text-5xl">
+              <h2 className="mt-4 max-w-3xl text-[26px] font-semibold leading-snug text-ink sm:text-3xl md:text-5xl">
                 {isZh ? "让客户一眼看到帝昂能解决什么问题" : "Show What Diang Can Solve at a Glance"}
               </h2>
             </div>
-            <p className="max-w-xl leading-8 text-steel">
-              {isZh
-                ? "第一版先用典型业务场景表达服务能力，后续可以替换为真实项目案例、客户行业和交付照片。"
-                : "The first version uses typical business scenarios, then can be upgraded with real projects, industries, and delivery photos."}
-            </p>
           </div>
           <div className="grid gap-5 lg:grid-cols-3">
             {caseCards.map(([market, title, desc], index) => (
-              <article key={title} className="relative rounded-md border border-ink/10 bg-[linear-gradient(180deg,#FFFFFF_0%,#F6F8FB_100%)] p-7 shadow-soft">
-                <WindowBadge code={`H${String(60 + index).padStart(2, "0")}`} />
+              <article key={title} className="relative rounded-md border border-ink/10 bg-[linear-gradient(180deg,#FFFFFF_0%,#F6F8FB_100%)] p-5 shadow-soft md:p-7">
                 <div className="flex items-center justify-between gap-4">
                   <span className="rounded-full bg-ink px-3 py-1 text-xs font-semibold text-white">0{index + 1}</span>
                   <span className="text-sm font-semibold text-gold">{market}</span>
                 </div>
-                <h3 className="mt-7 text-2xl font-semibold text-ink">{title}</h3>
+                <h3 className="mt-5 text-xl font-semibold text-ink md:mt-7 md:text-2xl">{title}</h3>
                 <p className="mt-4 leading-7 text-steel">{desc}</p>
                 <Link href={`/${locale}/inquiry`} className="mt-7 inline-flex items-center gap-2 text-sm font-semibold text-ink">
                   {isZh ? "提交类似需求" : "Submit similar request"}
@@ -871,14 +847,14 @@ export default function HomePage({ params }: { params: { locale: Locale } }) {
         </div>
       </section>
 
-      <section className="bg-white px-5 py-16 md:py-24">
+      <section className="bg-white px-5 py-10 md:py-24">
         <div className="mx-auto max-w-7xl">
-          <div className="mb-10 flex flex-col justify-between gap-6 md:flex-row md:items-end">
+          <div className="mb-7 flex flex-col justify-between gap-6 md:mb-10 md:flex-row md:items-end">
             <div>
               <div className="text-sm font-semibold uppercase tracking-[0.18em] text-gold">
                 {isZh ? "重点产品" : "Featured Products"}
               </div>
-              <h2 className="mt-4 text-3xl font-semibold text-ink md:text-5xl">
+              <h2 className="mt-4 text-[26px] font-semibold leading-snug text-ink sm:text-3xl md:text-5xl">
                 {isZh ? "像品牌官网一样突出主推产品" : "Featured Products with Brand-site Clarity"}
               </h2>
             </div>
@@ -892,14 +868,13 @@ export default function HomePage({ params }: { params: { locale: Locale } }) {
           <div className="grid gap-5 lg:grid-cols-3">
             {displayProducts.map((product, index) => (
               <article key={product.key} className="relative overflow-hidden rounded-md border border-ink/10 bg-white shadow-soft">
-                <WindowBadge code={`H${String(70 + index).padStart(2, "0")}`} />
                 <Link
                   href={product.href}
                   aria-label={isZh ? `查看${product.nameZh}详情` : `View details for ${product.nameEn}`}
                   className="group/image block"
                 >
                   <div
-                    className="relative flex h-52 items-end overflow-hidden bg-ink bg-cover bg-center p-6 transition duration-500 group-hover/image:scale-[1.02]"
+                    className="relative flex h-52 items-end overflow-hidden bg-mist bg-cover bg-center p-6 transition duration-500 group-hover/image:scale-[1.02]"
                     style={{ backgroundImage: `url(${product.imageUrl})` }}
                   >
                     <div className="absolute inset-0 bg-gradient-to-t from-ink via-ink/62 to-ink/12" />
@@ -926,26 +901,24 @@ export default function HomePage({ params }: { params: { locale: Locale } }) {
         </div>
       </section>
 
-      <section id="about" className="px-5 py-20">
+      <section id="about" className="px-5 py-12 md:py-20">
         <div className="mx-auto grid max-w-7xl gap-8 lg:grid-cols-[0.8fr_1.2fr]">
           <div className="relative">
-            <WindowBadge code="H79" />
             <div className="text-sm font-semibold uppercase tracking-[0.18em] text-gold">
               {isZh ? "Platform" : "Platform"}
             </div>
-            <h2 className="mt-3 text-3xl font-semibold text-ink md:text-4xl">
+            <h2 className="mt-3 text-[26px] font-semibold leading-snug text-ink sm:text-3xl md:text-4xl">
               {isZh ? "前台、后台、客户中心同步规划" : "Website, Admin, and Client Portal Planned Together"}
             </h2>
             <p className="mt-5 leading-8 text-steel">
               {isZh
-                ? "帝昂第一版会直接具备内容管理、询价跟进、客户项目、设备台账、告警事件和维保工单的基础能力。"
-                : "The first release includes CMS, inquiry tracking, client projects, device assets, alarm events, and maintenance tickets."}
+                ? "帝昂同步规划内容管理、询价跟进、客户项目、设备台账、告警事件和维保工单的基础能力。"
+                : "Diang plans CMS, inquiry tracking, client projects, device assets, alarm events, and maintenance tickets together."}
             </p>
           </div>
           <div className="grid gap-4 md:grid-cols-2">
             {platformCards.map(([Icon, label], index) => (
               <div key={String(label)} className="relative rounded-md border border-ink/10 p-6">
-                <WindowBadge code={`H${String(80 + index).padStart(2, "0")}`} />
                 <Icon className="h-7 w-7 text-gold" />
                 <div className="mt-4 text-lg font-semibold text-ink">{label}</div>
               </div>
@@ -954,11 +927,10 @@ export default function HomePage({ params }: { params: { locale: Locale } }) {
         </div>
       </section>
 
-      <section id="knowledge" className="border-y border-ink/10 bg-mist px-5 py-12">
+      <section id="knowledge" className="border-y border-ink/10 bg-mist px-5 py-8 md:py-12">
         <div className="mx-auto grid max-w-7xl gap-4 md:grid-cols-3">
           {knowledgeCards.map(([Icon, title, desc], index) => (
             <article key={title} className="relative rounded-md bg-white p-6 shadow-soft">
-              <WindowBadge code={`H${String(90 + index).padStart(2, "0")}`} />
               <Icon className="h-7 w-7 text-gold" />
               <h3 className="mt-4 text-xl font-semibold text-ink">{title}</h3>
               <p className="mt-3 leading-7 text-steel">{desc}</p>
@@ -967,14 +939,14 @@ export default function HomePage({ params }: { params: { locale: Locale } }) {
         </div>
       </section>
 
-      <section id="contact" className="bg-[linear-gradient(180deg,#FFFFFF_0%,#F3F5F8_100%)] px-5 py-16 md:py-24">
+      <section id="contact" className="bg-[linear-gradient(180deg,#FFFFFF_0%,#F3F5F8_100%)] px-5 py-10 md:py-24">
         <div className="mx-auto max-w-7xl">
           <div className="mb-8 grid gap-5 lg:grid-cols-[0.8fr_1.2fr] lg:items-end">
             <div>
               <div className="text-sm font-semibold uppercase tracking-[0.18em] text-gold">
                 {isZh ? "联系我们" : "Contact"}
               </div>
-              <h2 className="mt-4 text-3xl font-semibold leading-tight text-ink md:text-4xl">
+              <h2 className="mt-4 text-[26px] font-semibold leading-snug text-ink sm:text-3xl sm:leading-tight md:text-4xl">
                 {isZh ? "把联系方式放在客户最容易找到的位置" : "Make It Easy to Reach Diang"}
               </h2>
             </div>
@@ -987,8 +959,7 @@ export default function HomePage({ params }: { params: { locale: Locale } }) {
 
           <div className="overflow-hidden rounded-md border border-ink/10 bg-ink shadow-soft">
             <div className="grid lg:grid-cols-[0.9fr_1.1fr]">
-              <div className="relative p-7 text-white md:p-10 lg:p-12">
-                <WindowBadge code="H99" />
+              <div className="relative p-5 text-white md:p-10 lg:p-12">
               <div className="industrial-grid absolute inset-0 opacity-45" />
               <div className="relative">
                 <div className="inline-flex rounded-md bg-white/10 px-3 py-1 text-sm font-semibold text-gold">
@@ -1030,8 +1001,8 @@ export default function HomePage({ params }: { params: { locale: Locale } }) {
                 </div>
               </div>
             </div>
-            <div className="bg-white p-6 md:p-8 lg:p-10">
-              <div className="rounded-md border border-ink/10 bg-[linear-gradient(180deg,#FFFFFF_0%,#F8FAFC_100%)] p-6 md:p-8">
+            <div className="bg-white p-5 md:p-8 lg:p-10">
+              <div className="rounded-md border border-ink/10 bg-[linear-gradient(180deg,#FFFFFF_0%,#F8FAFC_100%)] p-5 md:p-8">
                 <div className="text-sm font-semibold text-gold">{isZh ? "公司信息" : "Company Information"}</div>
                 <h3 className="mt-2 text-2xl font-semibold text-ink">
                   {isZh ? site.nameZh : site.nameEn}
@@ -1086,29 +1057,19 @@ export default function HomePage({ params }: { params: { locale: Locale } }) {
         </div>
       </section>
 
-      <footer className="bg-ink px-5 pb-28 pt-10 text-white md:py-10">
-        <div className="mx-auto flex max-w-7xl flex-col justify-between gap-6 md:flex-row md:items-center">
-          <BrandLogo inverse />
-          <div className="flex flex-col gap-2 text-sm text-white/65 md:items-end">
-            <div>{site.email} · {site.phone} / {site.mobile} · {isZh ? site.addressZh : site.addressEn}</div>
-            <Link href={`/${locale}/admin`} className="text-white/45 hover:text-gold">
-              {isZh ? "内部管理入口" : "Internal admin"}
-            </Link>
-          </div>
-        </div>
-      </footer>
-      <div className="fixed inset-x-0 bottom-0 z-50 border-t border-ink/10 bg-white/95 p-3 shadow-soft backdrop-blur md:hidden">
+      <SiteFooter locale={locale} />
+      <div className="fixed inset-x-0 bottom-0 z-50 border-t border-ink/10 bg-white/95 px-3 pt-3 shadow-soft backdrop-blur [padding-bottom:max(12px,env(safe-area-inset-bottom))] md:hidden">
         <div className="mx-auto grid max-w-md grid-cols-2 gap-3">
           <a
             href={`tel:${site.mobile}`}
-            className="inline-flex h-11 items-center justify-center gap-2 rounded-md bg-ink text-sm font-bold text-white"
+            className="inline-flex h-12 items-center justify-center gap-2 rounded-md bg-ink text-sm font-bold text-white"
           >
             <Phone className="h-4 w-4 text-gold" />
             {isZh ? "电话咨询" : "Call"}
           </a>
           <Link
             href={`/${locale}/inquiry`}
-            className="inline-flex h-11 items-center justify-center gap-2 rounded-md bg-gold text-sm font-bold text-ink"
+            className="inline-flex h-12 items-center justify-center gap-2 rounded-md bg-gold text-sm font-bold text-ink"
           >
             {isZh ? "提交需求" : "Inquire"}
             <ArrowRight className="h-4 w-4" />
