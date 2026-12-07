@@ -1,98 +1,164 @@
-import Link from "next/link";
-import { BrandLogo } from "@/components/brand-logo";
-import { dictionary, site, type Locale } from "@/lib/site";
+"use client";
 
-// Shared public footer (P0-07 / P0-08). Used by every public page; the admin
-// area intentionally does not use it.
-// ICP filing confirmed by Alex 2026-12-03 (MIIT notice, approved 2026-04-20):
-// 沪ICP备2026014871号
+import { useState } from "react";
+import Link from "next/link";
+import { fwStrings } from "@/lib/framework";
+import { site, type Locale } from "@/lib/site";
+
+/**
+ * 炭灰页脚（v12/v19/v23 定稿）：Oura 式中性炭灰底 #232323；订阅 + 四栏链接 + 法律行 +
+ * 三行公司信息。未建页面、未提供的社媒账号、订阅功能一律只弹提示，不编造链接与账号。
+ */
 export function SiteFooter({ locale }: { locale: Locale }) {
-  const isZh = locale === "zh";
-  const t = dictionary[locale];
-  const year = new Date().getFullYear();
-  const navLinks = t.nav.map((label, index) => {
-    const hrefs = [
-      `/${locale}`,
-      `/${locale}/products`,
-      `/${locale}/solutions`,
-      `/${locale}/cases`,
-      `/${locale}/insights`,
-      `/${locale}/about`
-    ];
-    return { label, href: hrefs[index] || `/${locale}` };
-  });
+  const t = fwStrings(locale);
+  const [toast, setToast] = useState("");
+  const [subscribed, setSubscribed] = useState(false);
+  const [email, setEmail] = useState("");
+
+  function showToast(message: string) {
+    setToast(message);
+    window.setTimeout(() => setToast(""), 3200);
+  }
+
+  const pending = (message: string) => () => showToast(message);
 
   return (
-    <footer className="bg-ink px-5 pb-28 pt-10 text-white md:pb-10 md:pt-10">
-      <div className="mx-auto grid max-w-7xl gap-8 md:grid-cols-[1.2fr_1fr_1fr]">
-        <div>
-          <BrandLogo inverse />
-          <p className="mt-4 max-w-md text-sm leading-7 text-white/65">
-            {isZh ? site.addressZh : site.addressEn}
-          </p>
-          <p className="mt-2 text-sm leading-7 text-white/65">
-            {site.email} · {site.phone} / {site.mobile}
-          </p>
-        </div>
-        <div>
-          <div className="text-sm font-semibold text-gold">
-            {isZh ? "网站导航" : "Site Navigation"}
+    <>
+      <footer className="fw-footer">
+        <div className="fw-foot-wrap">
+          <div className="fw-foot-main">
+            <div className="fw-foot-sub">
+              <h2>{t.subscribeTitle}</h2>
+              <form
+                className="fw-sub-box"
+                onSubmit={(e) => {
+                  e.preventDefault();
+                  setSubscribed(true);
+                }}
+              >
+                <input
+                  type="email"
+                  placeholder={t.subscribePlaceholder}
+                  aria-label={t.subscribePlaceholder}
+                  value={email}
+                  onChange={(e) => setEmail(e.target.value)}
+                />
+                <button type="submit" aria-label="订阅">
+                  →
+                </button>
+              </form>
+              {subscribed ? (
+                <p className="fw-privacy">{t.subscribePending}</p>
+              ) : (
+                <p className="fw-privacy">
+                  {locale === "zh"
+                    ? "我们高度重视您的数据安全保护。了解更多内容，请阅读我们的"
+                    : "We take your data security seriously. Learn more in our "}
+                  <button type="button" onClick={pending(t.pageBuilding)}>
+                    {locale === "zh" ? "隐私政策" : "Privacy Policy"}
+                  </button>
+                  。
+                </p>
+              )}
+            </div>
+            <div className="fw-foot-cols">
+              <div>
+                <h4>{t.companyIntro}</h4>
+                <Link href={`/${locale}/about`}>{locale === "zh" ? "关于我们" : "About Us"}</Link>
+                <button type="button" onClick={pending(t.pageBuilding)}>
+                  {locale === "zh" ? "管理团队" : "Management"}
+                </button>
+                <button type="button" onClick={pending(t.pageBuilding)}>
+                  {locale === "zh" ? "新闻中心" : "News"}
+                </button>
+                <button type="button" onClick={pending(t.pageBuilding)}>
+                  {locale === "zh" ? "招贤纳士" : "Careers"}
+                </button>
+              </div>
+              <div>
+                <h4>{t.support}</h4>
+                <button type="button" onClick={pending(t.pageBuilding)}>
+                  {locale === "zh" ? "选型指南" : "Selection Guides"}
+                </button>
+                <button type="button" onClick={pending(t.pageBuilding)}>
+                  {locale === "zh" ? "证书查询" : "Certificates"}
+                </button>
+                <button type="button" onClick={pending(t.pageBuilding)}>
+                  {locale === "zh" ? "售后服务" : "After-sales"}
+                </button>
+                <Link href={`/${locale}/inquiry`}>{t.submitInquiry}</Link>
+              </div>
+              <div>
+                <h4>{t.business}</h4>
+                <button type="button" onClick={pending(t.pageBuilding)}>
+                  {locale === "zh" ? "机构合作" : "Institutional"}
+                </button>
+                <button type="button" onClick={pending(t.pageBuilding)}>
+                  {locale === "zh" ? "经销合作" : "Distribution"}
+                </button>
+                <Link href={`/${locale}/products`}>{t.products}</Link>
+              </div>
+              <div>
+                <h4>{t.followUs}</h4>
+                <button type="button" onClick={pending(t.accountPending)}>
+                  {locale === "zh" ? "微信公众号" : "WeChat"}
+                </button>
+                <button type="button" onClick={pending(t.accountPending)}>
+                  {locale === "zh" ? "抖音" : "Douyin"}
+                </button>
+                <button type="button" onClick={pending(t.accountPending)}>
+                  {locale === "zh" ? "视频号" : "Channels"}
+                </button>
+              </div>
+            </div>
           </div>
-          <ul className="mt-4 space-y-2 text-sm text-white/70">
-            {navLinks.map((item) => (
-              <li key={item.href}>
-                <Link href={item.href} className="hover:text-gold">
-                  {item.label}
-                </Link>
-              </li>
-            ))}
-            <li>
-              <Link href={`/${locale}/inquiry`} className="hover:text-gold">
-                {t.ctaInquiry}
-              </Link>
-            </li>
-          </ul>
-        </div>
-        <div>
-          <div className="text-sm font-semibold text-gold">
-            {isZh ? "联系我们" : "Contact"}
+
+          <div className="fw-foot-legal">
+            <div className="fw-foot-legal-links">
+              <button type="button" onClick={pending(t.pageBuilding)}>
+                {locale === "zh" ? "服务条款" : "Terms"}
+              </button>
+              <button type="button" onClick={pending(t.pageBuilding)}>
+                {locale === "zh" ? "隐私政策" : "Privacy Policy"}
+              </button>
+              <button type="button" onClick={pending(t.pageBuilding)}>
+                {locale === "zh" ? "知识产权声明" : "IP Statement"}
+              </button>
+              <button type="button" onClick={pending(t.pageBuilding)}>
+                {locale === "zh" ? "安全中心" : "Security"}
+              </button>
+            </div>
+            <button type="button" className="fw-lang-btn" onClick={pending(t.langPending)}>
+              {locale === "zh" ? "简体中文 ⌄" : "English ⌄"}
+            </button>
           </div>
-          <ul className="mt-4 space-y-2 text-sm text-white/70">
-            <li>
-              <a href={`tel:${site.phone}`} className="hover:text-gold">
-                {isZh ? "官方电话" : "Office Phone"}：{site.phone}
-              </a>
-            </li>
-            <li>
-              <a href={`tel:${site.mobile}`} className="hover:text-gold">
-                {isZh ? "业务手机" : "Mobile"}：{site.mobile}
-              </a>
-            </li>
-            <li>
-              <a href={`mailto:${site.email}`} className="hover:text-gold">
-                {site.email}
-              </a>
-            </li>
-          </ul>
+
+          <div className="fw-foot-company">
+            <span className="fw-foot-company-line">{site.nameZh}</span>
+            <span className="fw-foot-company-line">{site.addressZh}</span>
+            <span className="fw-foot-company-line">
+              <a href={`tel:${site.phone.replace(/-/g, "")}`}>{site.phone}</a> ·{" "}
+              <a href={`tel:${site.mobile}`}>{site.mobile}</a> ·{" "}
+              <a href={`mailto:${site.email}`}>{site.email}</a>
+            </span>
+            <br />
+            <span>
+              ICP备案号：
+              <a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener">
+                沪ICP备2026014871号
+              </a>{" "}
+              · 工信部备案查询 · {t.certNote}
+            </span>
+            <br />
+            <span className="fw-copy">{t.rights}</span>
+          </div>
         </div>
-      </div>
-      <div className="mx-auto mt-8 flex max-w-7xl flex-col gap-2 border-t border-white/10 pt-5 text-xs leading-6 text-white/50 md:flex-row md:items-center md:justify-between">
-        <span>
-          © {year} {isZh ? site.nameZh : site.nameEn}
-          {isZh ? " 版权所有" : " All rights reserved."}
-        </span>
-        <span>
-          {isZh ? "ICP备案号：沪ICP备2026014871号" : "ICP Filing: 沪ICP备2026014871号"} ·{" "}
-          <a
-            href="https://beian.miit.gov.cn/"
-            target="_blank"
-            rel="noreferrer"
-            className="hover:text-gold"
-          >
-            {isZh ? "工信部备案查询" : "MIIT Filing Lookup"}
-          </a>
-        </span>
-      </div>
-    </footer>
+      </footer>
+      {toast ? (
+        <div className="fw-toast show" role="status">
+          {toast}
+        </div>
+      ) : null}
+    </>
   );
 }
