@@ -118,8 +118,13 @@ function defaultStore(): Store {
 }
 
 function ensureDataDir() {
-  if (!fs.existsSync(dataDir)) {
-    fs.mkdirSync(dataDir, { recursive: true });
+  try {
+    if (!fs.existsSync(dataDir)) {
+      fs.mkdirSync(dataDir, { recursive: true });
+    }
+  } catch {
+    // Read-only filesystem (e.g. Vercel serverless): the data directory
+    // cannot be created, but the in-memory seed store still works.
   }
 }
 
@@ -176,9 +181,12 @@ function readStore(): Store {
   ensureDataDir();
 
   if (!fs.existsSync(storePath)) {
-    const store = defaultStore();
-    writeStore(store);
-    return store;
+    // No persisted store yet. On a writable filesystem the store used to
+    // be created here, but on a read-only filesystem (e.g. Vercel
+    // serverless, where data/*.json is gitignored and therefore absent)
+    // that write throws EROFS and crashes the page. The seed data in code
+    // is the source of truth, so render from it without writing.
+    return defaultStore();
   }
 
   const raw = fs.readFileSync(storePath, "utf8");
@@ -190,8 +198,14 @@ function readStore(): Store {
 }
 
 function writeStore(store: Store) {
-  ensureDataDir();
-  fs.writeFileSync(storePath, `${JSON.stringify(store, null, 2)}\n`, "utf8");
+  try {
+    ensureDataDir();
+    fs.writeFileSync(storePath, `${JSON.stringify(store, null, 2)}\n`, "utf8");
+  } catch {
+    // Read-only filesystem (e.g. Vercel serverless): persistence is
+    // skipped, but the in-memory store still serves the current request
+    // so mutations (e.g. inquiry submit) do not crash the page.
+  }
 }
 
 function withCategory(product: ProductStoredRecord, categories: ProductCategoryRecord[]): ProductRecord {
