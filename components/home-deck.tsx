@@ -4,6 +4,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
+import { useFwToast } from "@/components/fw-toast";
 import { fwStrings } from "@/lib/framework";
 import type { Locale } from "@/lib/site";
 
@@ -57,12 +58,7 @@ export default function HomeDeck({ locale, heroImage, chapters, scenarios }: Hom
   const [activeChapter, setActiveChapter] = useState(-1);
   const [activeIdx, setActiveIdx] = useState(0);
   const [isLight, setIsLight] = useState(false);
-  const [toast, setToast] = useState("");
-
-  const showToast = useCallback((message: string) => {
-    setToast(message);
-    window.setTimeout(() => setToast(""), 3200);
-  }, []);
+  const { showToast, toastNode } = useFwToast();
 
   const update = useCallback(() => {
     tickingRef.current = false;
@@ -311,11 +307,7 @@ export default function HomeDeck({ locale, heroImage, chapters, scenarios }: Hom
 
       <SiteFooter locale={locale} />
 
-      {toast ? (
-        <div className="fw-toast show" role="status">
-          {toast}
-        </div>
-      ) : null}
+      {toastNode}
     </>
   );
 }

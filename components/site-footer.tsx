@@ -3,6 +3,7 @@
 import { useState } from "react";
 import Link from "next/link";
 import { fwStrings } from "@/lib/framework";
+import { useFwToast } from "@/components/fw-toast";
 import { site, type Locale } from "@/lib/site";
 
 /**
@@ -11,14 +12,9 @@ import { site, type Locale } from "@/lib/site";
  */
 export function SiteFooter({ locale }: { locale: Locale }) {
   const t = fwStrings(locale);
-  const [toast, setToast] = useState("");
+  const { showToast, toastNode } = useFwToast();
   const [subscribed, setSubscribed] = useState(false);
   const [email, setEmail] = useState("");
-
-  function showToast(message: string) {
-    setToast(message);
-    window.setTimeout(() => setToast(""), 3200);
-  }
 
   const pending = (message: string) => () => showToast(message);
 
@@ -154,11 +150,7 @@ export function SiteFooter({ locale }: { locale: Locale }) {
           </div>
         </div>
       </footer>
-      {toast ? (
-        <div className="fw-toast show" role="status">
-          {toast}
-        </div>
-      ) : null}
+      {toastNode}
     </>
   );
 }
