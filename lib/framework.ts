@@ -19,7 +19,7 @@ export type DisplayGroup = {
   nameEn: string;
   /** 归入该展示分类的数据分类中文名（服务端按名解析为 id）。 */
   categoryNamesZh: string[];
-  /** 分类卡配图（站内实拍图）。 */
+  /** 分类卡配图（Pexels 免费商用图，2026-12-20 换图）。 */
   thumb: string;
   /** 章节 chips：消防应急装备为核对过的型号；其余为子类 / 分类标签。 */
   chipsZh: string[];
@@ -32,7 +32,7 @@ export const DISPLAY_GROUPS: DisplayGroup[] = [
     nameZh: "消防应急装备",
     nameEn: "Fire and Emergency Equipment",
     categoryNamesZh: ["消防应急装备", "消防救援装备"],
-    thumb: "/site-images/respiratory-scba-cylinder.jpg",
+    thumb: "/site-images/card-fire-emergency.jpg",
     chipsZh: ["M8-1800", "M8-2800", "iPak20", "T8500", "T8000", "C900"],
     chipsEn: ["M8-1800", "M8-2800", "iPak20", "T8500", "T8000", "C900"]
   },
@@ -41,7 +41,7 @@ export const DISPLAY_GROUPS: DisplayGroup[] = [
     nameZh: "呼吸防护",
     nameEn: "Respiratory Protection",
     categoryNamesZh: ["呼吸防护"],
-    thumb: "/site-images/industrial-respirator-team.jpg",
+    thumb: "/site-images/card-respiratory.jpg",
     chipsZh: ["随弃式口罩", "半面罩", "全面罩", "动力送风", "滤毒盒 / 滤棉"],
     chipsEn: ["Disposable", "Half mask", "Full face", "Powered air", "Filters"]
   },
@@ -50,7 +50,7 @@ export const DISPLAY_GROUPS: DisplayGroup[] = [
     nameZh: "消防服装",
     nameEn: "Fire Protective Clothing",
     categoryNamesZh: ["消防服装"],
-    thumb: "/site-images/firewear-firefighter-portrait.jpg",
+    thumb: "/site-images/card-firewear.jpg",
     chipsZh: ["灭火防护服", "抢险救援服", "消防靴", "消防手套"],
     chipsEn: ["Firefighting suits", "Rescue suits", "Fire boots", "Fire gloves"]
   },
@@ -59,7 +59,7 @@ export const DISPLAY_GROUPS: DisplayGroup[] = [
     nameZh: "灭火设备",
     nameEn: "Fire Extinguishing Equipment",
     categoryNamesZh: ["灭火设备"],
-    thumb: "/site-images/extinguishing-water-foam.jpg",
+    thumb: "/site-images/card-extinguishing.jpg",
     chipsZh: ["水基灭火器", "干粉灭火器", "二氧化碳灭火器", "专用灭火装置"],
     chipsEn: ["Water-based", "Dry powder", "CO2", "Special systems"]
   },
@@ -68,7 +68,7 @@ export const DISPLAY_GROUPS: DisplayGroup[] = [
     nameZh: "气体检测",
     nameEn: "Gas Detection",
     categoryNamesZh: ["气体检测"],
-    thumb: "/site-images/equipment-supply-compartments.jpg",
+    thumb: "/site-images/card-gas-detection.jpg",
     chipsZh: ["气体探测器", "火焰探测器", "红外探测"],
     chipsEn: ["Gas detectors", "Flame detectors", "Infrared"]
   },
@@ -77,7 +77,7 @@ export const DISPLAY_GROUPS: DisplayGroup[] = [
     nameZh: "工业安全",
     nameEn: "Industrial Safety",
     categoryNamesZh: ["眼面防护", "听力防护", "手部防护", "坠落防护", "工业安全", "工业安全综合"],
-    thumb: "/site-images/fire-truck-equipment-shelves.jpg",
+    thumb: "/site-images/card-industrial.jpg",
     chipsZh: ["安全帽", "安全鞋", "坠落防护", "气体检测", "洗消设备"],
     chipsEn: ["Helmets", "Safety shoes", "Fall protection", "Gas detection", "Decon"]
   }

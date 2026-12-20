@@ -5,20 +5,20 @@ import type { Locale } from "@/lib/site";
 
 export const dynamic = "force-dynamic";
 
-// 首页 5 个分类章（v29 定稿顺序）与站内实拍图。
+// 首页 5 个分类章（v29 定稿顺序）与配图（Pexels 免费商用图，2026-12-20 按图片应用方案换图）。
 const CHAPTER_IMAGES: Record<string, { image: string; alt: string }> = {
-  fire: { image: "/site-images/respiratory-scba-cylinder.jpg", alt: "正压式空气呼吸器气瓶、全面罩与头盔" },
-  resp: { image: "/site-images/industrial-respirator-team.jpg", alt: "佩戴全面罩的作业团队" },
-  wear: { image: "/site-images/firewear-firefighter-portrait.jpg", alt: "消防员身着灭火防护服，消防车前肖像" },
-  ext: { image: "/site-images/extinguishing-water-foam.jpg", alt: "消防员手持水枪喷射水雾灭火" },
-  ind: { image: "/site-images/fire-truck-equipment-shelves.jpg", alt: "消防员从消防车器材架取用阀门、油锯等器材" }
+  fire: { image: "/site-images/chapter-fire-emergency.jpg", alt: "消防员背负正压式空气呼吸器直面火墙" },
+  resp: { image: "/site-images/chapter-respiratory.jpg", alt: "红烟中佩戴全面罩的两名消防员" },
+  wear: { image: "/site-images/chapter-firewear.jpg", alt: "消防手套与火焰特写" },
+  ext: { image: "/site-images/chapter-extinguishing.jpg", alt: "身着银色隔热服的消防员持水枪压制火墙" },
+  ind: { image: "/site-images/chapter-industrial.jpg", alt: "海上平台橙色防护服作业人员佩戴全面罩列队" }
 };
 
 const SCENARIO_IMAGES = {
-  fire: { image: "/site-images/respiratory-scba-cylinder.jpg", alt: "正压式空气呼吸器气瓶、全面罩与头盔" },
-  industry: { image: "/site-images/rescue-tools-spreader.jpg", alt: "消防员手持液压破拆工具" },
-  height: { image: "/site-images/high-rise-rescue-ladder.jpg", alt: "云梯消防车参与高层救援" },
-  chemical: { image: "/site-images/industrial-respirator-team.jpg", alt: "佩戴全面罩的作业团队" }
+  fire: { image: "/site-images/scenario-fire-rescue.jpg", alt: "消防员在火焰训练现场作业" },
+  industry: { image: "/site-images/scenario-industry-maintenance.jpg", alt: "消防车器材舱内整齐陈列的救援器材" },
+  height: { image: "/site-images/scenario-height-work.jpg", alt: "云梯伸向高层建筑外立面" },
+  chemical: { image: "/site-images/scenario-hazmat.jpg", alt: "身着银色防化服的两名处置人员" }
 };
 
 export default function HomePage({ params }: { params: { locale: Locale } }) {
@@ -107,7 +107,7 @@ export default function HomePage({ params }: { params: { locale: Locale } }) {
   return (
     <HomeDeck
       locale={locale}
-      heroImage="/site-images/hero-fire-scene.jpg"
+      heroImage="/site-images/hero-msa-night.jpg"
       chapters={chapters}
       scenarios={scenarios}
     />
