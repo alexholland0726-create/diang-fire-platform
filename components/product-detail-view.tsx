@@ -35,7 +35,7 @@ type ProductDetailViewProps = {
  * 资料下载 → 同系列 → 询价表单。
  * 配置点选后同步“已选配置”与询价单。缺失的数据直接不显示，不留占位标签；
  * 样本目录与证书资料在询价区一行提示联系销售索取。
- * 图片一律固定 4:3 框 + object-cover，不同尺寸原图不再撑乱版式。
+ * 图片一律固定 4:3 框 + object-contain 白底完整显示，方形产品图不裁切。
  */
 export default function ProductDetailView({
   locale,
