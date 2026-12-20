@@ -7,12 +7,12 @@
 import { listCategories, listProducts } from "@/lib/db";
 import { DISPLAY_GROUPS, type DisplayGroupWithCount } from "@/lib/framework";
 
-/** 把数据分类中文名解析为当前数据文件里的分类 id（不存在的名字跳过）。 */
+/** 把数据分类中文名解析为当前数据文件里的分类 id（不存在的名字跳过）。
+ *  同名分类可能有多个（种子分类与服务器自定义分类重名，如「消防救援装备」），全部返回。 */
 export function resolveCategoryIds(namesZh: string[]): number[] {
-  const categories = listCategories();
-  return namesZh
-    .map((name) => categories.find((c) => c.nameZh === name)?.id)
-    .filter((id): id is number => typeof id === "number");
+  return listCategories()
+    .filter((c) => namesZh.includes(c.nameZh))
+    .map((c) => c.id);
 }
 
 /** 6 个展示分类 + 解析出的分类 id + 运行时算出的款数。 */

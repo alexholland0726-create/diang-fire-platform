@@ -80,23 +80,23 @@ export const productCategories = [
     key: "extinguishing",
     zh: "灭火设备",
     en: "Fire Extinguishing Equipment",
-    descZh: "覆盖水基、干粉、二氧化碳以及特殊场景灭火装置，适合园区和公共建筑配置。",
-    descEn: "Covers water-based, dry powder, CO2, and special extinguishing equipment for parks and buildings.",
+    descZh: "覆盖锂电池专用灭火装置与 D 类金属火灾灭火器，适合园区、仓储与特殊火灾场景配置。",
+    descEn: "Covers lithium-battery extinguishing systems and Class D extinguishers for parks, warehousing, and special fire risks.",
     serviceZh: "支持按场景配置、数量统计和资料归档。",
     serviceEn: "Supports scenario configuration, quantity planning, and document archiving.",
-    itemsZh: ["水基灭火器", "干粉灭火器", "二氧化碳灭火器", "专用灭火装置"],
-    itemsEn: ["Water-based extinguishers", "Dry powder units", "CO2 extinguishers", "Special systems"]
+    itemsZh: ["锂电池专用灭火装置", "D类金属火灾灭火器"],
+    itemsEn: ["Lithium-battery extinguishing", "Class D extinguishers"]
   },
   {
     key: "industrial-safety",
     zh: "工业安全",
     en: "Industrial Safety",
-    descZh: "面向石化、制造、仓储和有限空间作业，提供气体检测、防坠落、洗消等安全装备。",
-    descEn: "For chemical, manufacturing, warehousing, and confined-space work, including detection, fall protection, and decon.",
+    descZh: "面向石化、制造、仓储和高空作业，提供听力、眼面、手部、足部与坠落防护装备。",
+    descEn: "For chemical, manufacturing, warehousing, and work at height, covering hearing, eye, hand, foot, and fall protection.",
     serviceZh: "按风险场景匹配产品、标准与交付资料。",
     serviceEn: "Matches products, standards, and delivery documents by risk scenario.",
-    itemsZh: ["气体检测", "防坠落装备", "洗消设备", "有限空间作业防护"],
-    itemsEn: ["Gas detection", "Fall protection", "Decontamination", "Confined-space safety"]
+    itemsZh: ["听力防护", "眼面防护", "坠落防护", "足部防护"],
+    itemsEn: ["Hearing protection", "Eye & face protection", "Fall protection", "Foot protection"]
   }
 ];
 
@@ -131,7 +131,7 @@ export const markets = [
   {
     zh: "石油化工",
     en: "Oil, Gas and Chemical",
-    descZh: "气体检测、防爆照明、呼吸防护、应急洗消和个人防护用品。",
+    descZh: "气体检测、呼吸防护和个人防护用品。",
     descEn: "Gas detection, explosion-proof lighting, respiratory protection, decon, and PPE."
   },
   {

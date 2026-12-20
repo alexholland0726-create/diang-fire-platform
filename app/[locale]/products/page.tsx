@@ -4,15 +4,17 @@ import { SiteFooter } from "@/components/site-footer";
 import { listProducts } from "@/lib/db";
 import { displayName, displaySummary, fwStrings, productsForGroup } from "@/lib/framework";
 import { getDisplayGroups } from "@/lib/framework-server";
+import { productSubcategoryKey, subcategoriesForGroup } from "@/lib/taxonomy";
 import type { Locale } from "@/lib/site";
 
 export const dynamic = "force-dynamic";
 
 const PAGE_SIZE = 12;
 
-function pageHref(locale: Locale, group: string, page: number) {
+function pageHref(locale: Locale, group: string, page: number, sub?: string) {
   const query = new URLSearchParams();
   if (group !== "all") query.set("group", group);
+  if (group !== "all" && sub) query.set("sub", sub);
   if (page > 1) query.set("page", String(page));
   const qs = query.toString();
   return `/${locale}/products${qs ? `?${qs}` : ""}`;
@@ -20,7 +22,8 @@ function pageHref(locale: Locale, group: string, page: number) {
 
 /**
  * 分类目录页（目录页高保真稿 2026-12-10 的框架实现）：
- * 横排 6 张分类卡 + 大图产品网格（每页 12 款）+ 分页；点产品进详情页。
+ * 横排 6 张分类卡 + 二级子类筛选行 + 大图产品网格（每页 12 款）+ 分页；点产品进详情页。
+ * 筛选状态进 URL query（?group=resp&sub=scba&page=2），可分享、可返回恢复。
  * 展示分类按数据分类中文名匹配（服务端解析），款数运行时算出；
  * 当前无产品的分类卡不显示款数，无图产品用中性色块占位、不带文字。
  * 详情返回恢复原分类 / 页码：详情链接带 from 参数，详情页用它作返回地址。
@@ -30,7 +33,7 @@ export default function ProductsPage({
   searchParams
 }: {
   params: { locale: Locale };
-  searchParams?: { group?: string; page?: string };
+  searchParams?: { group?: string; sub?: string; page?: string };
 }) {
   const locale = params.locale === "en" ? "en" : "zh";
   const isZh = locale === "zh";
@@ -41,15 +44,31 @@ export default function ProductsPage({
   const page = Math.max(1, Number(searchParams?.page) || 1);
 
   const allProducts = listProducts().filter((p) => p.status === "PUBLISHED");
-  const filtered =
+  const groupProducts =
     activeGroup === "all" || !activeGroupDef
       ? allProducts
       : productsForGroup(activeGroupDef, allProducts);
 
+  // 二级子类筛选：只在大类内出现；sub 不属于当前大类时忽略（回落到全部）。
+  const groupSubs = activeGroupDef ? subcategoriesForGroup(activeGroupDef.key) : [];
+  const activeSubDef =
+    activeGroupDef && searchParams?.sub
+      ? groupSubs.find((sub) => sub.key === searchParams.sub)
+      : undefined;
+  const subCounts = new Map(
+    groupSubs.map((sub) => [
+      sub.key,
+      groupProducts.filter((p) => productSubcategoryKey(p) === sub.key).length
+    ])
+  );
+  const filtered = activeSubDef
+    ? groupProducts.filter((p) => productSubcategoryKey(p) === activeSubDef.key)
+    : groupProducts;
+
   const totalPages = Math.max(1, Math.ceil(filtered.length / PAGE_SIZE));
   const safePage = Math.min(page, totalPages);
   const pageProducts = filtered.slice((safePage - 1) * PAGE_SIZE, safePage * PAGE_SIZE);
-  const catalogUrl = pageHref(locale, activeGroup, safePage);
+  const catalogUrl = pageHref(locale, activeGroup, safePage, activeSubDef?.key);
 
   return (
     <>
@@ -97,15 +116,44 @@ export default function ProductsPage({
           <div className="mt-8 flex flex-wrap items-baseline gap-3 border-b border-[#d2cdc4] pb-4">
             <span className="t-6">
               {activeGroupDef
-                ? isZh
-                  ? activeGroupDef.nameZh
-                  : activeGroupDef.nameEn
+                ? `${isZh ? activeGroupDef.nameZh : activeGroupDef.nameEn}${
+                    activeSubDef
+                      ? ` / ${isZh ? activeSubDef.nameZh : activeSubDef.nameEn}`
+                      : ""
+                  }`
                 : t.allProducts}
             </span>
             <span className="text-sm text-[#7a716d]">
               {t.totalCount(filtered.length)} · {t.perPageNote}
             </span>
           </div>
+
+          {/* 二级子类筛选行（选大类后出现，移动端横向滚动） */}
+          {activeGroupDef && groupSubs.length > 1 ? (
+            <nav className="fw-sub-row" aria-label={isZh ? "二级分类" : "Subcategories"}>
+              <Link
+                href={pageHref(locale, activeGroup, 1)}
+                className={`fw-sub-btn${!activeSubDef ? " on" : ""}`}
+                aria-current={!activeSubDef ? "true" : undefined}
+              >
+                {isZh ? "全部" : "All"}
+                <span className="fw-sub-count">{groupProducts.length}</span>
+              </Link>
+              {groupSubs
+                .filter((sub) => (subCounts.get(sub.key) ?? 0) > 0)
+                .map((sub) => (
+                  <Link
+                    key={sub.key}
+                    href={pageHref(locale, activeGroup, 1, sub.key)}
+                    className={`fw-sub-btn${activeSubDef?.key === sub.key ? " on" : ""}`}
+                    aria-current={activeSubDef?.key === sub.key ? "true" : undefined}
+                  >
+                    {isZh ? sub.nameZh : sub.nameEn}
+                    <span className="fw-sub-count">{subCounts.get(sub.key)}</span>
+                  </Link>
+                ))}
+            </nav>
+          ) : null}
 
           {/* 产品网格 */}
           {pageProducts.length ? (
@@ -163,7 +211,7 @@ export default function ProductsPage({
               {Array.from({ length: totalPages }, (_, i) => i + 1).map((n) => (
                 <Link
                   key={n}
-                  href={pageHref(locale, activeGroup, n)}
+                  href={pageHref(locale, activeGroup, n, activeSubDef?.key)}
                   aria-current={n === safePage ? "page" : undefined}
                   className={`fw-pager-btn${n === safePage ? " on" : ""}`}
                 >

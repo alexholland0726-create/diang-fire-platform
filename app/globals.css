@@ -487,6 +487,38 @@ a {
 }
 .fw-pager-btn.on { background: #191878; border-color: #191878; color: #fff; }
 
+/* 二级子类筛选行：单行横向滚动，不换行挤压 */
+.fw-sub-row {
+  display: flex;
+  gap: 8px;
+  margin-top: 16px;
+  overflow-x: auto;
+  padding-bottom: 4px;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+}
+.fw-sub-row::-webkit-scrollbar { display: none; }
+.fw-sub-btn {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 40px;
+  padding: 0 14px;
+  border: 1px solid #d2cdc4;
+  border-radius: 999px;
+  background: #fff;
+  font-size: 14px;
+  font-weight: 700;
+  color: #241f21;
+  white-space: nowrap;
+  transition: border-color 180ms ease, background 180ms ease, color 180ms ease;
+}
+.fw-sub-btn:active { transform: scale(0.99); }
+.fw-sub-btn.on { background: #191878; border-color: #191878; color: #fff; }
+.fw-sub-count { font-size: 12px; font-weight: 400; color: #7a716d; }
+.fw-sub-btn.on .fw-sub-count { color: rgba(255, 255, 255, 0.75); }
+
 /* ============================================================
    详情页
    ============================================================ */

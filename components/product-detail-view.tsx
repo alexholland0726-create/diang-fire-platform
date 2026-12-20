@@ -7,10 +7,12 @@ import {
   displayName,
   displaySummary,
   fwStrings,
+  groupForProduct,
   parseSpecs,
   specValue,
   type DisplayGroup
 } from "@/lib/framework";
+import { productSubcategoryKey, subcategoryDef } from "@/lib/taxonomy";
 import type { ProductRecord } from "@/lib/db";
 import type { Locale } from "@/lib/site";
 
@@ -47,7 +49,23 @@ export default function ProductDetailView({
   const isZh = locale === "zh";
   const name = displayName(product, locale);
   const summary = displaySummary(product, locale);
-  const categoryName = isZh ? product.categoryNameZh : product.categoryNameEn;
+  // 一级大类 + 二级子类（受控词表）；词表没有时回落到数据分类名/自由文本子类。
+  const group = groupForProduct(product);
+  const subDef = subcategoryDef(productSubcategoryKey(product));
+  const categoryName = group
+    ? isZh
+      ? group.nameZh
+      : group.nameEn
+    : isZh
+      ? product.categoryNameZh
+      : product.categoryNameEn;
+  const subcategoryName = subDef
+    ? isZh
+      ? subDef.nameZh
+      : subDef.nameEn
+    : isZh
+      ? product.subcategoryZh
+      : product.subcategoryEn;
 
   const gallery = useMemo(
     () => Array.from(new Set([product.imageUrl, ...(product.images || [])].filter(Boolean))),
@@ -103,9 +121,24 @@ export default function ProductDetailView({
           <Link href={backHref}>{t.backToCatalog}</Link>
         </div>
         <div className="fw-tags">
-          <span className="fw-tag-cat">{categoryName}</span>
-          {product.subcategoryZh ? (
-            <span className="fw-tag-sub">{isZh ? product.subcategoryZh : product.subcategoryEn}</span>
+          {group ? (
+            <Link className="fw-tag-cat" href={`/${locale}/products?group=${group.key}`}>
+              {categoryName}
+            </Link>
+          ) : (
+            <span className="fw-tag-cat">{categoryName}</span>
+          )}
+          {subcategoryName ? (
+            group && subDef ? (
+              <Link
+                className="fw-tag-sub"
+                href={`/${locale}/products?group=${group.key}&sub=${subDef.key}`}
+              >
+                {subcategoryName}
+              </Link>
+            ) : (
+              <span className="fw-tag-sub">{subcategoryName}</span>
+            )
           ) : null}
         </div>
       </div>
@@ -209,10 +242,10 @@ export default function ProductDetailView({
                   <td>{product.sku}</td>
                 </tr>
               ) : null}
-              {(isZh ? product.subcategoryZh : product.subcategoryEn) ? (
+              {subcategoryName ? (
                 <tr>
                   <th>{t.subcategory}</th>
-                  <td>{isZh ? product.subcategoryZh : product.subcategoryEn}</td>
+                  <td>{subcategoryName}</td>
                 </tr>
               ) : null}
               {specs.map((row, i) => (
