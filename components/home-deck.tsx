@@ -172,7 +172,7 @@ export default function HomeDeck({ locale, heroImage, chapters, scenarios }: Hom
             ref={heroImgRef}
             className="fw-screen-photo fw-hero-img"
             src={heroImage}
-            alt="消防员佩戴正压式空气呼吸器走向火灾现场"
+            alt="消防员背负正压式空气呼吸器直面火墙"
             onAnimationEnd={(e) => {
               e.currentTarget.style.animation = "none";
             }}
