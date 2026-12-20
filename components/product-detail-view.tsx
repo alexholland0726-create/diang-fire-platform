@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
+import Image from "next/image";
 import Link from "next/link";
 import { InquiryForm } from "@/components/inquiry-form";
 import {
@@ -149,7 +150,21 @@ export default function ProductDetailView({
           {gallery.length ? (
             <>
               <div className="fw-media-main reveal">
-                <img src={mainImage} alt={name} />
+                {mainImage.startsWith("/") ? (
+                  <Image
+                    src={mainImage}
+                    alt={name}
+                    fill
+                    quality={90}
+                    sizes="(max-width: 768px) 100vw, 720px"
+                    priority
+                  />
+                ) : (
+                  // External image URLs are not in next.config remotePatterns;
+                  // serve them as-is instead of breaking the page.
+                  // eslint-disable-next-line @next/next/no-img-element
+                  <img src={mainImage} alt={name} />
+                )}
               </div>
               {gallery.length > 1 ? (
                 <div className="fw-thumbs">

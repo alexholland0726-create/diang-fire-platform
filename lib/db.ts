@@ -144,7 +144,20 @@ function normalizeStore(store: Partial<Store>): Store {
   const storedProducts = store.products || [];
   const seededProducts = productSeeds.map((seed) => {
     const existing = storedProducts.find((product) => product.id === seed.id);
-    return existing ? { ...seed, ...existing } : seed;
+    if (!existing) return seed;
+    const merged = { ...seed, ...existing };
+    // Seed product images are maintained in code (official-site HD images
+    // under public/product-images). The server data file may still carry
+    // stale uploaded image paths for the same id, which used to shadow the
+    // seed image (e.g. G1/M8 detail pages). When the seed defines an
+    // image, it wins; other fields keep the stored-record precedence.
+    // Custom (non-seed) products are unaffected.
+    if (seed.imageUrl) {
+      merged.imageUrl = seed.imageUrl;
+      merged.images = seed.images;
+      merged.imageSourceUrl = seed.imageSourceUrl;
+    }
+    return merged;
   });
   const customProducts = storedProducts.filter(
     (product) => !productSeeds.some((seed) => seed.id === product.id)
