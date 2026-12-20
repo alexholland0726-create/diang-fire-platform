@@ -74,7 +74,7 @@ export default function ProductsPage({
               href={pageHref(locale, "all", 1)}
               className={`fw-cat-card${activeGroup === "all" ? " on" : ""}`}
             >
-              <span className="fw-cat-thumb" style={{ backgroundImage: "url(/site-images/hero-fire-scene.jpg)" }} />
+              <span className="fw-cat-thumb" style={{ backgroundImage: "url(/site-images/card-all-products.jpg)" }} />
               <span className="fw-cat-name">{t.allProducts}</span>
               <span className="fw-cat-count">{t.totalCount(allProducts.length)}</span>
             </Link>
