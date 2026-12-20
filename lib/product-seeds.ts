@@ -34,10 +34,14 @@ export const productSeeds: ProductStoredRecord[] = [
     summaryEn: "N95 particulate respirator for hot, humid, or long-duration heavy-duty work.",
     subcategoryZh: "随弃式防颗粒物口罩",
     subcategoryEn: "Disposable particulate respirator",
-    specs: "认证：美国 NIOSH N95 和中国 KN95\n包装：10个/盒，8盒/箱=80个",
+    specs: "认证：美国 NIOSH N95 和中国 KN95\n特点：特别适合湿热环境或长时间重体力劳动使用\n包装：10个/盒，8盒/箱=80个",
     sourceUrl: "https://www.3m.com.cn/3M/zh_CN/company-cn/",
-    sourceDocument: "3M个人安全防护产品目录2025版，第7页",
-    imageSourceUrl: "PDF第7页，待裁切单品高清图"
+    sourceDocument: "3M个人安全防护产品目录2025版，PDF第7页（印刷页4）",
+    imageSourceUrl: "3M 2025目录PDF第7页内嵌单品图提取",
+    imageUrl: "/product-images/featured/3m-8511cn.jpg",
+    images: [
+      "/product-images/featured/3m-8511cn.jpg"
+    ]
   }),
   product({
     id: 2,
@@ -50,10 +54,14 @@ export const productSeeds: ProductStoredRecord[] = [
     summaryEn: "Particulate respirator for construction, mining, foundry, woodworking, electronics, pharmaceutical, material handling, and grinding work.",
     subcategoryZh: "随弃式防颗粒物口罩",
     subcategoryEn: "Disposable particulate respirator",
-    specs: "认证：美国 NIOSH N95 和中国 KN95\n包装：20个/盒，8盒/箱=160个",
+    specs: "认证：美国 NIOSH N95 和中国 KN95\n适用：建筑、矿山、铸造、木加工、电子、制药、物料处理及打磨等作业的颗粒物防护\n包装：20个/盒，8盒/箱=160个",
     sourceUrl: "https://www.3m.com.cn/3M/zh_CN/company-cn/",
-    sourceDocument: "3M个人安全防护产品目录2025版，第7页",
-    imageSourceUrl: "PDF第7页，待裁切单品高清图"
+    sourceDocument: "3M个人安全防护产品目录2025版，PDF第7页（印刷页4）",
+    imageSourceUrl: "3M 2025目录PDF第7页内嵌单品图提取",
+    imageUrl: "/product-images/featured/3m-8210cn.jpg",
+    images: [
+      "/product-images/featured/3m-8210cn.jpg"
+    ]
   }),
   product({
     id: 3,
@@ -66,10 +74,14 @@ export const productSeeds: ProductStoredRecord[] = [
     summaryEn: "Particulate respirator with organic vapor nuisance odor relief for foundry, laboratory, agriculture, petrochemical, primer, and cleaning applications.",
     subcategoryZh: "异味减除防颗粒物口罩",
     subcategoryEn: "Nuisance odor particulate respirator",
-    specs: "认证：美国 NIOSH R95 和中国 KN95\n包装：20个/盒，6盒/箱=120个",
+    specs: "认证：美国 NIOSH R95 和中国 KN95\n适用：颗粒物及有机蒸气异味防护，可用于铸造、实验室、农业、石化、底漆、清洁等行业\n包装：20个/盒，6盒/箱=120个",
     sourceUrl: "https://www.3m.com.cn/3M/zh_CN/company-cn/",
-    sourceDocument: "3M个人安全防护产品目录2025版，第8页",
-    imageSourceUrl: "PDF第8页，待裁切单品高清图"
+    sourceDocument: "3M个人安全防护产品目录2025版，PDF第8页（印刷页5）",
+    imageSourceUrl: "3M 2025目录PDF第8页内嵌单品图提取",
+    imageUrl: "/product-images/featured/3m-8247cn.jpg",
+    images: [
+      "/product-images/featured/3m-8247cn.jpg"
+    ]
   }),
   product({
     id: 4,
@@ -103,10 +115,14 @@ export const productSeeds: ProductStoredRecord[] = [
     summaryEn: "Particulate respirator with activated carbon layer for nuisance organic vapor relief.",
     subcategoryZh: "异味减除防颗粒物口罩",
     subcategoryEn: "Nuisance odor particulate respirator",
-    specs: "防护：颗粒物及有机蒸气异味\n包装：25个/盒，10盒/箱=250个",
+    specs: "防护：颗粒物及有机蒸气异味\n滤材：高效静电滤材及特效活性炭层\n适用：石化、化工、金属冶炼及加工等行业\n包装：25个/盒，10盒/箱=250个",
     sourceUrl: "https://www.3m.com.cn/3M/zh_CN/company-cn/",
-    sourceDocument: "3M个人安全防护产品目录2025版，第11页",
-    imageSourceUrl: "PDF第11页，待裁切单品高清图"
+    sourceDocument: "3M个人安全防护产品目录2025版，PDF第11页（印刷页8）",
+    imageSourceUrl: "3M 2025目录PDF第11页内嵌单品图提取",
+    imageUrl: "/product-images/featured/3m-9541-9542.jpg",
+    images: [
+      "/product-images/featured/3m-9541-9542.jpg"
+    ]
   }),
   product({
     id: 6,
@@ -119,10 +135,14 @@ export const productSeeds: ProductStoredRecord[] = [
     summaryEn: "Level-dependent hearing protector with listed SNR 27 dB and NRR 21 dB.",
     subcategoryZh: "环境声音功能耳罩",
     subcategoryEn: "Level-dependent earmuff",
-    specs: "SNR：27dB\nNRR：21dB",
+    specs: "SNR：27dB\nNRR：21dB\n佩戴方式：头带式（薄型）\n环境声音：5档音量调节，控制在不超过82dB\n续航：连续运作100小时，无人使用后4小时自动关闭\n接口：3.5毫米接孔，可连接电话或双向无线电（只听功能）\n罩杯：双层罩杯设计，电路置于最外侧",
     sourceUrl: "https://www.3m.com.cn/3M/zh_CN/company-cn/",
-    sourceDocument: "3M个人安全防护产品目录2025版，第71页",
-    imageSourceUrl: "PDF第71页，待裁切单品高清图"
+    sourceDocument: "3M个人安全防护产品目录2025版，PDF第69–71页（印刷页66–68）",
+    imageSourceUrl: "3M 2025目录PDF第69页内嵌单品图提取",
+    imageUrl: "/product-images/featured/3m-peltor-protac-iii-mt13h220a.jpg",
+    images: [
+      "/product-images/featured/3m-peltor-protac-iii-mt13h220a.jpg"
+    ]
   }),
   product({
     id: 7,
@@ -135,10 +155,14 @@ export const productSeeds: ProductStoredRecord[] = [
     summaryEn: "Helmet-attached level-dependent hearing protector with listed SNR 26 dB and NRR 19 dB.",
     subcategoryZh: "环境声音功能耳罩",
     subcategoryEn: "Level-dependent earmuff",
-    specs: "SNR：26dB\nNRR：19dB",
+    specs: "SNR：26dB\nNRR：19dB\n佩戴方式：挂安全帽式（薄型）\n环境声音：5档音量调节，控制在不超过82dB\n续航：连续运作100小时，无人使用后4小时自动关闭\n接口：3.5毫米接孔，可连接电话或双向无线电（只听功能）\n罩杯：双层罩杯设计，电路置于最外侧",
     sourceUrl: "https://www.3m.com.cn/3M/zh_CN/company-cn/",
-    sourceDocument: "3M个人安全防护产品目录2025版，第71页",
-    imageSourceUrl: "PDF第71页，待裁切单品高清图"
+    sourceDocument: "3M个人安全防护产品目录2025版，PDF第69–71页（印刷页66–68）",
+    imageSourceUrl: "3M 2025目录PDF第69页内嵌单品图提取",
+    imageUrl: "/product-images/featured/3m-peltor-protac-iii-mt13h220p3e.jpg",
+    images: [
+      "/product-images/featured/3m-peltor-protac-iii-mt13h220p3e.jpg"
+    ]
   }),
   product({
     id: 8,
@@ -151,10 +175,14 @@ export const productSeeds: ProductStoredRecord[] = [
     summaryEn: "Level-dependent hearing protector with listed SNR 32 dB and NRR 26 dB.",
     subcategoryZh: "环境声音功能耳罩",
     subcategoryEn: "Level-dependent earmuff",
-    specs: "SNR：32dB\nNRR：26dB",
+    specs: "SNR：32dB\nNRR：26dB\n佩戴方式：头带式\n环境声音：5档音量调节，控制在不超过82dB\n续航：连续运作100小时，无人使用后4小时自动关闭\n接口：3.5毫米接孔，可连接电话或双向无线电（只听功能）\n罩杯：双层罩杯设计，电路置于最外侧",
     sourceUrl: "https://www.3m.com.cn/3M/zh_CN/company-cn/",
-    sourceDocument: "3M个人安全防护产品目录2025版，第71页",
-    imageSourceUrl: "PDF第71页，待裁切单品高清图"
+    sourceDocument: "3M个人安全防护产品目录2025版，PDF第69–71页（印刷页66–68）",
+    imageSourceUrl: "3M 2025目录PDF第69页内嵌单品图提取",
+    imageUrl: "/product-images/featured/3m-peltor-protac-iii-mt13h221a.jpg",
+    images: [
+      "/product-images/featured/3m-peltor-protac-iii-mt13h221a.jpg"
+    ]
   }),
   product({
     id: 9,
@@ -167,10 +195,14 @@ export const productSeeds: ProductStoredRecord[] = [
     summaryEn: "Helmet-attached level-dependent hearing protector with listed SNR 31 dB and NRR 23 dB.",
     subcategoryZh: "环境声音功能耳罩",
     subcategoryEn: "Level-dependent earmuff",
-    specs: "SNR：31dB\nNRR：23dB",
+    specs: "SNR：31dB\nNRR：23dB\n佩戴方式：挂安全帽式\n环境声音：5档音量调节，控制在不超过82dB\n续航：连续运作100小时，无人使用后4小时自动关闭\n接口：3.5毫米接孔，可连接电话或双向无线电（只听功能）\n罩杯：双层罩杯设计，电路置于最外侧",
     sourceUrl: "https://www.3m.com.cn/3M/zh_CN/company-cn/",
-    sourceDocument: "3M个人安全防护产品目录2025版，第71页",
-    imageSourceUrl: "PDF第71页，待裁切单品高清图"
+    sourceDocument: "3M个人安全防护产品目录2025版，PDF第69–71页（印刷页66–68）",
+    imageSourceUrl: "3M 2025目录PDF第69页内嵌单品图提取",
+    imageUrl: "/product-images/featured/3m-peltor-protac-iii-mt13h221p3e.jpg",
+    images: [
+      "/product-images/featured/3m-peltor-protac-iii-mt13h221p3e.jpg"
+    ]
   }),
   product({
     id: 10,
@@ -183,10 +215,14 @@ export const productSeeds: ProductStoredRecord[] = [
     summaryEn: "Noise-reducing communication headset with listed SNR 31 dB and NRR 26 dB.",
     subcategoryZh: "降噪通讯耳罩",
     subcategoryEn: "Communication earmuff",
-    specs: "SNR：31dB\nNRR：26dB",
+    specs: "SNR：31dB\nNRR：26dB\n连接：蓝牙无线连接，多点连接可连接2台蓝牙设备\n功能：环境声音功能、语音激活技术、内置语音菜单、音量调节\n对讲：通过FLX2连接线连接对讲机实现多人单工通话\n麦克风：噪声消减麦克风，入口IP68防护\n3M货号：UU010123543",
     sourceUrl: "https://www.3m.com.cn/3M/zh_CN/company-cn/",
-    sourceDocument: "3M个人安全防护产品目录2025版，第71页",
-    imageSourceUrl: "PDF第71页，待裁切单品高清图"
+    sourceDocument: "3M个人安全防护产品目录2025版，PDF第70–71页（印刷页67–68）",
+    imageSourceUrl: "3M 2025目录PDF第70页内嵌单品图提取",
+    imageUrl: "/product-images/featured/3m-peltor-ws-protac-xpi-mt15h7aws6-111.jpg",
+    images: [
+      "/product-images/featured/3m-peltor-ws-protac-xpi-mt15h7aws6-111.jpg"
+    ]
   }),
   product({
     id: 11,
@@ -299,10 +335,14 @@ export const productSeeds: ProductStoredRecord[] = [
     summaryEn: "Reusable earplug with no-roll design and contoured fit.",
     subcategoryZh: "可重复使用耳塞",
     subcategoryEn: "Reusable earplug",
-    specs: "产品描述：Quiet\n形状：钟型",
+    specs: "订货号：QD30\nSNR：27dB\nNRR：26dB\n形状：钟型\n带线：是\n特点：免揉搓设计、波浪状外形贴合耳道、表面光滑易清洗",
     sourceUrl: "https://www.honeywell.com.cn/products-services/building-technologies/fire",
-    sourceDocument: "霍尼韦尔 PPE综合样本最新，第14页",
-    imageSourceUrl: "PDF第14页，待裁切单品高清图"
+    sourceDocument: "霍尼韦尔个人防护产品目录，PDF第14页（印刷页14）",
+    imageSourceUrl: "霍尼韦尔目录PDF第14页内嵌单品图提取",
+    imageUrl: "/product-images/featured/honeywell-quiet-qd30.jpg",
+    images: [
+      "/product-images/featured/honeywell-quiet-qd30.jpg"
+    ]
   }),
   product({
     id: 17,
@@ -315,10 +355,14 @@ export const productSeeds: ProductStoredRecord[] = [
     summaryEn: "Reusable earplug using SmartFit material technology.",
     subcategoryZh: "可重复使用耳塞",
     subcategoryEn: "Reusable earplug",
-    specs: "特点：可拆卸尼龙耳塞线，带 HearPack 耳塞盒",
+    specs: "订货号：SMF-30\nSNR：30dB\nNRR：25dB\n形状：圣诞树型\n带线：可拆卸尼龙耳塞线，带HearPack耳塞盒\n特点：舒适材料技术利用佩戴者体温改变耳塞外形贴合耳道，一个型号适合所有佩戴者",
     sourceUrl: "https://www.honeywell.com.cn/products-services/building-technologies/fire",
-    sourceDocument: "霍尼韦尔 PPE综合样本最新，第14页",
-    imageSourceUrl: "PDF第14页，待裁切单品高清图"
+    sourceDocument: "霍尼韦尔个人防护产品目录，PDF第14页（印刷页14）",
+    imageSourceUrl: "霍尼韦尔目录PDF第14页内嵌单品图提取",
+    imageUrl: "/product-images/featured/honeywell-smartfit-smf-30.jpg",
+    images: [
+      "/product-images/featured/honeywell-smartfit-smf-30.jpg"
+    ]
   }),
   product({
     id: 18,
@@ -331,10 +375,14 @@ export const productSeeds: ProductStoredRecord[] = [
     summaryEn: "Dual-material reusable earplug with handling stem and soft flanges.",
     subcategoryZh: "可重复使用耳塞",
     subcategoryEn: "Reusable earplug",
-    specs: "产品描述：Fusion 大号（蓝色）",
+    specs: "订货号：FUS30-HP\nSNR：33dB\nNRR：27dB\n形状：圣诞树型\n规格：Fusion大号（蓝色）\n带线：可拆卸尼龙耳塞线，带HearPack耳塞盒\n特点：双材料设计，FlexiFirm核心柱方便拿捏，SoftFlange柔软侧翼密封耳道",
     sourceUrl: "https://www.honeywell.com.cn/products-services/building-technologies/fire",
-    sourceDocument: "霍尼韦尔 PPE综合样本最新，第14页",
-    imageSourceUrl: "PDF第14页，待裁切单品高清图"
+    sourceDocument: "霍尼韦尔个人防护产品目录，PDF第14页（印刷页14）",
+    imageSourceUrl: "霍尼韦尔目录PDF第14页内嵌单品图提取",
+    imageUrl: "/product-images/featured/honeywell-fusion-fus30-hp.jpg",
+    images: [
+      "/product-images/featured/honeywell-fusion-fus30-hp.jpg"
+    ]
   }),
   product({
     id: 19,
@@ -347,10 +395,14 @@ export const productSeeds: ProductStoredRecord[] = [
     summaryEn: "Lightweight economical earmuff for a range of work environments.",
     subcategoryZh: "隔音耳罩",
     subcategoryEn: "Earmuff",
-    specs: "订货号：MACH1-R024W（浅灰白）",
+    specs: "订货号：MACH1-R024W（浅灰白）\nSNR：23dB\nNRR：18dB\n特点：经济型、超级轻便设计、绝缘设计可应用于各种环境、多色版本可选",
     sourceUrl: "https://www.honeywell.com.cn/products-services/building-technologies/fire",
-    sourceDocument: "霍尼韦尔 PPE综合样本最新，第17页",
-    imageSourceUrl: "PDF第17页，待裁切单品高清图"
+    sourceDocument: "霍尼韦尔个人防护产品目录，PDF第17页（印刷页17）",
+    imageSourceUrl: "霍尼韦尔目录PDF第17页内嵌单品图提取",
+    imageUrl: "/product-images/featured/honeywell-mach1-mach1-r024w.jpg",
+    images: [
+      "/product-images/featured/honeywell-mach1-mach1-r024w.jpg"
+    ]
   }),
   product({
     id: 20,
@@ -363,10 +415,14 @@ export const productSeeds: ProductStoredRecord[] = [
     summaryEn: "Electronic earmuff with impulse noise reduction and voice amplification.",
     subcategoryZh: "电子耳罩",
     subcategoryEn: "Electronic earmuff",
-    specs: "SNR：25dB\nNRR：22dB",
+    specs: "订货号：R-01526（迷彩绿）/ 1030942（黑）\nSNR：25dB\nNRR：22dB\n类型：头戴型电子耳罩\n电池：2节AAA电池\n接口：可外接MP3的3.5mm音源插口\n特点：主动脉冲噪音降噪同时放大人声、4小时不使用自动待机、折叠式设计、防水设计",
     sourceUrl: "https://www.honeywell.com.cn/products-services/building-technologies/fire",
-    sourceDocument: "霍尼韦尔 PPE综合样本最新，第17页",
-    imageSourceUrl: "PDF第17页，待裁切单品高清图"
+    sourceDocument: "霍尼韦尔个人防护产品目录，PDF第17页（印刷页17）",
+    imageSourceUrl: "霍尼韦尔目录PDF第17页内嵌单品图提取",
+    imageUrl: "/product-images/featured/honeywell-impact-r-01526.jpg",
+    images: [
+      "/product-images/featured/honeywell-impact-r-01526.jpg"
+    ]
   }),
   product({
     id: 21,
@@ -421,10 +477,14 @@ export const productSeeds: ProductStoredRecord[] = [
     summaryEn: "Asian-fit impact safety eyewear with soft nose pad, temples, and panoramic lens.",
     subcategoryZh: "防冲击眼镜",
     subcategoryEn: "Impact safety glasses",
-    specs: "镜架及镜腿：蓝色\n镜片：透明\n防刮擦：是\n防雾：是",
+    specs: "订货号：100100\n镜架及镜腿：蓝色\n镜片：透明\n防刮擦：是\n防雾：是\n使用环境：室内/外环境\n标准：符合中国GB及美国ANSI标准\n特点：亚洲款设计、柔软鼻垫和可调节镜腿、一体式全景镜片、镜框防滑握点",
     sourceUrl: "https://www.honeywell.com.cn/products-services/building-technologies/fire",
-    sourceDocument: "霍尼韦尔 PPE综合样本最新，第22页",
-    imageSourceUrl: "PDF第22页，待裁切单品高清图"
+    sourceDocument: "霍尼韦尔个人防护产品目录，PDF第22页（印刷页22）",
+    imageSourceUrl: "霍尼韦尔目录PDF第22页内嵌单品图提取",
+    imageUrl: "/product-images/featured/honeywell-s200a-100100.jpg",
+    images: [
+      "/product-images/featured/honeywell-s200a-100100.jpg"
+    ]
   }),
   product({
     id: 24,
@@ -500,10 +560,14 @@ export const productSeeds: ProductStoredRecord[] = [
     summaryEn: "Two-point full body harness with elastic webbing and front web loop.",
     subcategoryZh: "全身式安全带",
     subcategoryEn: "Full body harness",
-    specs: "产品描述：双挂点全身式安全带\n符合标准：GB6095",
+    specs: "订货号：1002849A\n挂点：背部D型环、胸前织带环\n扣具：搭扣式胸带扣和腿带扣\n织带：弹性织带\n符合标准：GB6095",
     sourceUrl: "https://www.honeywell.com.cn/products-services/building-technologies/fire",
-    sourceDocument: "霍尼韦尔 PPE综合样本最新，第112页",
-    imageSourceUrl: "PDF第112页，待裁切单品高清图"
+    sourceDocument: "霍尼韦尔个人防护产品目录，PDF第112页（印刷页113）",
+    imageSourceUrl: "霍尼韦尔目录PDF第112页内嵌单品图提取",
+    imageUrl: "/product-images/featured/honeywell-duraflex-1002849a.jpg",
+    images: [
+      "/product-images/featured/honeywell-duraflex-1002849a.jpg"
+    ]
   }),
   product({
     id: 28,
@@ -516,10 +580,14 @@ export const productSeeds: ProductStoredRecord[] = [
     summaryEn: "DuraFlex harness with dorsal D-ring and metal front ring.",
     subcategoryZh: "全身式安全带",
     subcategoryEn: "Full body harness",
-    specs: "产品描述：双挂点全身式安全带\n符合标准：GB6095",
+    specs: "订货号：1002853A\n挂点：背部D型环、胸前部金属环\n扣具：搭扣式胸带扣和腿带扣\n织带：弹性织带\n符合标准：GB6095",
     sourceUrl: "https://www.honeywell.com.cn/products-services/building-technologies/fire",
-    sourceDocument: "霍尼韦尔 PPE综合样本最新，第112页",
-    imageSourceUrl: "PDF第112页，待裁切单品高清图"
+    sourceDocument: "霍尼韦尔个人防护产品目录，PDF第112页（印刷页113）",
+    imageSourceUrl: "霍尼韦尔目录PDF第112页内嵌单品图提取",
+    imageUrl: "/product-images/featured/honeywell-duraflex-1002853a.jpg",
+    images: [
+      "/product-images/featured/honeywell-duraflex-1002853a.jpg"
+    ]
   }),
   product({
     id: 29,
@@ -564,10 +632,14 @@ export const productSeeds: ProductStoredRecord[] = [
     summaryEn: "Thermoplastic half-mask respirator for Advantage filters, small size.",
     subcategoryZh: "半面罩呼吸器",
     subcategoryEn: "Half-mask respirator",
-    specs: "产品描述：热塑材料，小号\n标准：GB2890、NIOSH",
+    specs: "产品编号：10120784\n尺码：小号\n材质：热塑性弹性体TPE，轻巧柔软\n设计：AnthroCurve密封面、专利MultiFlex设计\n配套：Advantage系列滤片\n标准：符合GB2890和NIOSH标准\n产地：美国原装进口",
     sourceUrl: "https://www.msasafety.com.cn/",
-    sourceDocument: "MSA_梅思安_综合样本_Rev2024_CN，第7页",
-    imageSourceUrl: "PDF第7页，待裁切单品高清图"
+    sourceDocument: "MSA安全设备及应用指南Rev2024中文版，PDF第7页（印刷页12–13）",
+    imageSourceUrl: "MSA Rev2024目录PDF第7页内嵌单品图提取",
+    imageUrl: "/product-images/featured/msa-advantage-200ls-10120784.jpg",
+    images: [
+      "/product-images/featured/msa-advantage-200ls-10120784.jpg"
+    ]
   }),
   product({
     id: 32,
@@ -580,10 +652,14 @@ export const productSeeds: ProductStoredRecord[] = [
     summaryEn: "Thermoplastic half-mask respirator with MultiFlex design, medium size.",
     subcategoryZh: "半面罩呼吸器",
     subcategoryEn: "Half-mask respirator",
-    specs: "产品描述：热塑材料，中号\n标准：GB2890、NIOSH",
+    specs: "产品编号：10120785\n尺码：中号\n材质：热塑性弹性体TPE，轻巧柔软\n设计：AnthroCurve密封面、专利MultiFlex设计\n配套：Advantage系列滤片\n标准：符合GB2890和NIOSH标准\n产地：美国原装进口",
     sourceUrl: "https://www.msasafety.com.cn/",
-    sourceDocument: "MSA_梅思安_综合样本_Rev2024_CN，第7页",
-    imageSourceUrl: "PDF第7页，待裁切单品高清图"
+    sourceDocument: "MSA安全设备及应用指南Rev2024中文版，PDF第7页（印刷页12–13）",
+    imageSourceUrl: "MSA Rev2024目录PDF第7页内嵌单品图提取",
+    imageUrl: "/product-images/featured/msa-advantage-200ls-10120785.jpg",
+    images: [
+      "/product-images/featured/msa-advantage-200ls-10120785.jpg"
+    ]
   }),
   product({
     id: 33,
@@ -596,10 +672,14 @@ export const productSeeds: ProductStoredRecord[] = [
     summaryEn: "Thermoplastic half-mask respirator, large size, with low-profile design.",
     subcategoryZh: "半面罩呼吸器",
     subcategoryEn: "Half-mask respirator",
-    specs: "产品描述：热塑材料，大号\n标准：GB2890、NIOSH",
+    specs: "产品编号：10120786\n尺码：大号\n材质：热塑性弹性体TPE，轻巧柔软\n设计：AnthroCurve密封面、专利MultiFlex设计，低轮廓便于与眼镜、眼罩或耳罩搭配\n配套：Advantage系列滤片\n标准：符合GB2890和NIOSH标准\n产地：美国原装进口",
     sourceUrl: "https://www.msasafety.com.cn/",
-    sourceDocument: "MSA_梅思安_综合样本_Rev2024_CN，第7页",
-    imageSourceUrl: "PDF第7页，待裁切单品高清图"
+    sourceDocument: "MSA安全设备及应用指南Rev2024中文版，PDF第7页（印刷页12–13）",
+    imageSourceUrl: "MSA Rev2024目录PDF第7页内嵌单品图提取",
+    imageUrl: "/product-images/featured/msa-advantage-200ls-10120786.jpg",
+    images: [
+      "/product-images/featured/msa-advantage-200ls-10120786.jpg"
+    ]
   }),
   product({
     id: 34,
