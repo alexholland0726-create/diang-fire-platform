@@ -858,7 +858,7 @@ export const productSeeds: ProductStoredRecord[] = [
     specs: "产品编号：10242202\n接口：Fix-PTC\n尺码：中号（系列可选大、中、小号）\n头带：网状头带\n镜片：聚碳酸酯，非等截面设计，气流导向防雾\n特点：机械通话膜片、快速连接接口直通环境空气、耐950±50℃热辐射、可选配专用眼镜架\n重量：比UE全面罩轻约11%\n镜片：聚碳酸酯，永久防雾\n头带：Kevlar网/橡胶可选\n维护：无电子元件，可水洗",
     sourceUrl: "https://www.msasafety.com.cn/",
     sourceDocument: "MSA梅思安综合样本Rev2024_CN，PDF第12–13页（印刷第20–23页）",
-    imageSourceUrl: "MSA Rev2024目录PDF第12页内嵌G1佩戴特写提取",
+    imageSourceUrl: "MSA官网assetlibrary产品图（1600×1600，G1全面罩）",
     imageUrl: "/product-images/featured/msa-g1-10242202.jpg",
     images: [
       "/product-images/featured/msa-g1-10242202.jpg"
@@ -871,15 +871,15 @@ export const productSeeds: ProductStoredRecord[] = [
     sku: "ULTIMA X5000",
     nameZh: "ULTIMA X5000 气体探测器",
     nameEn: "ULTIMA X5000 Universal Gas Detector",
-    summaryZh: "统一平台气体探测器，集成电化学、催化燃烧、红外吸收等检测技术，支持双探头灵活组合。",
+    summaryZh: "ULTIMA X5000 固定式气体探测器，可同时接入两只传感器，TruCal 自动校准配合 SensorGuard 监测传感器状态；OLED 彩色状态指示，触摸操作并支持蓝牙 App，IP66 防护，适用于可燃与有毒气体在线监测。",
     summaryEn: "Universal gas detector platform integrating electrochemical, catalytic bead, and infrared technologies.",
     subcategoryZh: "固定式气体探测器",
     subcategoryEn: "Fixed gas detector",
     subcategoryKey: "gas-detector",
-    specs: "通讯：HART、Modbus RS485、无线 HART\n特点：OLED 显示、触摸屏、TruCal 智能传感技术",
+    specs: "传感器：双传感器配置\n校准：TruCal 自动校准、SensorGuard 传感器状态监测\n显示与操作：OLED 状态指示、触摸操作、蓝牙 App\n通讯输出：HART、Modbus、4–20mA、继电器\n防护等级：IP66\n工作温度：-40℃至+65℃\n认证：SIL2、ATEX/IECEx、NEPSI Ex d IIC T6/T5、GB 12358、GB 15322.1、CPA",
     sourceUrl: "https://www.msasafety.com.cn/",
     sourceDocument: "MSA_梅思安_综合样本_Rev2024_CN，第79页",
-    imageSourceUrl: "PDF第79页，待裁切单品高清图",
+    imageSourceUrl: "MSA官网assetlibrary产品图（1600×1600，ULTIMA X5000）",
     imageUrl: "/product-images/featured/msa-ultima-x5000.jpg",
     images: [
       "/product-images/featured/msa-ultima-x5000.jpg"
@@ -901,10 +901,11 @@ export const productSeeds: ProductStoredRecord[] = [
     specs: "PrimaX P：催化燃烧原理，量程0–100%LEL\nPrimaX I：电化学原理，本安型，检测有毒气体/O2\n外壳：316不锈钢，IP66\n工作温度：-40℃至+65℃\n输出：4–20mA、HART\n认证：CCC、CPA、SIL2、NEPSI防爆、ATEX/IECEx",
     sourceUrl: "https://www.msasafety.com.cn/",
     sourceDocument: "MSA_梅思安_综合样本_Rev2024_CN，第80页",
-    imageSourceUrl: "MSA官网assetlibrary产品图（1600×1600，PrimaX I）",
+    imageSourceUrl: "MSA官网assetlibrary产品图（1600×1600，PrimaX I 与 PrimaX P）",
     imageUrl: "/product-images/featured/msa-primax-i.jpg",
     images: [
-      "/product-images/featured/msa-primax-i.jpg"
+      "/product-images/featured/msa-primax-i.jpg",
+      "/product-images/featured/msa-primax-p.jpg"
     ]
   }),
   product({

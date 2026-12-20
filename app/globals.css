@@ -547,9 +547,9 @@ a {
 .fw-hero { margin-top: 24px; }
 .fw-media-col { grid-column: 1 / 13; }
 .fw-info-col { grid-column: 13 / -1; }
-.fw-media-main { position: relative; aspect-ratio: 4 / 3; overflow: hidden; border-radius: 10px; background: #e4ded3; }
-.fw-media-main img { width: 100%; height: 100%; object-fit: cover; display: block; }
-.fw-thumbs { display: flex; gap: 10px; margin-top: 12px; }
+.fw-media-main { position: relative; aspect-ratio: 4 / 3; overflow: hidden; border-radius: 10px; background: #fff; }
+.fw-media-main img { width: 100%; height: 100%; object-fit: contain; display: block; }
+.fw-thumbs { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 12px; }
 .fw-thumbs button {
   width: 88px;
   aspect-ratio: 4 / 3;
@@ -558,10 +558,10 @@ a {
   border-radius: 8px;
   overflow: hidden;
   cursor: pointer;
-  background: #e4ded3;
+  background: #fff;
 }
 .fw-thumbs button.active { border-color: #191878; }
-.fw-thumbs img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.fw-thumbs img { width: 100%; height: 100%; object-fit: contain; display: block; }
 .fw-media-ph {
   aspect-ratio: 4 / 3;
   display: grid;
