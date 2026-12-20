@@ -136,18 +136,18 @@ export const productSeeds: ProductStoredRecord[] = [
     sku: "MT13H220A",
     nameZh: "3M PELTOR ProTac III 薄型耳罩",
     nameEn: "3M PELTOR ProTac III Slim Headset",
-    summaryZh: "环境声音功能耳罩，目录标称 SNR 27dB、NRR 21dB。",
+    summaryZh: "3M PELTOR ProTac III 环境拾音耳罩，能听清周围声音和交谈同时隔绝有害噪声；3.5mm 接口可接电话或对讲机（只听），语音菜单操作，AA 电池续航约 100 小时，4 小时无操作自动关机。",
     summaryEn: "Level-dependent hearing protector with listed SNR 27 dB and NRR 21 dB.",
     subcategoryZh: "环境声音功能耳罩",
     subcategoryEn: "Level-dependent earmuff",
     subcategoryKey: "hearing-earmuff",
-    specs: "SNR：27dB\nNRR：21dB\n佩戴方式：头带式（薄型）\n环境声音：5档音量调节，控制在不超过82dB\n续航：连续运作100小时，无人使用后4小时自动关闭\n接口：3.5毫米接孔，可连接电话或双向无线电（只听功能）\n罩杯：双层罩杯设计，电路置于最外侧",
+    specs: "SNR：27dB\nNRR：21dB\n佩戴方式：头带式（薄型）\n环境声音：5档音量调节，控制在不超过82dB\n续航：连续运作100小时，无人使用后4小时自动关闭\n接口：3.5毫米接孔，可连接电话或双向无线电（只听功能）\n罩杯：双层罩杯设计，电路置于最外侧\n功能：环境拾音、语音菜单、4小时自动关机\n电池：AA电池，续航约100小时\n标准：ANSI S3.19",
     sourceUrl: "https://www.3m.com.cn/3M/zh_CN/company-cn/",
     sourceDocument: "3M个人安全防护产品目录2025版，PDF第69–71页（印刷页66–68）",
-    imageSourceUrl: "3M 2025目录PDF第69页内嵌单品图提取",
-    imageUrl: "/product-images/featured/3m-peltor-protac-iii-mt13h220a.jpg",
+    imageSourceUrl: "3M官网产品图（1500×1758）",
+    imageUrl: "/product-images/featured/3m-peltor-protac-iii.jpg",
     images: [
-      "/product-images/featured/3m-peltor-protac-iii-mt13h220a.jpg"
+      "/product-images/featured/3m-peltor-protac-iii.jpg"
     ]
   }),
   product({
@@ -157,18 +157,18 @@ export const productSeeds: ProductStoredRecord[] = [
     sku: "MT13H220P3E",
     nameZh: "3M PELTOR ProTac III 薄型头盔式耳罩",
     nameEn: "3M PELTOR ProTac III Slim Helmet-Attached Headset",
-    summaryZh: "环境声音功能耳罩，头盔安装型，目录标称 SNR 26dB、NRR 19dB。",
+    summaryZh: "3M PELTOR ProTac III 环境拾音耳罩，能听清周围声音和交谈同时隔绝有害噪声；3.5mm 接口可接电话或对讲机（只听），语音菜单操作，AA 电池续航约 100 小时，4 小时无操作自动关机。",
     summaryEn: "Helmet-attached level-dependent hearing protector with listed SNR 26 dB and NRR 19 dB.",
     subcategoryZh: "环境声音功能耳罩",
     subcategoryEn: "Level-dependent earmuff",
     subcategoryKey: "hearing-earmuff",
-    specs: "SNR：26dB\nNRR：19dB\n佩戴方式：挂安全帽式（薄型）\n环境声音：5档音量调节，控制在不超过82dB\n续航：连续运作100小时，无人使用后4小时自动关闭\n接口：3.5毫米接孔，可连接电话或双向无线电（只听功能）\n罩杯：双层罩杯设计，电路置于最外侧",
+    specs: "SNR：26dB\nNRR：19dB\n佩戴方式：挂安全帽式（薄型）\n环境声音：5档音量调节，控制在不超过82dB\n续航：连续运作100小时，无人使用后4小时自动关闭\n接口：3.5毫米接孔，可连接电话或双向无线电（只听功能）\n罩杯：双层罩杯设计，电路置于最外侧\n功能：环境拾音、语音菜单、4小时自动关机\n电池：AA电池，续航约100小时\n标准：ANSI S3.19",
     sourceUrl: "https://www.3m.com.cn/3M/zh_CN/company-cn/",
     sourceDocument: "3M个人安全防护产品目录2025版，PDF第69–71页（印刷页66–68）",
-    imageSourceUrl: "3M 2025目录PDF第69页内嵌单品图提取",
-    imageUrl: "/product-images/featured/3m-peltor-protac-iii-mt13h220p3e.jpg",
+    imageSourceUrl: "3M官网产品图（1500×1758）",
+    imageUrl: "/product-images/featured/3m-peltor-protac-iii.jpg",
     images: [
-      "/product-images/featured/3m-peltor-protac-iii-mt13h220p3e.jpg"
+      "/product-images/featured/3m-peltor-protac-iii.jpg"
     ]
   }),
   product({
@@ -178,18 +178,18 @@ export const productSeeds: ProductStoredRecord[] = [
     sku: "MT13H221A",
     nameZh: "3M PELTOR ProTac III 耳罩",
     nameEn: "3M PELTOR ProTac III Headset",
-    summaryZh: "环境声音功能耳罩，目录标称 SNR 32dB、NRR 26dB。",
+    summaryZh: "3M PELTOR ProTac III 环境拾音耳罩，能听清周围声音和交谈同时隔绝有害噪声；3.5mm 接口可接电话或对讲机（只听），语音菜单操作，AA 电池续航约 100 小时，4 小时无操作自动关机。",
     summaryEn: "Level-dependent hearing protector with listed SNR 32 dB and NRR 26 dB.",
     subcategoryZh: "环境声音功能耳罩",
     subcategoryEn: "Level-dependent earmuff",
     subcategoryKey: "hearing-earmuff",
-    specs: "SNR：32dB\nNRR：26dB\n佩戴方式：头带式\n环境声音：5档音量调节，控制在不超过82dB\n续航：连续运作100小时，无人使用后4小时自动关闭\n接口：3.5毫米接孔，可连接电话或双向无线电（只听功能）\n罩杯：双层罩杯设计，电路置于最外侧",
+    specs: "SNR：32dB\nNRR：26dB\n佩戴方式：头带式\n环境声音：5档音量调节，控制在不超过82dB\n续航：连续运作100小时，无人使用后4小时自动关闭\n接口：3.5毫米接孔，可连接电话或双向无线电（只听功能）\n罩杯：双层罩杯设计，电路置于最外侧\n功能：环境拾音、语音菜单、4小时自动关机\n电池：AA电池，续航约100小时\n标准：ANSI S3.19",
     sourceUrl: "https://www.3m.com.cn/3M/zh_CN/company-cn/",
     sourceDocument: "3M个人安全防护产品目录2025版，PDF第69–71页（印刷页66–68）",
-    imageSourceUrl: "3M 2025目录PDF第69页内嵌单品图提取",
-    imageUrl: "/product-images/featured/3m-peltor-protac-iii-mt13h221a.jpg",
+    imageSourceUrl: "3M官网产品图（1500×1758）",
+    imageUrl: "/product-images/featured/3m-peltor-protac-iii.jpg",
     images: [
-      "/product-images/featured/3m-peltor-protac-iii-mt13h221a.jpg"
+      "/product-images/featured/3m-peltor-protac-iii.jpg"
     ]
   }),
   product({
@@ -199,18 +199,18 @@ export const productSeeds: ProductStoredRecord[] = [
     sku: "MT13H221P3E",
     nameZh: "3M PELTOR ProTac III 头盔式耳罩",
     nameEn: "3M PELTOR ProTac III Helmet-Attached Headset",
-    summaryZh: "环境声音功能耳罩，头盔安装型，目录标称 SNR 31dB、NRR 23dB。",
+    summaryZh: "3M PELTOR ProTac III 环境拾音耳罩，能听清周围声音和交谈同时隔绝有害噪声；3.5mm 接口可接电话或对讲机（只听），语音菜单操作，AA 电池续航约 100 小时，4 小时无操作自动关机。",
     summaryEn: "Helmet-attached level-dependent hearing protector with listed SNR 31 dB and NRR 23 dB.",
     subcategoryZh: "环境声音功能耳罩",
     subcategoryEn: "Level-dependent earmuff",
     subcategoryKey: "hearing-earmuff",
-    specs: "SNR：31dB\nNRR：23dB\n佩戴方式：挂安全帽式\n环境声音：5档音量调节，控制在不超过82dB\n续航：连续运作100小时，无人使用后4小时自动关闭\n接口：3.5毫米接孔，可连接电话或双向无线电（只听功能）\n罩杯：双层罩杯设计，电路置于最外侧",
+    specs: "SNR：31dB\nNRR：23dB\n佩戴方式：挂安全帽式\n环境声音：5档音量调节，控制在不超过82dB\n续航：连续运作100小时，无人使用后4小时自动关闭\n接口：3.5毫米接孔，可连接电话或双向无线电（只听功能）\n罩杯：双层罩杯设计，电路置于最外侧\n功能：环境拾音、语音菜单、4小时自动关机\n电池：AA电池，续航约100小时\n标准：ANSI S3.19",
     sourceUrl: "https://www.3m.com.cn/3M/zh_CN/company-cn/",
     sourceDocument: "3M个人安全防护产品目录2025版，PDF第69–71页（印刷页66–68）",
-    imageSourceUrl: "3M 2025目录PDF第69页内嵌单品图提取",
-    imageUrl: "/product-images/featured/3m-peltor-protac-iii-mt13h221p3e.jpg",
+    imageSourceUrl: "3M官网产品图（1500×1758）",
+    imageUrl: "/product-images/featured/3m-peltor-protac-iii.jpg",
     images: [
-      "/product-images/featured/3m-peltor-protac-iii-mt13h221p3e.jpg"
+      "/product-images/featured/3m-peltor-protac-iii.jpg"
     ]
   }),
   product({
@@ -220,18 +220,18 @@ export const productSeeds: ProductStoredRecord[] = [
     sku: "MT15H7AWS6-111",
     nameZh: "3M PELTOR WS ProTac XPI 耳罩",
     nameEn: "3M PELTOR WS ProTac XPI Headset",
-    summaryZh: "降噪通讯耳罩，目录标称 SNR 31dB、NRR 26dB。",
+    summaryZh: "3M PELTOR WS ProTac XPI 降噪通讯耳罩，蓝牙多点连接可同时连两台设备，环境拾音听清周围声音，噪声消减麦克风入口 IP68 防护，续航约 45 小时。",
     summaryEn: "Noise-reducing communication headset with listed SNR 31 dB and NRR 26 dB.",
     subcategoryZh: "降噪通讯耳罩",
     subcategoryEn: "Communication earmuff",
     subcategoryKey: "hearing-earmuff",
-    specs: "SNR：31dB\nNRR：26dB\n连接：蓝牙无线连接，多点连接可连接2台蓝牙设备\n功能：环境声音功能、语音激活技术、内置语音菜单、音量调节\n对讲：通过FLX2连接线连接对讲机实现多人单工通话\n麦克风：噪声消减麦克风，入口IP68防护\n3M货号：UU010123543",
+    specs: "SNR：31dB\nNRR：26dB\n连接：蓝牙无线连接，多点连接可连接2台蓝牙设备\n功能：环境声音功能、语音激活技术、内置语音菜单、音量调节\n对讲：通过FLX2连接线连接对讲机实现多人单工通话\n麦克风：噪声消减麦克风，入口IP68防护\n3M货号：UU010123543\n续航：约45小时\n重量：约365–400g（视版本）",
     sourceUrl: "https://www.3m.com.cn/3M/zh_CN/company-cn/",
     sourceDocument: "3M个人安全防护产品目录2025版，PDF第70–71页（印刷页67–68）",
-    imageSourceUrl: "3M 2025目录PDF第70页内嵌单品图提取",
-    imageUrl: "/product-images/featured/3m-peltor-ws-protac-xpi-mt15h7aws6-111.jpg",
+    imageSourceUrl: "3M官网产品图（1500×1899）",
+    imageUrl: "/product-images/featured/3m-peltor-ws-protac-xpi.jpg",
     images: [
-      "/product-images/featured/3m-peltor-ws-protac-xpi-mt15h7aws6-111.jpg"
+      "/product-images/featured/3m-peltor-ws-protac-xpi.jpg"
     ]
   }),
   product({
@@ -915,15 +915,19 @@ export const productSeeds: ProductStoredRecord[] = [
     sku: "PrimaX IR",
     nameZh: "PrimaX IR 系列红外可燃气体探测器",
     nameEn: "PrimaX IR Combustible Gas Detector",
-    summaryZh: "采用高性能红外传感器，双重红外光源冗余设计，T90 小于 5 秒。",
+    summaryZh: "红外吸收原理检测可燃气体，不受传感器中毒影响；双重红外光源冗余设计，T90 小于 5 秒。316 不锈钢外壳，LED 状态指示，双向 HART 通讯并支持 Modbus。",
     summaryEn: "Infrared combustible gas detector with redundant IR sources and T90 under 5 seconds.",
     subcategoryZh: "红外可燃气体探测器",
     subcategoryEn: "Infrared combustible gas detector",
     subcategoryKey: "gas-detector",
-    specs: "工作温度：-40℃至+70℃\n认证：CCC、CPA、SIL2、Ex d IIC T4",
+    specs: "检测原理：红外吸收，抗中毒\n量程：0–100%LEL\n外壳：316不锈钢，IP66/IP67\n工作温度：-40℃至+75℃\n通讯：双向HART、Modbus\n认证：CCC、CPA、SIL2、Ex d IIC T4",
     sourceUrl: "https://www.msasafety.com.cn/",
     sourceDocument: "MSA_梅思安_综合样本_Rev2024_CN，第80页",
-    imageSourceUrl: "PDF第80页，待裁切单品高清图"
+    imageSourceUrl: "MSA官网assetlibrary产品图（1600×1600）",
+    imageUrl: "/product-images/featured/msa-primax-ir.jpg",
+    images: [
+      "/product-images/featured/msa-primax-ir.jpg"
+    ]
   }),
   product({
     id: 44,
@@ -932,15 +936,19 @@ export const productSeeds: ProductStoredRecord[] = [
     sku: "DF-8500SIL",
     nameZh: "DF-8500SIL 气体探测器",
     nameEn: "DF-8500SIL Gas Detector",
-    summaryZh: "采用催化燃烧以及电化学原理，可检测可燃性气体和有毒有害气体。",
+    summaryZh: "催化燃烧与电化学原理可选，检测可燃气体（0–100%LEL）及有毒有害气体；不锈钢外壳，数显与状态指示，3 个可编程报警继电器，4–20mA 输出。",
     summaryEn: "Gas detector using catalytic bead and electrochemical technologies.",
     subcategoryZh: "固定式气体探测器",
     subcategoryEn: "Fixed gas detector",
     subcategoryKey: "gas-detector",
-    specs: "防护等级：IP66/IP67\n认证：CCC、CPA、Ex、CCS、SIL2",
+    specs: "量程：0–100%LEL（可燃气体）\n外壳：不锈钢，IP66/IP67\n工作温度：-40℃至+70℃\n输出：4–20mA\n报警：3个可编程报警继电器\n认证：CCC、CPA、Ex、CCS、SIL2",
     sourceUrl: "https://www.msasafety.com.cn/",
     sourceDocument: "MSA_梅思安_综合样本_Rev2024_CN，第80页",
-    imageSourceUrl: "PDF第80页，待裁切单品高清图"
+    imageSourceUrl: "MSA官网assetlibrary产品图（1600×1600）",
+    imageUrl: "/product-images/featured/msa-df-8500sil.jpg",
+    images: [
+      "/product-images/featured/msa-df-8500sil.jpg"
+    ]
   }),
   product({
     id: 45,
@@ -989,16 +997,17 @@ export const productSeeds: ProductStoredRecord[] = [
     sku: "HF-801SD / HF-802SD",
     nameZh: "3M HF-800 系列呼吸防护半面罩",
     nameEn: "3M HF-800 Series Half-Mask Respirators",
-    summaryZh: "3M HF-800 系列半面罩，双滤盒设计，适用于颗粒物及多种气体和蒸气防护。",
+    summaryZh: "3M HF-800 硅胶系列半面罩，Secure Click 卡扣接口加一键密封检查，Quad-Flow 四流道呼吸阻力低；低轮廓设计方便搭配护目镜，传声膜便于现场沟通，小中大三码。",
     summaryEn: "3M HF-800 half-mask respirator series for particulate, gas, and vapor protection with dual filter cartridges.",
     subcategoryZh: "可重复使用半面罩",
     subcategoryEn: "Reusable half-mask respirator",
     subcategoryKey: "half-mask",
-    specs: "型号：HF-801SD 小号、HF-802SD 中号（带扬声器振膜SD版本）\n特点：Secure Click插扣式滤棉/滤毒盒连接、扬声器振膜、气密性检查按钮（负压检查）、硅胶柔性密封圈、易调节头带、双面通气滤毒盒、呼气阀向下排气",
+    specs: "型号：HF-801SD 小号、HF-802SD 中号（带扬声器振膜SD版本）\n特点：Secure Click插扣式滤棉/滤毒盒连接、扬声器振膜、气密性检查按钮（负压检查）、硅胶柔性密封圈、易调节头带、双面通气滤毒盒、呼气阀向下排气\n认证：NIOSH 认证（配 Secure Click 滤毒盒/滤棉）\n重量：约177–185g（视尺码）\n结构：硅胶面封、Quad-Flow 四流道双滤盒、低轮廓",
     sourceUrl: "https://www.3m.com.cn/3M/zh_CN/company-cn/",
     sourceDocument: "3M个人安全防护产品目录2025版，PDF第16页（印刷第13页）",
-    imageSourceUrl: "3M 2025目录PDF第16页内嵌单品图提取",
-    imageUrl: "/product-images/catalog-pages/3m/02-hf800-half-mask.png"
+    imageSourceUrl: "3M官网产品图（1500×1500）",
+    imageUrl: "/product-images/featured/3m-hf-800.jpg",
+    images: ["/product-images/featured/3m-hf-800.jpg"]
   }),
   product({
     id: 48,
@@ -1007,16 +1016,17 @@ export const productSeeds: ProductStoredRecord[] = [
     sku: "FF-802",
     nameZh: "3M FF-800 硅胶系列呼吸防护全面罩",
     nameEn: "3M FF-800 Series Full-Facepiece Respirator",
-    summaryZh: "3M FF-800 系列全面罩，双滤盒设计，适用于颗粒物及多种气体和蒸气防护。",
+    summaryZh: "3M FF-800 硅胶系列全面罩，Secure Click 卡扣式滤毒盒接口，按压即可做密封检查；大视野镜片带传声膜，Quad-Flow 四流道设计呼吸更顺畅，硅胶面封配 6 点头带，小中大三码可选。",
     summaryEn: "3M FF-800 full-facepiece respirator with dual-filter connection for particulate, gas, and vapor protection.",
     subcategoryZh: "可重复使用全面罩",
     subcategoryEn: "Reusable full-facepiece respirator",
     subcategoryKey: "full-face-mask",
-    specs: "型号：FF-802 中号\n特点：Secure Click插扣式滤棉/滤毒盒连接、大视窗、思高洁防污涂层、扬声器振膜、气密性检查按钮（正压检查）、舒适头架、呼气阀向下排气",
+    specs: "型号：FF-802 中号\n特点：Secure Click插扣式滤棉/滤毒盒连接、大视窗、思高洁防污涂层、扬声器振膜、气密性检查按钮（正压检查）、舒适头架、呼气阀向下排气\n认证：NIOSH 认证（配 Secure Click 滤毒盒/滤棉）；镜片符合 ANSI/ISEA Z87.1-2015\n结构：硅胶面封、Cool Flow 冷流呼气阀向下排气、Quad-Flow 四流道双滤盒",
     sourceUrl: "https://www.3m.com.cn/3M/zh_CN/company-cn/",
     sourceDocument: "3M个人安全防护产品目录2025版，PDF第17页（印刷第14页）",
-    imageSourceUrl: "3M 2025目录PDF第17页内嵌单品图提取",
-    imageUrl: "/product-images/catalog-pages/3m/03-ff800-full-facepiece.png"
+    imageSourceUrl: "3M官网产品图（1500×1441）",
+    imageUrl: "/product-images/featured/3m-ff-800.jpg",
+    images: ["/product-images/featured/3m-ff-800.jpg"]
   }),
   product({
     id: 49,
@@ -1043,16 +1053,17 @@ export const productSeeds: ProductStoredRecord[] = [
     sku: "FF-402 / FF-403",
     nameZh: "3M FF-400 硅胶系列呼吸防护全面罩",
     nameEn: "3M FF-400 Series Silicone Full-Facepiece Respirators",
-    summaryZh: "3M FF-400 硅胶全面罩，适合高强度工业呼吸防护场景。",
+    summaryZh: "3M FF-400 硅胶系列全面罩，大视野硬化镜片带传声膜，6 点头带固定牢靠；卡口可配 2000/5000/7000 系列滤棉与 6000 系列滤毒盒，也可接动力送风或供气系统，小中大三码。",
     summaryEn: "3M FF-400 silicone full-facepiece respirators for demanding industrial respiratory protection.",
     subcategoryZh: "可重复使用全面罩",
     subcategoryEn: "Reusable full-facepiece respirator",
     subcategoryKey: "full-face-mask",
-    specs: "型号：FF-402 中号、FF-403 大号\n特点：全硅胶材质、六点式可调节头带、思高洁防护涂层大视窗、内置扬声器振膜、冷流呼气阀、低滤材接口、旋转式滤材接口\n包装：4个/箱",
+    specs: "型号：FF-402 中号、FF-403 大号\n特点：全硅胶材质、六点式可调节头带、思高洁防护涂层大视窗、内置扬声器振膜、冷流呼气阀、低滤材接口、旋转式滤材接口\n包装：4个/箱\n认证：NIOSH 认证\n配套：卡口兼容2000/5000/7000滤棉、6000滤毒盒，可配PAPR动力送风/供气系统",
     sourceUrl: "https://www.3m.com.cn/3M/zh_CN/company-cn/",
     sourceDocument: "3M个人安全防护产品目录2025版，PDF第19页（印刷第16页）",
-    imageSourceUrl: "3M 2025目录PDF第19页内嵌单品图提取",
-    imageUrl: "/product-images/catalog-pages/3m/05-ff400-full-facepiece.png"
+    imageSourceUrl: "3M 2025目录PDF第19页内嵌单品图提取（780×585；官网下载图为低清放大、清晰度不及目录图，故保留目录图）",
+    imageUrl: "/product-images/featured/3m-ff-400.jpg",
+    images: ["/product-images/featured/3m-ff-400.jpg"]
   }),
   product({
     id: 51,
@@ -1061,16 +1072,17 @@ export const productSeeds: ProductStoredRecord[] = [
     sku: "6700 / 6800 / 6900",
     nameZh: "3M 6000 系列呼吸防护全面罩",
     nameEn: "3M 6000 Series Full-Facepiece Respirators",
-    summaryZh: "3M 6000 系列全面罩，可配多种滤毒盒和滤棉，适用于多种气体、蒸气和颗粒物防护。",
+    summaryZh: "3M 6000 系列全面罩，轻量面体配大视野镜片，Cool Flow 冷流呼气阀，4 点头带；卡口式接口可配多种滤毒盒与滤棉，小中大三码。",
     summaryEn: "3M 6000 series full-facepiece respirators compatible with multiple cartridges and filters.",
     subcategoryZh: "可重复使用全面罩",
     subcategoryEn: "Reusable full-facepiece respirator",
     subcategoryKey: "full-face-mask",
-    specs: "型号：6700 小号、6800 中号、6900 大号\n特点：聚碳酸酯大视窗、硅胶密封垫圈、四点固定头带、冷流呼气阀、中央适配器向下排气、卡口式装配、赠送原厂密封袋\n包装：4个/箱",
+    specs: "型号：6700 小号、6800 中号、6900 大号\n特点：聚碳酸酯大视窗、硅胶密封垫圈、四点固定头带、冷流呼气阀、中央适配器向下排气、卡口式装配、赠送原厂密封袋\n包装：4个/箱\n认证：NIOSH 认证\n结构：轻量设计、Cool Flow冷流呼气阀、四点式头带",
     sourceUrl: "https://www.3m.com.cn/3M/zh_CN/company-cn/",
     sourceDocument: "3M个人安全防护产品目录2025版，PDF第20页（印刷第17页）",
-    imageSourceUrl: "3M 2025目录PDF第20页内嵌单品图提取",
-    imageUrl: "/product-images/catalog-pages/3m/06-6000-full-facepiece.png"
+    imageSourceUrl: "3M官网产品图（1500×1004）",
+    imageUrl: "/product-images/featured/3m-6000-full-face.jpg",
+    images: ["/product-images/featured/3m-6000-full-face.jpg"]
   }),
   product({
     id: 52,
@@ -1079,16 +1091,17 @@ export const productSeeds: ProductStoredRecord[] = [
     sku: "7501 / 7502",
     nameZh: "3M 7500 硅胶系列呼吸防护半面罩",
     nameEn: "3M 7500 Series Silicone Half-Mask Respirators",
-    summaryZh: "3M 7500 系列硅胶半面罩，适合长时间佩戴和多种工业防护应用。",
+    summaryZh: "3M 7500 硅胶系列半面罩，高级硅胶面封贴合舒适，Cool Flow 冷流呼气阀，下拉式头带方便临时摘戴；卡口可配多种滤棉与滤毒盒，小中大三码。",
     summaryEn: "3M 7500 silicone half-mask respirators for extended wear and broad industrial applications.",
     subcategoryZh: "可重复使用半面罩",
     subcategoryEn: "Reusable half-mask respirator",
     subcategoryKey: "half-mask",
-    specs: "型号：7501 小号、7502 中号\n认证：中国LA认证、美国NIOSH认证\n特点：高级硅胶材质、可调节头架（标准/悬垂模式）、聚酯/氨纶编织头带、冷流呼气阀、向下呼气口、卡口式装配\n包装：10个/箱",
+    specs: "型号：7501 小号、7502 中号\n认证：中国LA认证、美国NIOSH认证\n特点：高级硅胶材质、可调节头架（标准/悬垂模式）、聚酯/氨纶编织头带、冷流呼气阀、向下呼气口、卡口式装配\n包装：10个/箱\n防护系数：APF 10（配指定滤材）",
     sourceUrl: "https://www.3m.com.cn/3M/zh_CN/company-cn/",
     sourceDocument: "3M个人安全防护产品目录2025版，PDF第21页（印刷第18页）",
-    imageSourceUrl: "3M 2025目录PDF第21页内嵌单品图提取",
-    imageUrl: "/product-images/catalog-pages/3m/07-7500-half-mask.png"
+    imageSourceUrl: "3M官网产品图（1500×991）",
+    imageUrl: "/product-images/featured/3m-7500-half-mask.jpg",
+    images: ["/product-images/featured/3m-7500-half-mask.jpg"]
   }),
   product({
     id: 53,
@@ -1097,16 +1110,19 @@ export const productSeeds: ProductStoredRecord[] = [
     sku: "6100 / 6200",
     nameZh: "3M 6000 系列呼吸防护半面罩",
     nameEn: "3M 6000 Series Half-Mask Respirators",
-    summaryZh: "3M 6000 系列半面罩，经典经济型双滤盒呼吸防护产品。",
+    summaryZh: "3M 6000 系列半面罩，经典轻量双滤盒设计，卡口式接口可配多种滤毒盒与滤棉，小中大三码，适合多种工业呼吸防护。",
     summaryEn: "3M 6000 series economical reusable half-mask respirators with dual-filter connection.",
     subcategoryZh: "可重复使用半面罩",
     subcategoryEn: "Reusable half-mask respirator",
     subcategoryKey: "half-mask",
-    specs: "型号：6100 小号、6200 中号\n特点：双罐式面罩、低轮廓设计、高级橡胶材质、卡口式装配",
+    specs: "型号：6100 小号、6200 中号\n特点：双罐式面罩、低轮廓设计、高级橡胶材质、卡口式装配\n认证：NIOSH 认证\n结构：轻量设计、卡口式双滤盒接口",
     sourceUrl: "https://www.3m.com.cn/3M/zh_CN/company-cn/",
     sourceDocument: "3M 个人安全防护产品目录，6000 半面罩页",
-    imageSourceUrl: "docs/product-references/3m-industrial-safety/08-6000-half-mask.png",
-    imageUrl: "/product-images/catalog-pages/3m/08-6000-half-mask.png"
+    imageSourceUrl: "3M官网产品图（1500×1500）",
+    imageUrl: "/product-images/featured/3m-6000-half-mask.jpg",
+    images: [
+      "/product-images/featured/3m-6000-half-mask.jpg"
+    ]
   }),
   product({
     id: 54,
@@ -1205,16 +1221,19 @@ export const productSeeds: ProductStoredRecord[] = [
     sku: "SecureFit 3700",
     nameZh: "3M SecureFit 3700 系列中国款 OTG 安全眼镜",
     nameEn: "3M SecureFit 3700 OTG Safety Glasses",
-    summaryZh: "3M SecureFit 3700 系列 OTG 安全眼镜，适合佩戴近视眼镜人员使用。",
+    summaryZh: "3M SecureFit 3700 系列 OTG 套镜式安全眼镜，可套在近视眼镜外佩戴；棘轮可调镜腿加压力扩散技术，聚碳酸酯镜片防紫外，部分型号带 Scotchgard 防雾涂层。",
     summaryEn: "3M SecureFit 3700 OTG safety glasses designed for use over prescription eyewear.",
     subcategoryZh: "防护眼镜",
     subcategoryEn: "Safety glasses",
     subcategoryKey: "eye-glasses",
-    specs: "型号：SF3701ASGAF-BLU、SF3702ASGAF-BLU、SF3707ASGAF-BLU、SF3703ASGAF-GRN、SF3701XASGAF-RED\n特点：压力扩散镜腿技术、聚碳酸酯镜片、Scotchgard 防雾涂层",
+    specs: "型号：SF3701ASGAF-BLU、SF3702ASGAF-BLU、SF3707ASGAF-BLU、SF3703ASGAF-GRN、SF3701XASGAF-RED\n特点：压力扩散镜腿技术、聚碳酸酯镜片、Scotchgard 防雾涂层\n标准：ANSI Z87.1-2015\n镜片：聚碳酸酯，U6级紫外防护；部分型号Scotchgard防雾涂层\n结构：OTG套镜式、棘轮可调镜腿",
     sourceUrl: "https://www.3m.com.cn/3M/zh_CN/company-cn/",
     sourceDocument: "3M 个人安全防护产品目录，SecureFit 3700 页",
-    imageSourceUrl: "docs/product-references/3m-industrial-safety/14-securefit-3700-otg.png",
-    imageUrl: "/product-images/catalog-pages/3m/14-securefit-3700-otg.png"
+    imageSourceUrl: "3M官网产品图（1500×1500）",
+    imageUrl: "/product-images/featured/3m-securefit-3700.jpg",
+    images: [
+      "/product-images/featured/3m-securefit-3700.jpg"
+    ]
   }),
   product({
     id: 60,
@@ -1259,12 +1278,12 @@ export const productSeeds: ProductStoredRecord[] = [
     sku: "Sealed-Blok",
     nameZh: "3M DBI-SALA Sealed-Blok 密封式速差自控器",
     nameEn: "3M DBI-SALA Sealed-Blok Self-Retracting Lifeline",
-    summaryZh: "3M DBI-SALA Sealed-Blok 密封式速差自控器，适用于油脂、污垢和湿气影响较大的高处作业场景。",
+    summaryZh: "3M DBI-SALA Sealed-Blok 密封式速差自控器，密封结构防油污湿气侵入，钢缆与合成绳多种长度可选，带坠落指示，适合环境恶劣的高处作业。",
     summaryEn: "3M DBI-SALA Sealed-Blok self-retracting lifeline for harsh fall protection environments.",
     subcategoryZh: "速差自控器",
     subcategoryEn: "Self-retracting lifeline",
     subcategoryKey: "fall-srl",
-    specs: "长度：9m、15m、25m、39m、53m不锈钢钢缆；15m另有3-way可回收式配置\n特点：密封设计符合IP68、耐腐蚀材料、铝制外壳和铸造盖、自锁旋转钩（3600lbs/16kN）、旋转锚固环、内置把手为二级防坠落锚点\n负载能力：420lbs（所有非RSQ型号，含工人和工具重量）",
+    specs: "长度：9m、15m、25m、39m、53m不锈钢钢缆；15m另有3-way可回收式配置\n特点：密封设计符合IP68、耐腐蚀材料、铝制外壳和铸造盖、自锁旋转钩（3600lbs/16kN）、旋转锚固环、内置把手为二级防坠落锚点\n负载能力：420lbs（所有非RSQ型号，含工人和工具重量）\n防护等级：密封设计IP68/IP69K\n标准：ANSI Z359.14\n绳索：钢缆/合成绳多长度可选，带坠落指示",
     sourceUrl: "https://www.3m.com.cn/3M/zh_CN/company-cn/",
     sourceDocument: "3M个人安全防护产品目录2025版，PDF第132–133页（印刷第129–130页）",
     imageSourceUrl: "3M 2025目录PDF第133页内嵌单品图提取",
