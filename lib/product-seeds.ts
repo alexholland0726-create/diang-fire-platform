@@ -82,10 +82,10 @@ export const productSeeds: ProductStoredRecord[] = [
     summaryEn: "Foldable FFP3 particulate respirator for high-toxicity particles and welding metal fumes.",
     subcategoryZh: "Aura 系列防颗粒物口罩",
     subcategoryEn: "Aura particulate respirator",
-    specs: "认证：中国 LA GB2626-2019 KN95；欧洲 EN 149:2001+A1:2009 FFP3\n包装：10个/盒，12盒/箱=120个",
+    specs: "认证：中国 LA GB2626-2019 KN95；欧洲 EN 149:2001+A1:2009 FFP3\n特点：冷流呼气阀、编织头带、横向折叠、独立包装\n包装：10个/盒，12盒/箱=120个",
     sourceUrl: "https://www.3m.com.cn/3M/zh_CN/company-cn/",
-    sourceDocument: "3M个人安全防护产品目录2025版，第9页",
-    imageSourceUrl: "PDF第9页，待裁切单品高清图",
+    sourceDocument: "3M个人安全防护产品目录2025版，PDF第9页（印刷第6页）",
+    imageSourceUrl: "3M 2025目录PDF第9页内嵌单品图提取",
     imageUrl: "/product-images/featured/3m-9334cn-plus.jpg",
     images: [
       "/product-images/featured/3m-9334cn-plus.jpg"
@@ -649,10 +649,10 @@ export const productSeeds: ProductStoredRecord[] = [
     summaryEn: "M8-1800 SCBA configuration with 6.8L cylinder, gauge valve, and G1 medium facepiece.",
     subcategoryZh: "正压式消防空气呼吸器",
     subcategoryEn: "SCBA",
-    specs: "气瓶：北京天海 6.8L，30MPa\n面罩：G1 全面罩 Fix-PTC，中号，网状头带",
+    specs: "产品编号：10240493\n气瓶：北京天海 6.8L，30MPa，非荧光气瓶，有表瓶阀\n减压器：500C\n面罩：G1 全面罩 Fix-PTC，中号，网状头带，标准颈带\n配置：标准报警哨、三通中压管、AX供气阀（硅胶膜片）、AX背板、AX旋转腰板、标准肩带、捷可视、捷米特",
     sourceUrl: "https://www.msasafety.com.cn/",
-    sourceDocument: "MSA_梅思安_综合样本_Rev2024_CN，第13页",
-    imageSourceUrl: "PDF第13页，待裁切单品高清图",
+    sourceDocument: "MSA梅思安综合样本Rev2024_CN，PDF第13页（印刷第22–23页）",
+    imageSourceUrl: "MSA Rev2024目录PDF第13页内嵌佩戴实景图提取",
     imageUrl: "/product-images/featured/msa-m8-1800-10240493.jpg",
     images: [
       "/product-images/featured/msa-m8-1800-10240493.jpg"
@@ -670,10 +670,14 @@ export const productSeeds: ProductStoredRecord[] = [
     summaryEn: "M8-1800 SCBA configuration with 6.8L cylinder without gauge valve and G1 medium facepiece.",
     subcategoryZh: "正压式消防空气呼吸器",
     subcategoryEn: "SCBA",
-    specs: "气瓶：北京天海 6.8L，30MPa\n面罩：G1 全面罩 Fix-PTC，中号，网状头带",
+    specs: "产品编号：10240494\n气瓶：北京天海 6.8L，30MPa，非荧光气瓶，无表瓶阀\n减压器：500C\n面罩：G1 全面罩 Fix-PTC，中号，网状头带，标准颈带\n配置：标准报警哨、三通中压管、AX供气阀（硅胶膜片）、AX背板、AX旋转腰板、标准肩带、捷可视、捷米特",
     sourceUrl: "https://www.msasafety.com.cn/",
-    sourceDocument: "MSA_梅思安_综合样本_Rev2024_CN，第13页",
-    imageSourceUrl: "PDF第13页，待裁切单品高清图"
+    sourceDocument: "MSA梅思安综合样本Rev2024_CN，PDF第13页（印刷第22–23页）",
+    imageSourceUrl: "MSA Rev2024目录PDF第13页内嵌佩戴实景图提取",
+    imageUrl: "/product-images/featured/msa-m8-1800-10240494.jpg",
+    images: [
+      "/product-images/featured/msa-m8-1800-10240494.jpg"
+    ]
   }),
   product({
     id: 38,
@@ -686,10 +690,10 @@ export const productSeeds: ProductStoredRecord[] = [
     summaryEn: "M8-2800 SCBA with 6.8L cylinder, gauge flow-limiting valve, and PR18C reducer.",
     subcategoryZh: "正压式消防空气呼吸器",
     subcategoryEn: "SCBA",
-    specs: "气瓶：北京天海 6.8L，30MPa\n减压器：PR18C\n面罩：G1 面罩 Fix-PTC，中号，网状头带",
+    specs: "产品编号：10241461\n气瓶：北京天海 6.8L，30MPa，非荧光气瓶，有表限流瓶阀\n减压器：PR18C\n面罩：G1 面罩 Fix-PTC，中号，网状头带，标准颈带\n配置：标准报警哨、三通中压管、AX供气阀（硅胶膜片）、M8背板、标准肩带、捷可视、智卫士",
     sourceUrl: "https://www.msasafety.com.cn/",
-    sourceDocument: "MSA_梅思安_综合样本_Rev2024_CN，第14页",
-    imageSourceUrl: "PDF第14页，待裁切单品高清图",
+    sourceDocument: "MSA梅思安综合样本Rev2024_CN，PDF第14页（印刷第24–25页）",
+    imageSourceUrl: "MSA Rev2024目录PDF第14页内嵌佩戴实景图提取",
     imageUrl: "/product-images/featured/msa-m8-2800-10241461.jpg",
     images: [
       "/product-images/featured/msa-m8-2800-10241461.jpg"
@@ -707,10 +711,14 @@ export const productSeeds: ProductStoredRecord[] = [
     summaryEn: "M8-2800 SCBA with 6.8L cylinder without gauge flow-limiting valve and PR18C reducer.",
     subcategoryZh: "正压式消防空气呼吸器",
     subcategoryEn: "SCBA",
-    specs: "气瓶：北京天海 6.8L，30MPa\n减压器：PR18C\n面罩：G1 面罩 Fix-PTC，中号，网状头带",
+    specs: "产品编号：10241462\n气瓶：北京天海 6.8L，30MPa，非荧光气瓶，无表限流瓶阀\n减压器：PR18C\n面罩：G1 面罩 Fix-PTC，中号，网状头带，标准颈带\n配置：标准报警哨、三通中压管、AX供气阀（硅胶膜片）、M8背板、标准肩带、捷可视、智卫士",
     sourceUrl: "https://www.msasafety.com.cn/",
-    sourceDocument: "MSA_梅思安_综合样本_Rev2024_CN，第14页",
-    imageSourceUrl: "PDF第14页，待裁切单品高清图"
+    sourceDocument: "MSA梅思安综合样本Rev2024_CN，PDF第14页（印刷第24–25页）",
+    imageSourceUrl: "MSA Rev2024目录PDF第14页内嵌佩戴实景图提取",
+    imageUrl: "/product-images/featured/msa-m8-2800-10241462.jpg",
+    images: [
+      "/product-images/featured/msa-m8-2800-10241462.jpg"
+    ]
   }),
   product({
     id: 40,
@@ -723,10 +731,14 @@ export const productSeeds: ProductStoredRecord[] = [
     summaryEn: "G1 full facepiece sales unit with Fix-PTC interface, medium size, mesh head harness.",
     subcategoryZh: "消防空气呼吸器面罩",
     subcategoryEn: "SCBA facepiece",
-    specs: "接口：Fix-PTC\n尺码：中号\n头带：网状头带",
+    specs: "产品编号：10242202\n接口：Fix-PTC\n尺码：中号（系列可选大、中、小号）\n头带：网状头带\n镜片：聚碳酸酯，非等截面设计，气流导向防雾\n特点：机械通话膜片、快速连接接口直通环境空气、耐950±50℃高温火焰燃烧、可选配专用眼镜架",
     sourceUrl: "https://www.msasafety.com.cn/",
-    sourceDocument: "MSA_梅思安_综合样本_Rev2024_CN，第13页",
-    imageSourceUrl: "PDF第13页，待裁切单品高清图"
+    sourceDocument: "MSA梅思安综合样本Rev2024_CN，PDF第12–13页（印刷第20–23页）",
+    imageSourceUrl: "MSA Rev2024目录PDF第12页内嵌G1佩戴特写提取",
+    imageUrl: "/product-images/featured/msa-g1-10242202.jpg",
+    images: [
+      "/product-images/featured/msa-g1-10242202.jpg"
+    ]
   }),
   product({
     id: 41,
@@ -846,10 +858,10 @@ export const productSeeds: ProductStoredRecord[] = [
     summaryEn: "3M HF-800 half-mask respirator series for particulate, gas, and vapor protection with dual filter cartridges.",
     subcategoryZh: "可重复使用半面罩",
     subcategoryEn: "Reusable half-mask respirator",
-    specs: "型号：HF-801SD 小号、HF-802SD 中号\n特点：传声膜、气密性检查按钮、硅胶密封圈、易调节头带、呼吸阻力低",
+    specs: "型号：HF-801SD 小号、HF-802SD 中号（带扬声器振膜SD版本）\n特点：Secure Click插扣式滤棉/滤毒盒连接、扬声器振膜、气密性检查按钮（负压检查）、硅胶柔性密封圈、易调节头带、双面通气滤毒盒、呼气阀向下排气",
     sourceUrl: "https://www.3m.com.cn/3M/zh_CN/company-cn/",
-    sourceDocument: "3M 个人安全防护产品目录，HF-800 系列页",
-    imageSourceUrl: "docs/product-references/3m-industrial-safety/02-hf800-half-mask.png",
+    sourceDocument: "3M个人安全防护产品目录2025版，PDF第16页（印刷第13页）",
+    imageSourceUrl: "3M 2025目录PDF第16页内嵌单品图提取",
     imageUrl: "/product-images/catalog-pages/3m/02-hf800-half-mask.png"
   }),
   product({
@@ -863,10 +875,10 @@ export const productSeeds: ProductStoredRecord[] = [
     summaryEn: "3M FF-800 full-facepiece respirator with dual-filter connection for particulate, gas, and vapor protection.",
     subcategoryZh: "可重复使用全面罩",
     subcategoryEn: "Reusable full-facepiece respirator",
-    specs: "型号：FF-802 中号\n特点：大视窗、传声膜、气密性检查按钮、舒适头架、呼气阀",
+    specs: "型号：FF-802 中号\n特点：Secure Click插扣式滤棉/滤毒盒连接、大视窗、思高洁防污涂层、扬声器振膜、气密性检查按钮（正压检查）、舒适头架、呼气阀向下排气",
     sourceUrl: "https://www.3m.com.cn/3M/zh_CN/company-cn/",
-    sourceDocument: "3M 个人安全防护产品目录，FF-800 系列页",
-    imageSourceUrl: "docs/product-references/3m-industrial-safety/03-ff800-full-facepiece.png",
+    sourceDocument: "3M个人安全防护产品目录2025版，PDF第17页（印刷第14页）",
+    imageSourceUrl: "3M 2025目录PDF第17页内嵌单品图提取",
     imageUrl: "/product-images/catalog-pages/3m/03-ff800-full-facepiece.png"
   }),
   product({
@@ -897,10 +909,10 @@ export const productSeeds: ProductStoredRecord[] = [
     summaryEn: "3M FF-400 silicone full-facepiece respirators for demanding industrial respiratory protection.",
     subcategoryZh: "可重复使用全面罩",
     subcategoryEn: "Reusable full-facepiece respirator",
-    specs: "型号：FF-402 中号、FF-403 大号\n特点：Scotchgard 防护涂层、大视窗、硅胶密封圈、传声膜、冷流呼气阀",
+    specs: "型号：FF-402 中号、FF-403 大号\n特点：全硅胶材质、六点式可调节头带、思高洁防护涂层大视窗、内置扬声器振膜、冷流呼气阀、低滤材接口、旋转式滤材接口\n包装：4个/箱",
     sourceUrl: "https://www.3m.com.cn/3M/zh_CN/company-cn/",
-    sourceDocument: "3M 个人安全防护产品目录，FF-400 系列页",
-    imageSourceUrl: "docs/product-references/3m-industrial-safety/05-ff400-full-facepiece.png",
+    sourceDocument: "3M个人安全防护产品目录2025版，PDF第19页（印刷第16页）",
+    imageSourceUrl: "3M 2025目录PDF第19页内嵌单品图提取",
     imageUrl: "/product-images/catalog-pages/3m/05-ff400-full-facepiece.png"
   }),
   product({
@@ -914,10 +926,10 @@ export const productSeeds: ProductStoredRecord[] = [
     summaryEn: "3M 6000 series full-facepiece respirators compatible with multiple cartridges and filters.",
     subcategoryZh: "可重复使用全面罩",
     subcategoryEn: "Reusable full-facepiece respirator",
-    specs: "型号：6700 小号、6800 中号、6900 大号\n特点：大视窗、轻质平衡设计、冷流呼气阀、中央适配器、卡口式装配",
+    specs: "型号：6700 小号、6800 中号、6900 大号\n特点：聚碳酸酯大视窗、硅胶密封垫圈、四点固定头带、冷流呼气阀、中央适配器向下排气、卡口式装配、赠送原厂密封袋\n包装：4个/箱",
     sourceUrl: "https://www.3m.com.cn/3M/zh_CN/company-cn/",
-    sourceDocument: "3M 个人安全防护产品目录，6000 全面罩页",
-    imageSourceUrl: "docs/product-references/3m-industrial-safety/06-6000-full-facepiece.png",
+    sourceDocument: "3M个人安全防护产品目录2025版，PDF第20页（印刷第17页）",
+    imageSourceUrl: "3M 2025目录PDF第20页内嵌单品图提取",
     imageUrl: "/product-images/catalog-pages/3m/06-6000-full-facepiece.png"
   }),
   product({
@@ -931,10 +943,10 @@ export const productSeeds: ProductStoredRecord[] = [
     summaryEn: "3M 7500 silicone half-mask respirators for extended wear and broad industrial applications.",
     subcategoryZh: "可重复使用半面罩",
     subcategoryEn: "Reusable half-mask respirator",
-    specs: "型号：7501 小号、7502 中号\n特点：硅胶材质、可调头架、冷流呼气阀、向下呼气口、卡口式装配",
+    specs: "型号：7501 小号、7502 中号\n认证：中国LA认证、美国NIOSH认证\n特点：高级硅胶材质、可调节头架（标准/悬垂模式）、聚酯/氨纶编织头带、冷流呼气阀、向下呼气口、卡口式装配\n包装：10个/箱",
     sourceUrl: "https://www.3m.com.cn/3M/zh_CN/company-cn/",
-    sourceDocument: "3M 个人安全防护产品目录，7500 系列页",
-    imageSourceUrl: "docs/product-references/3m-industrial-safety/07-7500-half-mask.png",
+    sourceDocument: "3M个人安全防护产品目录2025版，PDF第21页（印刷第18页）",
+    imageSourceUrl: "3M 2025目录PDF第21页内嵌单品图提取",
     imageUrl: "/product-images/catalog-pages/3m/07-7500-half-mask.png"
   }),
   product({
@@ -982,10 +994,10 @@ export const productSeeds: ProductStoredRecord[] = [
     summaryEn: "3M 3000 series half-mask respirators with filters, cartridges, retainers, and adapters.",
     subcategoryZh: "可重复使用半面罩",
     subcategoryEn: "Reusable half-mask respirator",
-    specs: "型号：3100、3200、3700、3701CN、3744CN、3303CN、3301CN、3N11CN、395CN",
+    specs: "型号：3100半面罩（小/中号）、3200半面罩（中/大号）、舒适头架版3200（中/大号），包装20个/箱\n特点：单罐式、专为亚洲人脸形及鼻梁设计、高弹性悬垂型头带、高级橡胶材质、扣压式滤毒盒/滤棉承接座\n配件：3700滤棉承接座、3701CN/3744CN滤棉（GB 2626-2019 KN95）、3303CN酸性气体滤毒盒、3301CN有机蒸气滤毒盒（GB 2890-2022）、3N11CN预过滤棉、395CN滤棉盖",
     sourceUrl: "https://www.3m.com.cn/3M/zh_CN/company-cn/",
-    sourceDocument: "3M 个人安全防护产品目录，3000 系列页",
-    imageSourceUrl: "docs/product-references/3m-industrial-safety/12-3000-half-mask-and-filters.png",
+    sourceDocument: "3M个人安全防护产品目录2025版，PDF第34–35页（印刷第31–32页）",
+    imageSourceUrl: "3M 2025目录PDF第34页内嵌单品图提取",
     imageUrl: "/product-images/catalog-pages/3m/12-3000-half-mask-and-filters.png"
   }),
   product({
@@ -999,10 +1011,10 @@ export const productSeeds: ProductStoredRecord[] = [
     summaryEn: "3M SCOTT iPak20 positive pressure fire SCBA for firefighting and high-risk industrial respiratory protection.",
     subcategoryZh: "正压式消防空气呼吸器",
     subcategoryEn: "SCBA",
-    specs: "标准：XF 124-2013\n特点：新概念背板、TANCO 减压阀、PANO 全面罩、智能化空呼辅助模块、可选救援附件",
+    specs: "标准：XF 124-2013，取得中国消防产品自愿性认证\nHUD：有线连接自动开启/关闭、面罩与供气阀自由互换即插即用、四灯分项独立指示、背部红色同伴报警指示灯、单电源使用时间≥100小时\n选配附件：救援头罩、眼镜架、iCom远距离通话装置、全荧光气瓶、高压快充接头、救援接头",
     sourceUrl: "https://www.3m.com.cn/3M/zh_CN/company-cn/",
-    sourceDocument: "3M 个人安全防护产品目录，SCOTT iPak20 页",
-    imageSourceUrl: "docs/product-references/3m-industrial-safety/20-scott-ipak20-scba.png",
+    sourceDocument: "3M个人安全防护产品目录2025版，PDF第161页（印刷第158页）",
+    imageSourceUrl: "3M 2025目录PDF第161页内嵌整机图提取",
     imageUrl: "/product-images/catalog-pages/3m/20-scott-ipak20-scba.png"
   }),
   product({
@@ -1101,10 +1113,10 @@ export const productSeeds: ProductStoredRecord[] = [
     summaryEn: "3M DBI-SALA Sealed-Blok self-retracting lifeline for harsh fall protection environments.",
     subcategoryZh: "速差自控器",
     subcategoryEn: "Self-retracting lifeline",
-    specs: "长度：9m、15m；可选 3-way 回收配置\n特点：密封设计、IP68、防腐蚀材料、自锁旋转钩",
+    specs: "长度：9m、15m、25m、39m、53m不锈钢钢缆；15m另有3-way可回收式配置\n特点：密封设计符合IP68、耐腐蚀材料、铝制外壳和铸造盖、自锁旋转钩（3600lbs/16kN）、旋转锚固环、内置把手为二级防坠落锚点\n负载能力：420lbs（所有非RSQ型号，含工人和工具重量）",
     sourceUrl: "https://www.3m.com.cn/3M/zh_CN/company-cn/",
-    sourceDocument: "3M 个人安全防护产品目录，Sealed-Blok 页",
-    imageSourceUrl: "docs/product-references/3m-industrial-safety/18-sealed-blok-srl.png",
+    sourceDocument: "3M个人安全防护产品目录2025版，PDF第132–133页（印刷第129–130页）",
+    imageSourceUrl: "3M 2025目录PDF第133页内嵌单品图提取",
     imageUrl: "/product-images/catalog-pages/3m/18-sealed-blok-srl.png"
   }),
   product({
@@ -1118,10 +1130,10 @@ export const productSeeds: ProductStoredRecord[] = [
     summaryEn: "3M DBI-SALA Nano-Lok Light self-retracting lifeline with lightweight design for mobile work at height.",
     subcategoryZh: "速差自控器",
     subcategoryEn: "Self-retracting lifeline",
-    specs: "型号：3101765 大钩、3101766 小钩、双钩配置\n标准：GB 24544-2023\n载荷：45-100kg",
+    specs: "型号：3101765大钩、3101766小钩、双钩配置（3101765×2）\n标准：GB 24544-2023\n重量：大钩1040g、小钩820g\n长度：大钩1.63米、小钩1.53米\n载荷：45–100kg\n有效期：10年\n包装：20个/箱\n特点：超高分子量聚乙烯织带、缆绳回收力约14牛顿、三重锁定安全钩、360度旋转顶部挂点连接件、缓冲包反光材料",
     sourceUrl: "https://www.3m.com.cn/3M/zh_CN/company-cn/",
-    sourceDocument: "3M 个人安全防护产品目录，Nano-Lok Light 页",
-    imageSourceUrl: "docs/product-references/3m-industrial-safety/19-nano-lok-light-srl.png",
+    sourceDocument: "3M个人安全防护产品目录2025版，PDF第134页（印刷第131页）",
+    imageSourceUrl: "3M 2025目录PDF第134页内嵌单品图提取",
     imageUrl: "/product-images/catalog-pages/3m/19-nano-lok-light-srl.png"
   }),
   product({
@@ -1152,10 +1164,10 @@ export const productSeeds: ProductStoredRecord[] = [
     summaryEn: "Honeywell T8000 self-contained compressed-air breathing apparatus tested to EN137-2006.",
     subcategoryZh: "自给开路式压缩空气呼吸器",
     subcategoryEn: "SCBA",
-    specs: "标准：EN137-2006、GA124-2004、GB/T 16556-2007\n特点：一级减压系统、高压管报警系统、Banjo 供气阀接头",
+    specs: "标准：EN137-2006、GA124-2004、GB/T 16556-2007\n重量：整套10.4公斤（含3.8公斤气瓶）\n特点：一级减压系统（减压阀重700克）、高压管内置带安全泄暴孔、前置报警哨（报警音量超过90dB）、Banjo供气阀接头、整机通过连续120万次可靠性测试\n可选：Survivair 20/20plus面罩、他救及通讯功能配置",
     sourceUrl: "https://www.honeywell.com.cn/products-services/building-technologies/fire",
-    sourceDocument: "霍尼韦尔 PPE 综合样本，T8000 页",
-    imageSourceUrl: "docs/product-references/honeywell-industrial-safety/02-t8000-scba.png",
+    sourceDocument: "霍尼韦尔个人安全防护产品目录，PDF第64页",
+    imageSourceUrl: "霍尼韦尔目录PDF第64页内嵌整机图提取",
     imageUrl: "/product-images/catalog-pages/honeywell/02-t8000-scba.png"
   }),
   product({
@@ -1169,10 +1181,10 @@ export const productSeeds: ProductStoredRecord[] = [
     summaryEn: "Honeywell C900 SCBA with PANO full facepiece and reducer configurations.",
     subcategoryZh: "自给开路式压缩空气呼吸器",
     subcategoryEn: "SCBA",
-    specs: "订货号：SCBA105L、SCBA123L、SCBA124、SCBA126\n配置：6.8L/9L LUXFER 碳瓶，单瓶或双瓶配置",
+    specs: "订货号：SCBA105L（6.8L LUXFER碳瓶）、SCBA123L（6.8L LUXFER碳瓶带表瓶阀）、SCBA124（6.8L LUXFER碳瓶双瓶）、SCBA126（9L LUXFER碳瓶）\n面罩：PANO全面罩，正压式设计（3毫巴），双层密封边缘，配传音膜、口鼻罩、快松扳扣系统\n供气：最大供气量450升/分钟以上\n减压器：中压7巴，流量>450升/分钟，中压回路压力大于11巴自动泄压，可接单瓶或双瓶，配他救接口",
     sourceUrl: "https://www.honeywell.com.cn/products-services/building-technologies/fire",
-    sourceDocument: "霍尼韦尔 PPE 综合样本，C900 页",
-    imageSourceUrl: "docs/product-references/honeywell-industrial-safety/03-c900-scba.png",
+    sourceDocument: "霍尼韦尔个人安全防护产品目录，PDF第66页",
+    imageSourceUrl: "霍尼韦尔目录PDF第66页内嵌整机图提取",
     imageUrl: "/product-images/catalog-pages/honeywell/03-c900-scba.png"
   }),
   product({
@@ -1356,10 +1368,10 @@ export const productSeeds: ProductStoredRecord[] = [
     summaryEn: "MSA M8-1800 self-contained positive pressure air breathing apparatus for firefighting.",
     subcategoryZh: "正压式消防空气呼吸器",
     subcategoryEn: "SCBA",
-    specs: "相关 PN：10240493、10240494、10240495、10240496、10240497、10240498\n配置：6.8L/9L 30MPa 气瓶、G1 全面罩、500C 减压器等，以目录为准",
+    specs: "相关PN：10240493、10240494、10240495、10240496（6.8L）、10240497、10240498（9L）\n气瓶：北京天海6.8L/9L，30MPa，非荧光气瓶，有表或无表瓶阀\n配置：500C减压器、标准报警哨、三通中压管、AX供气阀（硅胶膜片）、G1全面罩Fix-PTC中号（网状或橡胶头带）、AX背板、AX旋转腰板、捷可视、捷米特",
     sourceUrl: "https://www.msasafety.com.cn/",
-    sourceDocument: "MSA 梅思安综合样本，M8-1800 页",
-    imageSourceUrl: "docs/product-references/msa-safety/05-m8-1800-scba.png",
+    sourceDocument: "MSA梅思安综合样本Rev2024_CN，PDF第13页（印刷第22–23页）",
+    imageSourceUrl: "MSA Rev2024目录PDF第13页内嵌佩戴实景图提取",
     imageUrl: "/product-images/catalog-pages/msa/05-m8-1800-scba.png"
   }),
   product({
@@ -1373,10 +1385,10 @@ export const productSeeds: ProductStoredRecord[] = [
     summaryEn: "MSA M8 firefighting SCBA with G1 full facepiece and IntelliHUD pressure display options.",
     subcategoryZh: "正压式消防空气呼吸器",
     subcategoryEn: "SCBA",
-    specs: "配置：G1 全面罩、IntelliHUD、人体工程背板、可旋转腰带、防水织布材料\n工作温度：-30°C 至 +60°C；防护等级 IP67",
+    specs: "配置：M8正压式消防空气呼吸器、G1全面罩、IntelliHUD压力平视显示装置、人体工程背板、可旋转腰带、防水织布材料\nIntelliHUD：供气阀插入自动连接、光感应自动调节亮度、两节7号电池、待机时间≥90天、连续工作时间≥45小时\n防护等级：IP67\n工作温度：-30℃至+60℃\n防爆：Ex ia IIC T4 Ga",
     sourceUrl: "https://www.msasafety.com.cn/",
-    sourceDocument: "MSA 梅思安综合样本，M8/G1 页",
-    imageSourceUrl: "docs/product-references/msa-safety/06-m8-scba.png",
+    sourceDocument: "MSA梅思安综合样本Rev2024_CN，PDF第12页（印刷第20–21页）",
+    imageSourceUrl: "MSA Rev2024目录PDF第12页内嵌实景图提取",
     imageUrl: "/product-images/catalog-pages/msa/06-m8-scba.png"
   })
 ];

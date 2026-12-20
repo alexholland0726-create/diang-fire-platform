@@ -7,11 +7,11 @@ export const dynamic = "force-dynamic";
 
 // 首页 5 个分类章（v29 定稿顺序）与配图（Pexels 免费商用图，2026-12-20 按图片应用方案换图）。
 const CHAPTER_IMAGES: Record<string, { image: string; alt: string }> = {
-  fire: { image: "/site-images/chapter-fire-emergency.jpg", alt: "消防员背负正压式空气呼吸器直面火墙" },
+  fire: { image: "/site-images/chapter-fire-emergency.jpg", alt: "消防员佩戴正压式空气呼吸器走向火灾现场" },
   resp: { image: "/site-images/chapter-respiratory.jpg", alt: "红烟中佩戴全面罩的两名消防员" },
-  wear: { image: "/site-images/chapter-firewear.jpg", alt: "消防手套与火焰特写" },
+  wear: { image: "/site-images/chapter-firewear.jpg", alt: "身穿灭火防护服的消防员站在火焰前" },
   ext: { image: "/site-images/chapter-extinguishing.jpg", alt: "身着银色隔热服的消防员持水枪压制火墙" },
-  ind: { image: "/site-images/chapter-industrial.jpg", alt: "海上平台橙色防护服作业人员佩戴全面罩列队" }
+  ind: { image: "/site-images/chapter-industrial.jpg", alt: "消防员手持照明灯" }
 };
 
 const SCENARIO_IMAGES = {
