@@ -393,97 +393,17 @@ a {
    ============================================================ */
 .fw-footer { position: relative; z-index: 45; background: #232323; color: #e8e8e8; overflow: hidden; }
 .fw-foot-wrap { max-width: 1280px; margin: 0 auto; padding: 40px 32px; }
-.fw-foot-main { display: grid; grid-template-columns: 1.1fr 1.6fr; gap: 64px; padding: 40px 0; }
-.fw-foot-sub h2 { font-size: 32px; line-height: 1.4; font-weight: 600; }
-.fw-sub-box { display: flex; margin-top: 24px; }
-.fw-sub-box input {
-  flex: 1;
-  min-width: 0;
-  height: 52px;
-  padding: 0 18px;
-  border: 1px solid #4a4a4a;
-  border-right: none;
-  border-radius: 8px 0 0 8px;
-  background: #3a3a3a;
-  color: #e8e8e8;
-  font: inherit;
-  font-size: 14px;
-  outline: none;
-}
-.fw-sub-box input::placeholder { color: #a8a8a8; }
-.fw-sub-box input:focus { border-color: #8a8a8a; }
-.fw-sub-box button {
-  flex: none;
-  width: 52px;
-  height: 52px;
-  border: none;
-  border-radius: 0 8px 8px 0;
-  background: #3a3a3a;
-  color: #e8e8e8;
-  font-size: 20px;
-  cursor: pointer;
-}
-.fw-sub-box button:hover { background: #4a4a4a; }
-.fw-privacy { margin-top: 16px; font-size: 12px; line-height: 1.8; color: #a8a8a8; }
-.fw-privacy button {
-  background: none;
-  border: none;
-  padding: 0;
-  font: inherit;
-  font-size: inherit;
-  color: #e8e8e8;
-  text-decoration: underline;
-  text-underline-offset: 3px;
-  cursor: pointer;
-}
-.fw-foot-cols { display: grid; grid-template-columns: 1fr 1fr 1fr 1fr; gap: 32px; }
+.fw-foot-main { padding: 40px 0; }
+.fw-foot-cols { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 32px; }
 .fw-foot-cols h4 { font-size: 15px; font-weight: 700; margin-bottom: 16px; color: #e8e8e8; }
-.fw-foot-cols a,
-.fw-foot-cols button {
+.fw-foot-cols a {
   display: block;
-  background: none;
-  border: none;
-  padding: 0;
-  font: inherit;
   font-size: 14px;
   line-height: 2.2;
   color: #a8a8a8;
-  cursor: pointer;
-  text-align: left;
 }
 .fw-foot-cols a:hover,
 .fw-foot-cols button:hover { color: #e8e8e8; text-decoration: underline; text-underline-offset: 3px; }
-.fw-foot-legal {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 16px;
-  flex-wrap: wrap;
-  padding: 32px 0 24px;
-  border-top: 1px solid #3a3a3a;
-}
-.fw-foot-legal-links { display: flex; gap: 24px; flex-wrap: wrap; }
-.fw-foot-legal-links button {
-  background: none;
-  border: none;
-  padding: 0;
-  font: inherit;
-  font-size: 12px;
-  color: #a8a8a8;
-  cursor: pointer;
-}
-.fw-foot-legal-links button:hover { color: #e8e8e8; text-decoration: underline; text-underline-offset: 3px; }
-.fw-lang-btn {
-  background: none;
-  border: 1px solid #4a4a4a;
-  border-radius: 999px;
-  color: #e8e8e8;
-  font: inherit;
-  font-size: 13px;
-  padding: 8px 16px;
-  cursor: pointer;
-}
-.fw-lang-btn:hover { border-color: #e8e8e8; }
 .fw-foot-company { padding-top: 24px; border-top: 1px solid #3a3a3a; font-size: 12px; line-height: 2; color: #a8a8a8; }
 .fw-foot-company-line { display: block; }
 .fw-foot-company a { color: #e8e8e8; text-decoration: underline; text-underline-offset: 3px; }
@@ -597,16 +517,6 @@ a {
 .fw-info-col { grid-column: 13 / -1; }
 .fw-media-main { position: relative; aspect-ratio: 4 / 3; overflow: hidden; border-radius: 10px; background: #e4ded3; }
 .fw-media-main img { width: 100%; height: 100%; object-fit: cover; display: block; }
-.fw-cap {
-  position: absolute;
-  left: 12px;
-  bottom: 12px;
-  padding: 4px 10px;
-  border-radius: 6px;
-  background: rgba(11, 23, 41, 0.72);
-  color: #fff;
-  font-size: 12px;
-}
 .fw-thumbs { display: flex; gap: 10px; margin-top: 12px; }
 .fw-thumbs button {
   width: 88px;
@@ -620,7 +530,6 @@ a {
 }
 .fw-thumbs button.active { border-color: #191878; }
 .fw-thumbs img { width: 100%; height: 100%; object-fit: cover; display: block; }
-.fw-img-note { margin-top: 12px; font-size: 13px; line-height: 1.7; color: #7a716d; }
 .fw-media-ph {
   aspect-ratio: 4 / 3;
   display: grid;
@@ -676,18 +585,6 @@ a {
 .fw-spec-table th { width: 180px; color: #7a716d; font-weight: 600; white-space: nowrap; }
 .fw-spec-table tr:last-child th,
 .fw-spec-table tr:last-child td { border-bottom: none; }
-.fw-spec-source { margin-top: 14px; font-size: 13px; color: #7a716d; }
-.fw-todo-tag {
-  display: inline-block;
-  padding: 2px 10px;
-  border-radius: 999px;
-  background: #f2efea;
-  border: 1px solid #d2cdc4;
-  color: #7a716d;
-  font-size: 12px;
-  font-weight: 700;
-}
-.fw-todo-text { font-size: 14px; color: #7a716d; }
 
 .fw-configs { margin-top: 24px; display: grid; gap: 14px; grid-template-columns: repeat(2, 1fr); }
 .fw-config {
@@ -721,31 +618,6 @@ a {
 .fw-kv-card ul { margin-top: 12px; padding-left: 20px; font-size: 15px; line-height: 1.9; color: #524945; }
 .fw-kv-card p { margin-top: 12px; font-size: 14px; line-height: 1.8; color: #524945; }
 
-.fw-dl-list { margin-top: 24px; display: grid; gap: 12px; }
-.fw-dl-item {
-  display: flex;
-  align-items: center;
-  gap: 16px;
-  flex-wrap: wrap;
-  border: 1px solid #d2cdc4;
-  border-radius: 10px;
-  background: #fff;
-  padding: 16px 20px;
-}
-.fw-dl-name { flex: 1; min-width: 220px; }
-.fw-dl-name b { display: block; font-size: 15px; }
-.fw-dl-name span { display: block; margin-top: 2px; font-size: 13px; color: #7a716d; }
-.fw-btn-dl {
-  min-height: 44px;
-  padding: 0 20px;
-  border-radius: 6px;
-  border: 1px solid #d2cdc4;
-  background: #f2efea;
-  color: #7a716d;
-  font-size: 14px;
-  font-weight: 700;
-  cursor: not-allowed;
-}
 .fw-dl-note { margin-top: 14px; font-size: 13px; line-height: 1.8; color: #7a716d; }
 .fw-dl-note a { color: #191878; font-weight: 700; }
 
@@ -781,7 +653,6 @@ a {
   .fw-media-col, .fw-info-col { grid-column: 1 / -1; }
   .fw-configs, .fw-kv { grid-template-columns: 1fr; }
   .fw-same-grid { grid-template-columns: repeat(2, 1fr); }
-  .fw-foot-main { grid-template-columns: 1fr; gap: 40px; }
   .fw-foot-cols { grid-template-columns: 1fr 1fr; }
   .fw-panel h2 { font-size: 30px; }
   .fw-hero-h { font-size: 32px; line-height: 1.35; }
@@ -810,7 +681,6 @@ a {
   .fw-scen-grid { grid-template-columns: 1fr; }
   .fw-scen img { height: 120px; }
   .fw-foot-wrap { padding: 40px 20px 32px; }
-  .fw-foot-sub h2 { font-size: 26px; }
   .fw-foot-cols > div:last-child { grid-column: 1 / -1; }
   .fw-same-grid { grid-template-columns: 1fr; }
   .fw-spec-table th { width: 110px; }

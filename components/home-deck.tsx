@@ -4,7 +4,6 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
-import { useFwToast } from "@/components/fw-toast";
 import { fwStrings } from "@/lib/framework";
 import type { Locale } from "@/lib/site";
 
@@ -58,7 +57,6 @@ export default function HomeDeck({ locale, heroImage, chapters, scenarios }: Hom
   const [activeChapter, setActiveChapter] = useState(-1);
   const [activeIdx, setActiveIdx] = useState(0);
   const [isLight, setIsLight] = useState(false);
-  const { showToast, toastNode } = useFwToast();
 
   const update = useCallback(() => {
     tickingRef.current = false;
@@ -276,13 +274,6 @@ export default function HomeDeck({ locale, heroImage, chapters, scenarios }: Hom
               ))}
             </div>
             <div className="fw-actions">
-              <button
-                type="button"
-                className="fw-text-link red"
-                onClick={() => showToast(t.catalogPdfPending)}
-              >
-                {t.downloadCatalog}
-              </button>
               <Link className="fw-text-link" href={chapter.groupHref}>
                 {t.viewAll}
               </Link>
@@ -306,8 +297,6 @@ export default function HomeDeck({ locale, heroImage, chapters, scenarios }: Hom
       </div>
 
       <SiteFooter locale={locale} />
-
-      {toastNode}
     </>
   );
 }

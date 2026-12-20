@@ -2,13 +2,7 @@ import Link from "next/link";
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
 import { listProducts } from "@/lib/db";
-import {
-  displayName,
-  displaySummary,
-  fwStrings,
-  productsForGroup,
-  type DisplayGroupKey
-} from "@/lib/framework";
+import { displayName, displaySummary, fwStrings, productsForGroup } from "@/lib/framework";
 import { getDisplayGroups } from "@/lib/framework-server";
 import type { Locale } from "@/lib/site";
 
@@ -27,8 +21,8 @@ function pageHref(locale: Locale, group: string, page: number) {
 /**
  * 分类目录页（目录页高保真稿 2026-12-10 的框架实现）：
  * 横排 6 张分类卡 + 大图产品网格（每页 12 款）+ 分页；点产品进详情页。
- * 分类与款数一律取数据文件运行时算出；“工业安全”为 5 个数据分类合并展示，口径在页底明示；
- * 消防服装 / 灭火设备在数据文件中暂无产品，卡片如实显示 0 款与“产品待提供”。
+ * 展示分类按数据分类中文名匹配（服务端解析），款数运行时算出；
+ * 当前无产品的分类卡不显示款数，无图产品用中性色块占位、不带文字。
  * 详情返回恢复原分类 / 页码：详情链接带 from 参数，详情页用它作返回地址。
  */
 export default function ProductsPage({
@@ -50,7 +44,7 @@ export default function ProductsPage({
   const filtered =
     activeGroup === "all" || !activeGroupDef
       ? allProducts
-      : productsForGroup(activeGroupDef.key as DisplayGroupKey, allProducts);
+      : productsForGroup(activeGroupDef, allProducts);
 
   const totalPages = Math.max(1, Math.ceil(filtered.length / PAGE_SIZE));
   const safePage = Math.min(page, totalPages);
@@ -92,7 +86,9 @@ export default function ProductsPage({
               >
                 <span className="fw-cat-thumb" style={{ backgroundImage: `url(${group.thumb})` }} />
                 <span className="fw-cat-name">{isZh ? group.nameZh : group.nameEn}</span>
-                <span className="fw-cat-count">{t.totalCount(group.count)}</span>
+                {group.count > 0 ? (
+                  <span className="fw-cat-count">{t.totalCount(group.count)}</span>
+                ) : null}
               </Link>
             ))}
           </div>
@@ -123,7 +119,7 @@ export default function ProductsPage({
                     {product.imageUrl ? (
                       <img src={product.imageUrl} alt={displayName(product, locale)} />
                     ) : (
-                      <span className="fw-ph">{t.imagePending}</span>
+                      <span className="fw-ph" aria-hidden="true" />
                     )}
                   </Link>
                   <div className="fw-prod-body">
@@ -177,7 +173,6 @@ export default function ProductsPage({
             </div>
           ) : null}
 
-          <p className="mt-10 text-xs leading-6 text-[#7a716d]">{t.groupingNote}</p>
         </div>
       </main>
       <SiteFooter locale={locale} />

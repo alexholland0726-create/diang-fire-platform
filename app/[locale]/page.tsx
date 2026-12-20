@@ -1,10 +1,6 @@
 import HomeDeck, { type HomeChapter, type HomeScenario } from "@/components/home-deck";
 import { DISPLAY_GROUPS } from "@/lib/framework";
-import {
-  countByCategoryId,
-  categoryNameZh,
-  getDisplayGroups
-} from "@/lib/framework-server";
+import { countByCategoryNameZh, getDisplayGroups } from "@/lib/framework-server";
 import type { Locale } from "@/lib/site";
 
 export const dynamic = "force-dynamic";
@@ -45,47 +41,63 @@ export default function HomePage({ params }: { params: { locale: Locale } }) {
     };
   });
 
-  // 场景卡款数一律取数据文件实时计数（v29 稿里写的是 2026-12-04 线上数 23/4，
-  // 框架以数据文件为准：呼吸防护 21、坠落防护 14、气体检测 5、手部防护 2）。
+  // 场景卡款数一律运行时计数（按数据分类中文名匹配，与服务器数据编号无关）；
+  // 某分类当前无产品时，该款数不写进文案。
   const fireCount = groupByKey.get("fire")?.count ?? 0;
   const respCount = groupByKey.get("resp")?.count ?? 0;
-  const fallCount = countByCategoryId(5);
-  const gasCount = countByCategoryId(6);
-  const handCount = countByCategoryId(4);
+  const fallCount = countByCategoryNameZh("坠落防护");
+  const gasCount = countByCategoryNameZh("气体检测");
+  const handCount = countByCategoryNameZh("手部防护");
+
+  const countParts = (parts: Array<[string, number]>) =>
+    parts
+      .filter(([, n]) => n > 0)
+      .map(([label, n]) => (isZh ? `${label} ${n} 款` : `${n} ${label}`))
+      .join(" · ");
+  const withCounts = (lead: string, parts: Array<[string, number]>) => {
+    const counts = countParts(parts);
+    return counts ? `${lead}${isZh ? "。" : ". "}${counts}` : lead;
+  };
 
   const scenarios: HomeScenario[] = [
     {
       title: isZh ? "消防救援" : "Fire Rescue",
-      desc: isZh
-        ? `消防灭火与应急救援现场。${categoryNameZh(7)} ${fireCount} 款 · ${categoryNameZh(1)} ${respCount} 款`
-        : `Firefighting and emergency rescue. ${fireCount} + ${respCount} products`,
+      desc: withCounts(isZh ? "消防灭火与应急救援现场" : "Firefighting and emergency rescue", [
+        [isZh ? "消防应急装备" : "fire equipment", fireCount],
+        [isZh ? "呼吸防护" : "respiratory protection", respCount]
+      ]),
       image: SCENARIO_IMAGES.fire.image,
       alt: SCENARIO_IMAGES.fire.alt,
       href: `/${locale}/products?group=fire`
     },
     {
       title: isZh ? "工业检修" : "Industrial Maintenance",
-      desc: isZh
-        ? `石化、制造、仓储与有限空间作业。${categoryNameZh(5)} ${fallCount} 款 · ${categoryNameZh(6)} ${gasCount} 款`
-        : `Petrochemical, manufacturing, warehousing and confined spaces. ${fallCount} + ${gasCount} products`,
+      desc: withCounts(
+        isZh ? "石化、制造、仓储与有限空间作业" : "Petrochemical, manufacturing, warehousing and confined spaces",
+        [
+          [isZh ? "坠落防护" : "fall protection", fallCount],
+          [isZh ? "气体检测" : "gas detection", gasCount]
+        ]
+      ),
       image: SCENARIO_IMAGES.industry.image,
       alt: SCENARIO_IMAGES.industry.alt,
       href: `/${locale}/products?group=ind`
     },
     {
       title: isZh ? "高空作业" : "Working at Height",
-      desc: isZh
-        ? `高层救援与高空作业防护。${categoryNameZh(5)} ${fallCount} 款`
-        : `High-rise rescue and work at height. ${fallCount} products`,
+      desc: withCounts(isZh ? "高层救援与高空作业防护" : "High-rise rescue and work at height", [
+        [isZh ? "坠落防护" : "fall protection", fallCount]
+      ]),
       image: SCENARIO_IMAGES.height.image,
       alt: SCENARIO_IMAGES.height.alt,
       href: `/${locale}/products?group=ind`
     },
     {
       title: isZh ? "危化品处置" : "Hazmat Response",
-      desc: isZh
-        ? `化工与危化品作业防护。${categoryNameZh(6)} ${gasCount} 款 · 防化手套 ${handCount} 款`
-        : `Chemical and hazmat operations. ${gasCount} + ${handCount} products`,
+      desc: withCounts(isZh ? "化工与危化品作业防护" : "Chemical and hazmat operations", [
+        [isZh ? "气体检测" : "gas detection", gasCount],
+        [isZh ? "防化手套" : "chemical gloves", handCount]
+      ]),
       image: SCENARIO_IMAGES.chemical.image,
       alt: SCENARIO_IMAGES.chemical.alt,
       href: `/${locale}/products?group=gas`

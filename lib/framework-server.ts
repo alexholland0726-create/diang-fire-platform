@@ -1,29 +1,39 @@
 // da-fire 新版整站框架（muse/site-framework-v1）服务端 helpers。
-// 只供服务端组件 import（读数据文件，走 node:fs）。客户端组件不得引本文件，
-// 否则构建会把 node:fs 打进浏览器包而失败。
+// 只供服务端组件 import（读数据文件）。客户端组件不得引本文件，
+// 否则构建会把文件读取打进浏览器包而失败。
+// 展示分类按数据分类的中文名匹配：本地与服务器数据的分类编号可以不同，
+// 只要中文名一致，产品就自动归入对应展示分类。
 
 import { listCategories, listProducts } from "@/lib/db";
 import { DISPLAY_GROUPS, type DisplayGroupWithCount } from "@/lib/framework";
 
-/** 6 个展示分类 + 运行时从数据文件算出的款数。 */
+/** 把数据分类中文名解析为当前数据文件里的分类 id（不存在的名字跳过）。 */
+export function resolveCategoryIds(namesZh: string[]): number[] {
+  const categories = listCategories();
+  return namesZh
+    .map((name) => categories.find((c) => c.nameZh === name)?.id)
+    .filter((id): id is number => typeof id === "number");
+}
+
+/** 6 个展示分类 + 解析出的分类 id + 运行时算出的款数。 */
 export function getDisplayGroups(): DisplayGroupWithCount[] {
   const products = listProducts().filter((p) => p.status === "PUBLISHED");
-  return DISPLAY_GROUPS.map((group) => ({
-    ...group,
-    count: products.filter((p) => group.categoryIds.includes(p.categoryId)).length
-  }));
+  return DISPLAY_GROUPS.map((group) => {
+    const categoryIds = resolveCategoryIds(group.categoryNamesZh);
+    return {
+      ...group,
+      categoryIds,
+      count: products.filter((p) => categoryIds.includes(p.categoryId)).length
+    };
+  });
 }
 
 export function getDisplayGroup(key: string | undefined): DisplayGroupWithCount | undefined {
   return getDisplayGroups().find((g) => g.key === key);
 }
 
-/** 某数据分类的已发布产品数（运行时算出）。 */
-export function countByCategoryId(categoryId: number): number {
-  return listProducts().filter((p) => p.status === "PUBLISHED" && p.categoryId === categoryId).length;
-}
-
-/** 数据文件里的分类中文名（按 id）。 */
-export function categoryNameZh(categoryId: number): string {
-  return listCategories().find((c) => c.id === categoryId)?.nameZh ?? "";
+/** 某数据分类（按中文名）的已发布产品数（运行时算出）。 */
+export function countByCategoryNameZh(nameZh: string): number {
+  const ids = resolveCategoryIds([nameZh]);
+  return listProducts().filter((p) => p.status === "PUBLISHED" && ids.includes(p.categoryId)).length;
 }
