@@ -24,7 +24,7 @@ function product(
 
 export const productSeeds: ProductStoredRecord[] = [
   product({
-    id: 1,
+    id: 79,
     categoryId: 1,
     brand: "3M",
     sku: "8511CN",
@@ -44,7 +44,7 @@ export const productSeeds: ProductStoredRecord[] = [
     ]
   }),
   product({
-    id: 2,
+    id: 80,
     categoryId: 1,
     brand: "3M",
     sku: "8210CN",
@@ -64,7 +64,7 @@ export const productSeeds: ProductStoredRecord[] = [
     ]
   }),
   product({
-    id: 3,
+    id: 81,
     categoryId: 1,
     brand: "3M",
     sku: "8247CN",
@@ -84,7 +84,7 @@ export const productSeeds: ProductStoredRecord[] = [
     ]
   }),
   product({
-    id: 4,
+    id: 82,
     categoryId: 1,
     brand: "3M",
     sku: "9334CN+",
@@ -105,7 +105,7 @@ export const productSeeds: ProductStoredRecord[] = [
     status: "PUBLISHED"
   }),
   product({
-    id: 5,
+    id: 83,
     categoryId: 1,
     brand: "3M",
     sku: "9541/9542",
@@ -125,7 +125,7 @@ export const productSeeds: ProductStoredRecord[] = [
     ]
   }),
   product({
-    id: 6,
+    id: 84,
     categoryId: 3,
     brand: "3M",
     sku: "MT13H220A",
@@ -145,7 +145,7 @@ export const productSeeds: ProductStoredRecord[] = [
     ]
   }),
   product({
-    id: 7,
+    id: 85,
     categoryId: 3,
     brand: "3M",
     sku: "MT13H220P3E",
@@ -165,7 +165,7 @@ export const productSeeds: ProductStoredRecord[] = [
     ]
   }),
   product({
-    id: 8,
+    id: 86,
     categoryId: 3,
     brand: "3M",
     sku: "MT13H221A",
@@ -205,7 +205,7 @@ export const productSeeds: ProductStoredRecord[] = [
     ]
   }),
   product({
-    id: 10,
+    id: 87,
     categoryId: 3,
     brand: "3M",
     sku: "MT15H7AWS6-111",
@@ -225,7 +225,7 @@ export const productSeeds: ProductStoredRecord[] = [
     ]
   }),
   product({
-    id: 11,
+    id: 88,
     categoryId: 5,
     brand: "3M",
     sku: "1114189",
@@ -246,7 +246,7 @@ export const productSeeds: ProductStoredRecord[] = [
     status: "PUBLISHED"
   }),
   product({
-    id: 12,
+    id: 89,
     categoryId: 5,
     brand: "3M",
     sku: "1114190",
@@ -267,7 +267,7 @@ export const productSeeds: ProductStoredRecord[] = [
     status: "PUBLISHED"
   }),
   product({
-    id: 13,
+    id: 90,
     categoryId: 5,
     brand: "3M",
     sku: "1114191",
@@ -288,7 +288,7 @@ export const productSeeds: ProductStoredRecord[] = [
     status: "PUBLISHED"
   }),
   product({
-    id: 14,
+    id: 91,
     categoryId: 5,
     brand: "3M",
     sku: "1103587",
@@ -309,7 +309,7 @@ export const productSeeds: ProductStoredRecord[] = [
     status: "PUBLISHED"
   }),
   product({
-    id: 15,
+    id: 92,
     categoryId: 5,
     brand: "3M",
     sku: "1103590",
@@ -325,7 +325,7 @@ export const productSeeds: ProductStoredRecord[] = [
     imageSourceUrl: "PDF第128页，待裁切单品高清图"
   }),
   product({
-    id: 16,
+    id: 93,
     categoryId: 3,
     brand: "霍尼韦尔 Honeywell",
     sku: "QD30",
@@ -345,7 +345,7 @@ export const productSeeds: ProductStoredRecord[] = [
     ]
   }),
   product({
-    id: 17,
+    id: 94,
     categoryId: 3,
     brand: "霍尼韦尔 Honeywell",
     sku: "SMF-30",
@@ -365,7 +365,7 @@ export const productSeeds: ProductStoredRecord[] = [
     ]
   }),
   product({
-    id: 18,
+    id: 95,
     categoryId: 3,
     brand: "霍尼韦尔 Honeywell",
     sku: "FUS30-HP",
@@ -385,7 +385,7 @@ export const productSeeds: ProductStoredRecord[] = [
     ]
   }),
   product({
-    id: 19,
+    id: 96,
     categoryId: 3,
     brand: "霍尼韦尔 Honeywell",
     sku: "MACH1-R024W",
@@ -405,7 +405,7 @@ export const productSeeds: ProductStoredRecord[] = [
     ]
   }),
   product({
-    id: 20,
+    id: 97,
     categoryId: 3,
     brand: "霍尼韦尔 Honeywell",
     sku: "R-01526",
@@ -425,7 +425,7 @@ export const productSeeds: ProductStoredRecord[] = [
     ]
   }),
   product({
-    id: 21,
+    id: 98,
     categoryId: 2,
     brand: "霍尼韦尔 Honeywell",
     sku: "100005",
@@ -446,7 +446,7 @@ export const productSeeds: ProductStoredRecord[] = [
     status: "PUBLISHED"
   }),
   product({
-    id: 22,
+    id: 99,
     categoryId: 2,
     brand: "霍尼韦尔 Honeywell",
     sku: "S99100CN",
@@ -467,7 +467,7 @@ export const productSeeds: ProductStoredRecord[] = [
     status: "PUBLISHED"
   }),
   product({
-    id: 23,
+    id: 100,
     categoryId: 2,
     brand: "霍尼韦尔 Honeywell",
     sku: "100100",
@@ -487,7 +487,7 @@ export const productSeeds: ProductStoredRecord[] = [
     ]
   }),
   product({
-    id: 24,
+    id: 101,
     categoryId: 2,
     brand: "霍尼韦尔 Honeywell",
     sku: "200500",
@@ -508,7 +508,7 @@ export const productSeeds: ProductStoredRecord[] = [
     status: "PUBLISHED"
   }),
   product({
-    id: 25,
+    id: 102,
     categoryId: 2,
     brand: "霍尼韦尔 Honeywell",
     sku: "1017750pro",
@@ -529,7 +529,7 @@ export const productSeeds: ProductStoredRecord[] = [
     status: "PUBLISHED"
   }),
   product({
-    id: 26,
+    id: 103,
     categoryId: 5,
     brand: "霍尼韦尔 Honeywell",
     sku: "ACH2W80100ML",
@@ -550,7 +550,7 @@ export const productSeeds: ProductStoredRecord[] = [
     status: "PUBLISHED"
   }),
   product({
-    id: 27,
+    id: 104,
     categoryId: 5,
     brand: "霍尼韦尔 Honeywell",
     sku: "1002849A",
@@ -570,7 +570,7 @@ export const productSeeds: ProductStoredRecord[] = [
     ]
   }),
   product({
-    id: 28,
+    id: 105,
     categoryId: 5,
     brand: "霍尼韦尔 Honeywell",
     sku: "1002853A",
@@ -590,7 +590,7 @@ export const productSeeds: ProductStoredRecord[] = [
     ]
   }),
   product({
-    id: 29,
+    id: 106,
     categoryId: 5,
     brand: "霍尼韦尔 Honeywell",
     sku: "1011890A",
@@ -606,7 +606,7 @@ export const productSeeds: ProductStoredRecord[] = [
     imageSourceUrl: "PDF第114页，待裁切单品高清图"
   }),
   product({
-    id: 30,
+    id: 107,
     categoryId: 5,
     brand: "霍尼韦尔 Honeywell",
     sku: "1011891A",
@@ -622,7 +622,7 @@ export const productSeeds: ProductStoredRecord[] = [
     imageSourceUrl: "PDF第114页，待裁切单品高清图"
   }),
   product({
-    id: 31,
+    id: 108,
     categoryId: 1,
     brand: "MSA 梅思安",
     sku: "10120784",
