@@ -63,7 +63,7 @@ export default function HomePage({ params }: { params: { locale: Locale } }) {
     {
       title: isZh ? "消防救援" : "Fire Rescue",
       desc: withCounts(isZh ? "消防灭火与应急救援现场" : "Firefighting and emergency rescue", [
-        [isZh ? "消防应急装备" : "fire equipment", fireCount],
+        [isZh ? "消防救援装备" : "fire & rescue equipment", fireCount],
         [isZh ? "呼吸防护" : "respiratory protection", respCount]
       ]),
       image: SCENARIO_IMAGES.fire.image,

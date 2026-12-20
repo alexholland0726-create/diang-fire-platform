@@ -4,6 +4,7 @@ import { SiteFooter } from "@/components/site-footer";
 import ProductDetailView from "@/components/product-detail-view";
 import { getProduct, listProducts } from "@/lib/db";
 import { DISPLAY_GROUPS, configSiblings, sameCategoryProducts } from "@/lib/framework";
+import { productSubcategoryKey } from "@/lib/taxonomy";
 import type { Locale } from "@/lib/site";
 
 export const dynamic = "force-dynamic";
@@ -40,6 +41,20 @@ export default function ProductDetailPage({
 
   const allProducts = listProducts().filter((p) => p.status === "PUBLISHED");
 
+  // 同系列：优先同二级子类，不足 4 款再用同数据分类补齐。
+  const subKey = productSubcategoryKey(product);
+  const sameSub = subKey
+    ? allProducts
+        .filter((p) => p.id !== product.id && productSubcategoryKey(p) === subKey)
+        .sort((a, b) => a.id - b.id)
+    : [];
+  const sameSeries = [
+    ...sameSub,
+    ...sameCategoryProducts(product, allProducts, 8).filter(
+      (p) => !sameSub.some((s) => s.id === p.id)
+    )
+  ].slice(0, 4);
+
   return (
     <>
       <SiteHeader locale={locale} variant="site" light />
@@ -49,7 +64,7 @@ export default function ProductDetailPage({
             locale={locale}
             product={product}
             siblings={configSiblings(product, allProducts)}
-            sameSeries={sameCategoryProducts(product, allProducts, 4)}
+            sameSeries={sameSeries}
             backHref={backHref}
             groups={DISPLAY_GROUPS}
           />

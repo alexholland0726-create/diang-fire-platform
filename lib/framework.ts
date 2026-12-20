@@ -3,12 +3,14 @@
 // 可被客户端组件 import。需要读数据文件的 helpers 在 lib/framework-server.ts。
 // 规则：
 // - 分类与产品一律以数据文件为唯一来源；款数在运行时算出，不抄高保真稿里的数。
-// - 展示分组沿用目录页高保真稿的 6 个展示分类（消防应急装备 / 呼吸防护 / 消防服装 /
-//   灭火设备 / 气体检测 / 工业安全）。分组按数据分类的中文名匹配，名称到 id 的解析在
+// - 展示分组为 6 个一级大类（消防救援装备 / 呼吸防护 / 消防服装 /
+//   灭火设备 / 气体检测 / 工业安全；2026-12-20 空呼统一归呼吸防护，
+//   「消防应急装备」改名「消防救援装备」）。分组按数据分类的中文名匹配，名称到 id 的解析在
 //   服务端（lib/framework-server.ts）完成，这样本地与服务器数据编号不同也不受影响。
 // - 不编造：缺失的数据前台直接不显示，不留占位标签或内部说明文字。
 
 import type { ProductRecord } from "@/lib/db";
+import { productSubcategoryKey, subcategoryDef } from "@/lib/taxonomy";
 import type { Locale } from "@/lib/site";
 
 export type DisplayGroupKey = "fire" | "resp" | "wear" | "ext" | "gas" | "ind";
@@ -21,7 +23,7 @@ export type DisplayGroup = {
   categoryNamesZh: string[];
   /** 分类卡配图（Pexels 免费商用图，2026-12-20 换图）。 */
   thumb: string;
-  /** 章节 chips：消防应急装备为核对过的型号；其余为子类 / 分类标签。 */
+  /** 章节 chips：与二级子类对齐的真实子类名（不写站内无产品的词）。 */
   chipsZh: string[];
   chipsEn: string[];
 };
@@ -29,12 +31,13 @@ export type DisplayGroup = {
 export const DISPLAY_GROUPS: DisplayGroup[] = [
   {
     key: "fire",
-    nameZh: "消防应急装备",
-    nameEn: "Fire and Emergency Equipment",
+    nameZh: "消防救援装备",
+    nameEn: "Fire & Rescue Equipment",
+    // 旧名「消防应急装备」保留作数据分类匹配（服务器旧数据兼容），展示名已改。
     categoryNamesZh: ["消防应急装备", "消防救援装备"],
     thumb: "/site-images/card-fire-emergency.jpg",
-    chipsZh: ["M8-1800", "M8-2800", "iPak20", "T8500", "T8000", "C900"],
-    chipsEn: ["M8-1800", "M8-2800", "iPak20", "T8500", "T8000", "C900"]
+    chipsZh: ["消防/救援头盔", "液压破拆救援工具"],
+    chipsEn: ["Fire / rescue helmets", "Hydraulic rescue tools"]
   },
   {
     key: "resp",
@@ -42,8 +45,8 @@ export const DISPLAY_GROUPS: DisplayGroup[] = [
     nameEn: "Respiratory Protection",
     categoryNamesZh: ["呼吸防护"],
     thumb: "/site-images/card-respiratory.jpg",
-    chipsZh: ["随弃式口罩", "半面罩", "全面罩", "动力送风", "滤毒盒 / 滤棉"],
-    chipsEn: ["Disposable", "Half mask", "Full face", "Powered air", "Filters"]
+    chipsZh: ["正压式空气呼吸器", "防颗粒物口罩", "半面罩", "全面罩", "滤毒盒/滤棉"],
+    chipsEn: ["SCBA", "Particulate masks", "Half masks", "Full face masks", "Filters"]
   },
   {
     key: "wear",
@@ -51,8 +54,8 @@ export const DISPLAY_GROUPS: DisplayGroup[] = [
     nameEn: "Fire Protective Clothing",
     categoryNamesZh: ["消防服装"],
     thumb: "/site-images/card-firewear.jpg",
-    chipsZh: ["灭火防护服", "抢险救援服", "消防靴", "消防手套"],
-    chipsEn: ["Firefighting suits", "Rescue suits", "Fire boots", "Fire gloves"]
+    chipsZh: ["灭火/抢险防护服", "特种防护服", "消防头盔", "消防手套", "消防靴"],
+    chipsEn: ["Firefighting / rescue suits", "Special suits", "Fire helmets", "Fire gloves", "Fire boots"]
   },
   {
     key: "ext",
@@ -60,8 +63,8 @@ export const DISPLAY_GROUPS: DisplayGroup[] = [
     nameEn: "Fire Extinguishing Equipment",
     categoryNamesZh: ["灭火设备"],
     thumb: "/site-images/card-extinguishing.jpg",
-    chipsZh: ["水基灭火器", "干粉灭火器", "二氧化碳灭火器", "专用灭火装置"],
-    chipsEn: ["Water-based", "Dry powder", "CO2", "Special systems"]
+    chipsZh: ["锂电池专用灭火装置", "D类金属火灾灭火器"],
+    chipsEn: ["Lithium-battery extinguishing", "Class D extinguishers"]
   },
   {
     key: "gas",
@@ -69,8 +72,8 @@ export const DISPLAY_GROUPS: DisplayGroup[] = [
     nameEn: "Gas Detection",
     categoryNamesZh: ["气体检测"],
     thumb: "/site-images/card-gas-detection.jpg",
-    chipsZh: ["气体探测器", "火焰探测器", "红外探测"],
-    chipsEn: ["Gas detectors", "Flame detectors", "Infrared"]
+    chipsZh: ["固定式气体探测器", "火焰探测器"],
+    chipsEn: ["Fixed gas detectors", "Flame detectors"]
   },
   {
     key: "ind",
@@ -78,8 +81,8 @@ export const DISPLAY_GROUPS: DisplayGroup[] = [
     nameEn: "Industrial Safety",
     categoryNamesZh: ["眼面防护", "听力防护", "手部防护", "坠落防护", "工业安全", "工业安全综合"],
     thumb: "/site-images/card-industrial.jpg",
-    chipsZh: ["安全帽", "安全鞋", "坠落防护", "气体检测", "洗消设备"],
-    chipsEn: ["Helmets", "Safety shoes", "Fall protection", "Gas detection", "Decon"]
+    chipsZh: ["听力防护", "眼面防护", "坠落防护", "足部防护", "手部防护"],
+    chipsEn: ["Hearing", "Eye & face", "Fall protection", "Foot protection", "Hand protection"]
   }
 ];
 
@@ -91,6 +94,13 @@ export function productsForGroup(
   products: ProductRecord[]
 ): ProductRecord[] {
   return products.filter((p) => group.categoryIds.includes(p.categoryId));
+}
+
+/** 产品所属一级大类：先按二级子类词表定，词表没有的再按数据分类中文名匹配。 */
+export function groupForProduct(product: ProductRecord): DisplayGroup | undefined {
+  const sub = subcategoryDef(productSubcategoryKey(product));
+  if (sub) return DISPLAY_GROUPS.find((g) => g.key === sub.group);
+  return DISPLAY_GROUPS.find((g) => g.categoryNamesZh.includes(product.categoryNameZh));
 }
 
 /** 把 specs 文本按行拆成 [键, 值]；没有冒号的行整行作值。 */

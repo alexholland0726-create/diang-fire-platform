@@ -1,4 +1,4 @@
-﻿import fs from "node:fs";
+import fs from "node:fs";
 import path from "node:path";
 import { productSeeds } from "@/lib/product-seeds";
 
@@ -32,6 +32,8 @@ export type ProductRecord = {
   summaryEn: string;
   subcategoryZh: string;
   subcategoryEn: string;
+  /** 二级子类受控词表 key（lib/taxonomy.ts）；服务器后台产品为空，靠 id 映射表补。 */
+  subcategoryKey: string;
   specs: string;
   referencePrice: string;
   sourceUrl: string;
@@ -54,6 +56,7 @@ export type ProductInput = {
   summaryEn: string;
   subcategoryZh: string;
   subcategoryEn: string;
+  subcategoryKey?: string;
   specs: string;
   referencePrice: string;
   sourceUrl: string;
@@ -103,7 +106,7 @@ const categorySeeds: ProductCategoryRecord[] = [
   { id: 4, slug: "hand-protection", nameZh: "手部防护", nameEn: "Hand Protection" },
   { id: 5, slug: "fall-protection", nameZh: "坠落防护", nameEn: "Fall Protection" },
   { id: 6, slug: "gas-detection", nameZh: "气体检测", nameEn: "Gas Detection" },
-  { id: 7, slug: "fire-emergency-equipment", nameZh: "消防应急装备", nameEn: "Fire and Emergency Equipment" },
+  { id: 7, slug: "fire-emergency-equipment", nameZh: "消防救援装备", nameEn: "Fire & Rescue Equipment" },
   { id: 8, slug: "industrial-safety", nameZh: "工业安全综合", nameEn: "Industrial Safety" }
 ];
 
@@ -151,6 +154,7 @@ function normalizeStore(store: Partial<Store>): Store {
     ...product,
     subcategoryZh: product.subcategoryZh || "",
     subcategoryEn: product.subcategoryEn || "",
+    subcategoryKey: product.subcategoryKey || "",
     brand: product.brand || "",
     referencePrice: product.referencePrice || "",
     sourceUrl: product.sourceUrl || "",
@@ -310,6 +314,7 @@ export function createProduct(input: ProductInput) {
     summaryEn: input.summaryEn,
     subcategoryZh: input.subcategoryZh,
     subcategoryEn: input.subcategoryEn,
+    subcategoryKey: input.subcategoryKey || "",
     specs: input.specs,
     referencePrice: input.referencePrice,
     sourceUrl: input.sourceUrl,
