@@ -663,10 +663,10 @@ export const productSeeds: ProductStoredRecord[] = [
     subcategoryZh: "半面罩呼吸器",
     subcategoryEn: "Half-mask respirator",
     subcategoryKey: "half-mask",
-    specs: "产品编号：10120784\n尺码：小号\n材质：热塑性弹性体TPE，轻巧柔软\n设计：AnthroCurve密封面、专利MultiFlex设计\n配套：Advantage系列滤片\n标准：符合GB2890和NIOSH标准\n产地：美国原装进口",
+    specs: "产品编号：10120784\n尺码：小号\n材质：热塑性弹性体TPE，轻巧柔软\n设计：AnthroCurve密封面、专利MultiFlex设计，双滤毒盒卡口\n配套：Advantage系列滤片\n标准：符合GB2890和NIOSH标准\n产地：美国原装进口",
     sourceUrl: "https://www.msasafety.com.cn/",
     sourceDocument: "MSA安全设备及应用指南Rev2024中文版，PDF第7页（印刷页12–13）",
-    imageSourceUrl: "MSA Rev2024目录PDF第7页内嵌单品图提取",
+    imageSourceUrl: "MSA官网assetlibrary产品图（1600×1600）",
     imageUrl: "/product-images/featured/msa-advantage-200ls-10120784.jpg",
     images: [
       "/product-images/featured/msa-advantage-200ls-10120784.jpg"
@@ -684,10 +684,10 @@ export const productSeeds: ProductStoredRecord[] = [
     subcategoryZh: "半面罩呼吸器",
     subcategoryEn: "Half-mask respirator",
     subcategoryKey: "half-mask",
-    specs: "产品编号：10120785\n尺码：中号\n材质：热塑性弹性体TPE，轻巧柔软\n设计：AnthroCurve密封面、专利MultiFlex设计\n配套：Advantage系列滤片\n标准：符合GB2890和NIOSH标准\n产地：美国原装进口",
+    specs: "产品编号：10120785\n尺码：中号\n材质：热塑性弹性体TPE，轻巧柔软\n设计：AnthroCurve密封面、专利MultiFlex设计，双滤毒盒卡口\n配套：Advantage系列滤片\n标准：符合GB2890和NIOSH标准\n产地：美国原装进口",
     sourceUrl: "https://www.msasafety.com.cn/",
     sourceDocument: "MSA安全设备及应用指南Rev2024中文版，PDF第7页（印刷页12–13）",
-    imageSourceUrl: "MSA Rev2024目录PDF第7页内嵌单品图提取",
+    imageSourceUrl: "MSA官网assetlibrary产品图（1600×1600）",
     imageUrl: "/product-images/featured/msa-advantage-200ls-10120785.jpg",
     images: [
       "/product-images/featured/msa-advantage-200ls-10120785.jpg"
@@ -705,10 +705,10 @@ export const productSeeds: ProductStoredRecord[] = [
     subcategoryZh: "半面罩呼吸器",
     subcategoryEn: "Half-mask respirator",
     subcategoryKey: "half-mask",
-    specs: "产品编号：10120786\n尺码：大号\n材质：热塑性弹性体TPE，轻巧柔软\n设计：AnthroCurve密封面、专利MultiFlex设计，低轮廓便于与眼镜、眼罩或耳罩搭配\n配套：Advantage系列滤片\n标准：符合GB2890和NIOSH标准\n产地：美国原装进口",
+    specs: "产品编号：10120786\n尺码：大号\n材质：热塑性弹性体TPE，轻巧柔软\n设计：AnthroCurve密封面、专利MultiFlex设计，双滤毒盒卡口，低轮廓便于与眼镜、眼罩或耳罩搭配\n配套：Advantage系列滤片\n标准：符合GB2890和NIOSH标准\n产地：美国原装进口",
     sourceUrl: "https://www.msasafety.com.cn/",
     sourceDocument: "MSA安全设备及应用指南Rev2024中文版，PDF第7页（印刷页12–13）",
-    imageSourceUrl: "MSA Rev2024目录PDF第7页内嵌单品图提取",
+    imageSourceUrl: "MSA官网assetlibrary产品图（1600×1600）",
     imageUrl: "/product-images/featured/msa-advantage-200ls-10120786.jpg",
     images: [
       "/product-images/featured/msa-advantage-200ls-10120786.jpg"
@@ -721,15 +721,15 @@ export const productSeeds: ProductStoredRecord[] = [
     sku: "10147997",
     nameZh: "Advantage 3100 全面罩呼吸器中号",
     nameEn: "Advantage 3100 Full-Facepiece Respirator, Medium",
-    summaryZh: "热塑材料中号全面罩，内置口鼻罩，聚碳酸酯透镜视野宽阔，面屏带防刮镀层。",
+    summaryZh: "Advantage 3100 全面罩，系列含大中小三号，面体有 Hycar 与硅橡胶两种材质可选，宽视野镜片防雾防划，符合 EN 136、GB 2890 并取得 LA 认证。",
     summaryEn: "Full-facepiece respirator with thermoplastic body and polycarbonate lens, medium size.",
     subcategoryZh: "全面罩呼吸器",
     subcategoryEn: "Full-facepiece respirator",
     subcategoryKey: "full-face-mask",
-    specs: "产品描述：热塑材料，中号\n标准：GB2890、NIOSH",
+    specs: "产品编号：10147997\n尺码：中号（系列含大、中、小号）\n面体材质：Hycar/硅橡胶可选\n镜片：宽视野，防雾、防划\n标准：EN 136、GB 2890、LA、NIOSH",
     sourceUrl: "https://www.msasafety.com.cn/",
     sourceDocument: "MSA_梅思安_综合样本_Rev2024_CN，第7页",
-    imageSourceUrl: "PDF第7页，待裁切单品高清图",
+    imageSourceUrl: "MSA官网assetlibrary产品图（1600×1600，头模佩戴图）",
     imageUrl: "/product-images/featured/msa-advantage-3100-10147997.jpg",
     images: [
       "/product-images/featured/msa-advantage-3100-10147997.jpg"
@@ -743,15 +743,19 @@ export const productSeeds: ProductStoredRecord[] = [
     sku: "10081114",
     nameZh: "OptimAir TL 动力送风过滤式呼吸器主机",
     nameEn: "OptimAir TL PAPR Blower Unit",
-    summaryZh: "NIOSH 认证动力送风过滤式呼吸器主机，可配套送风头罩和全面罩，帮助防护颗粒物、有毒气体和有机蒸气。",
+    summaryZh: "OptimAir TL 动力送风过滤式呼吸器，送风量 140–170 L/min，续航约 4–6 小时，整机约 1.1kg、IP64 防护，符合 EN 12941、GB 30864 并取得 LA 认证。",
     summaryEn: "PAPR blower unit for use with loose-fitting hoods and tight-fitting full facepieces.",
     subcategoryZh: "动力送风过滤式呼吸器",
     subcategoryEn: "PAPR",
     subcategoryKey: "powered-air",
-    specs: "产品编号：10081114\n符合：GB30864",
+    specs: "产品编号：10081114\n送风量：140–170 L/min\n续航：约4–6小时\n防护等级：IP64\n重量：约1.1kg\n标准：EN 12941、GB 30864、LA",
     sourceUrl: "https://www.msasafety.com.cn/",
     sourceDocument: "MSA_梅思安_综合样本_Rev2024_CN，第10页",
-    imageSourceUrl: "PDF第10页，待裁切单品高清图"
+    imageSourceUrl: "MSA官网assetlibrary产品图（1600×1600，佩戴场景图）",
+    imageUrl: "/product-images/featured/msa-optimair-tl-10081114.jpg",
+    images: [
+      "/product-images/featured/msa-optimair-tl-10081114.jpg"
+    ]
   }),
   product({
     id: 36,
@@ -765,10 +769,10 @@ export const productSeeds: ProductStoredRecord[] = [
     subcategoryZh: "正压式消防空气呼吸器",
     subcategoryEn: "SCBA",
     subcategoryKey: "scba",
-    specs: "产品编号：10240493\n气瓶：北京天海 6.8L，30MPa，非荧光气瓶，有表瓶阀\n减压器：500C\n面罩：G1 全面罩 Fix-PTC，中号，网状头带，标准颈带\n配置：标准报警哨、三通中压管、AX供气阀（硅胶膜片）、AX背板、AX旋转腰板、标准肩带、捷可视、捷米特",
+    specs: "产品编号：10240493\n气瓶：北京天海 6.8L，30MPa，非荧光气瓶，有表瓶阀\n减压器：500C\n面罩：G1 全面罩 Fix-PTC，中号，网状头带，标准颈带\n配置：标准报警哨、三通中压管、AX供气阀（硅胶膜片）、AX背板、AX旋转腰板、标准肩带、捷可视、捷米特\n标准：GB/T 16556-2007、XF 124-2013，CCCF认证\n气瓶可选：6.8L/9L",
     sourceUrl: "https://www.msasafety.com.cn/",
     sourceDocument: "MSA梅思安综合样本Rev2024_CN，PDF第13页（印刷第22–23页）",
-    imageSourceUrl: "MSA Rev2024目录PDF第13页内嵌佩戴实景图提取",
+    imageSourceUrl: "MSA官网assetlibrary产品图（1600×1600）",
     imageUrl: "/product-images/featured/msa-m8-1800-10240493.jpg",
     images: [
       "/product-images/featured/msa-m8-1800-10240493.jpg"
@@ -787,10 +791,10 @@ export const productSeeds: ProductStoredRecord[] = [
     subcategoryZh: "正压式消防空气呼吸器",
     subcategoryEn: "SCBA",
     subcategoryKey: "scba",
-    specs: "产品编号：10240494\n气瓶：北京天海 6.8L，30MPa，非荧光气瓶，无表瓶阀\n减压器：500C\n面罩：G1 全面罩 Fix-PTC，中号，网状头带，标准颈带\n配置：标准报警哨、三通中压管、AX供气阀（硅胶膜片）、AX背板、AX旋转腰板、标准肩带、捷可视、捷米特",
+    specs: "产品编号：10240494\n气瓶：北京天海 6.8L，30MPa，非荧光气瓶，无表瓶阀\n减压器：500C\n面罩：G1 全面罩 Fix-PTC，中号，网状头带，标准颈带\n配置：标准报警哨、三通中压管、AX供气阀（硅胶膜片）、AX背板、AX旋转腰板、标准肩带、捷可视、捷米特\n标准：GB/T 16556-2007、XF 124-2013，CCCF认证\n气瓶可选：6.8L/9L",
     sourceUrl: "https://www.msasafety.com.cn/",
     sourceDocument: "MSA梅思安综合样本Rev2024_CN，PDF第13页（印刷第22–23页）",
-    imageSourceUrl: "MSA Rev2024目录PDF第13页内嵌佩戴实景图提取",
+    imageSourceUrl: "MSA官网assetlibrary产品图（1600×1600）",
     imageUrl: "/product-images/featured/msa-m8-1800-10240494.jpg",
     images: [
       "/product-images/featured/msa-m8-1800-10240494.jpg"
@@ -808,7 +812,7 @@ export const productSeeds: ProductStoredRecord[] = [
     subcategoryZh: "正压式消防空气呼吸器",
     subcategoryEn: "SCBA",
     subcategoryKey: "scba",
-    specs: "产品编号：10241461\n气瓶：北京天海 6.8L，30MPa，非荧光气瓶，有表限流瓶阀\n减压器：PR18C\n面罩：G1 面罩 Fix-PTC，中号，网状头带，标准颈带\n配置：标准报警哨、三通中压管、AX供气阀（硅胶膜片）、M8背板、标准肩带、捷可视、智卫士",
+    specs: "产品编号：10241461\n气瓶：北京天海 6.8L，30MPa，非荧光气瓶，有表限流瓶阀\n减压器：PR18C\n面罩：G1 面罩 Fix-PTC，中号，网状头带，标准颈带\n配置：标准报警哨、三通中压管、AX供气阀（硅胶膜片）、M8背板、标准肩带、捷可视、智卫士\n标准：GB/T 16556-2007、XF 124-2013，CCCF认证\n气瓶可选：6.8L/9L",
     sourceUrl: "https://www.msasafety.com.cn/",
     sourceDocument: "MSA梅思安综合样本Rev2024_CN，PDF第14页（印刷第24–25页）",
     imageSourceUrl: "MSA Rev2024目录PDF第14页内嵌佩戴实景图提取",
@@ -830,7 +834,7 @@ export const productSeeds: ProductStoredRecord[] = [
     subcategoryZh: "正压式消防空气呼吸器",
     subcategoryEn: "SCBA",
     subcategoryKey: "scba",
-    specs: "产品编号：10241462\n气瓶：北京天海 6.8L，30MPa，非荧光气瓶，无表限流瓶阀\n减压器：PR18C\n面罩：G1 面罩 Fix-PTC，中号，网状头带，标准颈带\n配置：标准报警哨、三通中压管、AX供气阀（硅胶膜片）、M8背板、标准肩带、捷可视、智卫士",
+    specs: "产品编号：10241462\n气瓶：北京天海 6.8L，30MPa，非荧光气瓶，无表限流瓶阀\n减压器：PR18C\n面罩：G1 面罩 Fix-PTC，中号，网状头带，标准颈带\n配置：标准报警哨、三通中压管、AX供气阀（硅胶膜片）、M8背板、标准肩带、捷可视、智卫士\n标准：GB/T 16556-2007、XF 124-2013，CCCF认证\n气瓶可选：6.8L/9L",
     sourceUrl: "https://www.msasafety.com.cn/",
     sourceDocument: "MSA梅思安综合样本Rev2024_CN，PDF第14页（印刷第24–25页）",
     imageSourceUrl: "MSA Rev2024目录PDF第14页内嵌佩戴实景图提取",
@@ -846,12 +850,12 @@ export const productSeeds: ProductStoredRecord[] = [
     sku: "10242202",
     nameZh: "G1 全面罩 Fix-PTC 接口中号网状头带",
     nameEn: "G1 Full Facepiece Fix-PTC, Medium, Mesh Head Harness",
-    summaryZh: "G1 全面罩销售单元，Fix-PTC 接口，中号，网状头带，可作为 M8 系列空呼配置面罩。",
+    summaryZh: "G1 全面罩 Fix-PTC 接口中号网状头带款，耐 950±50℃ 热辐射，聚碳酸酯镜片永久防雾，机械通话膜片清晰传声；面罩无电子元件，可整只水洗。",
     summaryEn: "G1 full facepiece sales unit with Fix-PTC interface, medium size, mesh head harness.",
     subcategoryZh: "消防空气呼吸器面罩",
     subcategoryEn: "SCBA facepiece",
     subcategoryKey: "scba-mask",
-    specs: "产品编号：10242202\n接口：Fix-PTC\n尺码：中号（系列可选大、中、小号）\n头带：网状头带\n镜片：聚碳酸酯，非等截面设计，气流导向防雾\n特点：机械通话膜片、快速连接接口直通环境空气、耐950±50℃高温火焰燃烧、可选配专用眼镜架",
+    specs: "产品编号：10242202\n接口：Fix-PTC\n尺码：中号（系列可选大、中、小号）\n头带：网状头带\n镜片：聚碳酸酯，非等截面设计，气流导向防雾\n特点：机械通话膜片、快速连接接口直通环境空气、耐950±50℃热辐射、可选配专用眼镜架\n重量：比UE全面罩轻约11%\n镜片：聚碳酸酯，永久防雾\n头带：Kevlar网/橡胶可选\n维护：无电子元件，可水洗",
     sourceUrl: "https://www.msasafety.com.cn/",
     sourceDocument: "MSA梅思安综合样本Rev2024_CN，PDF第12–13页（印刷第20–23页）",
     imageSourceUrl: "MSA Rev2024目录PDF第12页内嵌G1佩戴特写提取",
@@ -889,15 +893,19 @@ export const productSeeds: ProductStoredRecord[] = [
     sku: "PrimaX P/I",
     nameZh: "PrimaX P/I 气体探测器",
     nameEn: "PrimaX P/I Gas Detector",
-    summaryZh: "PrimaX P 隔爆型可检测可燃性气体、有毒气体和氧气；PrimaX I 本安型采用电化学原理检测毒气和氧气。",
+    summaryZh: "PrimaX 系列固定式气体变送器：P 型催化燃烧检测可燃气体（0–100%LEL），I 型本安电化学检测有毒气体与氧气；316 不锈钢外壳、IP66，4–20mA/HART 输出，SIL2 与 NEPSI 防爆认证。",
     summaryEn: "PrimaX P/I gas detector for combustible, toxic gas, and oxygen monitoring.",
     subcategoryZh: "固定式气体探测器",
     subcategoryEn: "Fixed gas detector",
     subcategoryKey: "gas-detector",
-    specs: "认证：CCC、CPA、Ex、ATEX/IECEx、SIL2、EAC\n输出：4-20mA，HART 和继电器可选",
+    specs: "PrimaX P：催化燃烧原理，量程0–100%LEL\nPrimaX I：电化学原理，本安型，检测有毒气体/O2\n外壳：316不锈钢，IP66\n工作温度：-40℃至+65℃\n输出：4–20mA、HART\n认证：CCC、CPA、SIL2、NEPSI防爆、ATEX/IECEx",
     sourceUrl: "https://www.msasafety.com.cn/",
     sourceDocument: "MSA_梅思安_综合样本_Rev2024_CN，第80页",
-    imageSourceUrl: "PDF第80页，待裁切单品高清图"
+    imageSourceUrl: "MSA官网assetlibrary产品图（1600×1600，PrimaX I）",
+    imageUrl: "/product-images/featured/msa-primax-i.jpg",
+    images: [
+      "/product-images/featured/msa-primax-i.jpg"
+    ]
   }),
   product({
     id: 43,
@@ -1466,16 +1474,20 @@ export const productSeeds: ProductStoredRecord[] = [
     sku: "F1XF / F2XR",
     nameZh: "MSA F1XF 消防头盔与 F2XR 多用途救援头盔",
     nameEn: "MSA F1XF Fire Helmet and F2XR Multi-Purpose Rescue Helmet",
-    summaryZh: "MSA F1XF 消防头盔与 F2XR 多用途救援头盔，覆盖消防灭火和多场景救援应用。",
+    summaryZh: "Gallet F1XF 消防头盔采用模块化设计，双帽壳尺寸适配不同头围，双层面屏兼顾灭火与救援，取得 CCCF 认证；F2XR 为多用途救援头盔。",
     summaryEn: "MSA F1XF fire helmet and F2XR multi-purpose rescue helmet for firefighting and rescue scenarios.",
     subcategoryZh: "消防救援头盔",
     subcategoryEn: "Fire and rescue helmets",
     subcategoryKey: "fire-helmet",
-    specs: "型号：F1XF、F2XR\n特点：面罩、护目镜、听力防护、照明等多种附件配置，标准以目录为准",
+    specs: "型号：F1XF、F2XR\nF1XF特点：模块化设计、双帽壳尺寸、双层面屏\n认证：CCCF\n附件：面罩、护目镜、听力防护、照明等多种配置",
     sourceUrl: "https://www.msasafety.com.cn/",
     sourceDocument: "MSA 梅思安综合样本，F1XF/F2XR 头盔页",
-    imageSourceUrl: "docs/product-references/msa-safety/02-f1xf-f2xr-helmets.png",
-    imageUrl: "/product-images/catalog-pages/msa/02-f1xf-f2xr-helmets.png"
+    imageSourceUrl: "MSA官网assetlibrary产品图（F1XF 1600×1600、F2XR 1200×1200）",
+    imageUrl: "/product-images/featured/msa-gallet-f1xf.jpg",
+    images: [
+      "/product-images/featured/msa-gallet-f1xf.jpg",
+      "/product-images/featured/msa-gallet-f2xr.jpg"
+    ]
   }),
   product({
     id: 75,
@@ -1484,16 +1496,19 @@ export const productSeeds: ProductStoredRecord[] = [
     sku: "V-Gard / V-Gard 500",
     nameZh: "MSA V-Gard 标准型与 500 豪华型安全帽",
     nameEn: "MSA V-Gard Standard and V-Gard 500 Hard Hats",
-    summaryZh: "MSA V-Gard 标准型安全帽与 V-Gard 500 豪华型安全帽，适用于工业头部防护。",
+    summaryZh: "V-Gard 安全帽为 HDPE 帽壳，顶部 V 型加强槽提升抗冲击，帽檐两侧 30mm 附件插槽可装面屏、耳罩等附件，符合 EN 397、GB 2811 并取得 LA 认证。",
     summaryEn: "MSA V-Gard Standard and V-Gard 500 hard hats for industrial head protection.",
     subcategoryZh: "工业安全帽",
     subcategoryEn: "Industrial hard hats",
     subcategoryKey: "head-safety-helmet",
-    specs: "型号：V-Gard 标准型、V-Gard 500\n材质：ABS、HDPE 可选\n颜色：白、黄、橙、红、蓝、湖蓝等，以目录为准",
+    specs: "型号：V-Gard 标准型、V-Gard 500\n帽壳：HDPE，V型加强槽\n附件插槽：30mm\n标准：EN 397、GB 2811、LA\n颜色：白、黄、橙、红、蓝、湖蓝等，以目录为准",
     sourceUrl: "https://www.msasafety.com.cn/",
     sourceDocument: "MSA 梅思安综合样本，V-Gard 安全帽页",
-    imageSourceUrl: "docs/product-references/msa-safety/03-vgard-hard-hats.png",
-    imageUrl: "/product-images/catalog-pages/msa/03-vgard-hard-hats.png"
+    imageSourceUrl: "MSA官网assetlibrary产品图（1600×1600，红色帽）",
+    imageUrl: "/product-images/featured/msa-v-gard-hard-hat.jpg",
+    images: [
+      "/product-images/featured/msa-v-gard-hard-hat.jpg"
+    ]
   }),
   product({
     id: 76,
@@ -1502,16 +1517,19 @@ export const productSeeds: ProductStoredRecord[] = [
     sku: "MSA 250/300 / 200T/250T/300T / 100TE",
     nameZh: "MSA 高压呼吸空气压缩机系列",
     nameEn: "MSA High-Pressure Breathing Air Compressor Series",
-    summaryZh: "MSA 高压呼吸空气压缩机系列，用于高压呼吸空气充装和消防空气呼吸器配套服务。",
+    summaryZh: "MSA 高压呼吸空气压缩机系列，专为 SCBA 空气呼吸器气瓶充装设计，为消防站与工业用户提供高压呼吸空气充装。",
     summaryEn: "MSA high-pressure breathing air compressor series for breathing air filling and SCBA service support.",
     subcategoryZh: "呼吸空气压缩机",
     subcategoryEn: "Breathing air compressor",
     subcategoryKey: "breathing-air-compressor",
-    specs: "型号：MSA 250H、250HG、300H、300HG、200T、250T、300T、300TG、100TE、100TW、100TB\n压力：33MPa；排气量和功率以目录为准",
+    specs: "型号：MSA 250H、250HG、300H、300HG、200T、250T、300T、300TG、100TE、100TW、100TB\n用途：SCBA气瓶高压呼吸空气充装\n压力：33MPa；排气量和功率以目录为准",
     sourceUrl: "https://www.msasafety.com.cn/",
     sourceDocument: "MSA 梅思安综合样本，高压呼吸空气压缩机页",
-    imageSourceUrl: "docs/product-references/msa-safety/04-high-pressure-breathing-air-compressors.png",
-    imageUrl: "/product-images/catalog-pages/msa/04-high-pressure-breathing-air-compressors.png"
+    imageSourceUrl: "MSA官网assetlibrary产品图（1600×1600）",
+    imageUrl: "/product-images/featured/msa-hp-compressor.jpg",
+    images: [
+      "/product-images/featured/msa-hp-compressor.jpg"
+    ]
   }),
   product({
     id: 77,
@@ -1520,7 +1538,7 @@ export const productSeeds: ProductStoredRecord[] = [
     sku: "M8-1800",
     nameZh: "MSA M8-1800 正压式消防空气呼吸器",
     nameEn: "MSA M8-1800 Firefighting SCBA",
-    summaryZh: "MSA M8-1800 正压式消防空气呼吸器，适用于消防灭火和应急救援呼吸防护。",
+    summaryZh: "M8-1800 正压式消防空气呼吸器，配 G1 全面罩（大中小三号可选），气瓶有 6.8L 与 9L 两种规格，符合 GB/T 16556-2007、XF 124-2013 并取得 CCCF 认证。",
     summaryEn: "MSA M8-1800 self-contained positive pressure air breathing apparatus for firefighting.",
     subcategoryZh: "正压式消防空气呼吸器",
     subcategoryEn: "SCBA",
@@ -1528,8 +1546,11 @@ export const productSeeds: ProductStoredRecord[] = [
     specs: "相关PN：10240493、10240494、10240495、10240496（6.8L）、10240497、10240498（9L）\n气瓶：北京天海6.8L/9L，30MPa，非荧光气瓶，有表或无表瓶阀\n配置：500C减压器、标准报警哨、三通中压管、AX供气阀（硅胶膜片）、G1全面罩Fix-PTC中号（网状或橡胶头带）、AX背板、AX旋转腰板、捷可视、捷米特",
     sourceUrl: "https://www.msasafety.com.cn/",
     sourceDocument: "MSA梅思安综合样本Rev2024_CN，PDF第13页（印刷第22–23页）",
-    imageSourceUrl: "MSA Rev2024目录PDF第13页内嵌佩戴实景图提取",
-    imageUrl: "/product-images/catalog-pages/msa/05-m8-1800-scba.png"
+    imageSourceUrl: "MSA官网assetlibrary产品图（1600×1600）",
+    imageUrl: "/product-images/featured/msa-m8.jpg",
+    images: [
+      "/product-images/featured/msa-m8.jpg"
+    ]
   }),
   product({
     id: 78,
@@ -1538,7 +1559,7 @@ export const productSeeds: ProductStoredRecord[] = [
     sku: "M8 / G1",
     nameZh: "MSA M8 正压式消防空气呼吸器与 G1 全面罩",
     nameEn: "MSA M8 Firefighting SCBA and G1 Full Facepiece",
-    summaryZh: "MSA M8 正压式消防空气呼吸器，搭配 G1 全面罩和 IntelliHUD 压力平视显示装置。",
+    summaryZh: "M8 正压式消防空气呼吸器，搭配 G1 全面罩（大中小三号）与 IntelliHUD 压力平视显示，气瓶可选 6.8L/9L，符合 GB/T 16556-2007、XF 124-2013 并取得 CCCF 认证。",
     summaryEn: "MSA M8 firefighting SCBA with G1 full facepiece and IntelliHUD pressure display options.",
     subcategoryZh: "正压式消防空气呼吸器",
     subcategoryEn: "SCBA",
@@ -1546,7 +1567,10 @@ export const productSeeds: ProductStoredRecord[] = [
     specs: "配置：M8正压式消防空气呼吸器、G1全面罩、IntelliHUD压力平视显示装置、人体工程背板、可旋转腰带、防水织布材料\nIntelliHUD：供气阀插入自动连接、光感应自动调节亮度、两节7号电池、待机时间≥90天、连续工作时间≥45小时\n防护等级：IP67\n工作温度：-30℃至+60℃\n防爆：Ex ia IIC T4 Ga",
     sourceUrl: "https://www.msasafety.com.cn/",
     sourceDocument: "MSA梅思安综合样本Rev2024_CN，PDF第12页（印刷第20–21页）",
-    imageSourceUrl: "MSA Rev2024目录PDF第12页内嵌实景图提取",
-    imageUrl: "/product-images/catalog-pages/msa/06-m8-scba.png"
+    imageSourceUrl: "MSA官网assetlibrary产品图（1600×1600）",
+    imageUrl: "/product-images/featured/msa-m8.jpg",
+    images: [
+      "/product-images/featured/msa-m8.jpg"
+    ]
   })
 ];
