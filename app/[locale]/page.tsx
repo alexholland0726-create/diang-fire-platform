@@ -1,9 +1,30 @@
+import type { Metadata } from "next";
 import HomeDeck, { type HomeChapter, type HomeScenario } from "@/components/home-deck";
-import { DISPLAY_GROUPS } from "@/lib/framework";
+import { DISPLAY_GROUPS, fwStrings } from "@/lib/framework";
 import { countByCategoryNameZh, getDisplayGroups } from "@/lib/framework-server";
-import type { Locale } from "@/lib/site";
+import { pageMetadata } from "@/lib/seo";
+import { site, type Locale } from "@/lib/site";
 
 export const dynamic = "force-dynamic";
+
+export function generateMetadata({ params }: { params: { locale: Locale } }): Metadata {
+  const locale = params.locale === "en" ? "en" : "zh";
+  const isZh = locale === "zh";
+  const t = fwStrings(locale);
+  const categories = DISPLAY_GROUPS.map((g) => (isZh ? g.nameZh : g.nameEn)).join(
+    isZh ? "、" : ", "
+  );
+  return pageMetadata({
+    locale,
+    path: "",
+    title: `${isZh ? site.nameZh : site.nameEn} | ${t.heroTitle}`,
+    description: isZh
+      ? `${t.heroLead}${categories}，按分类浏览、按型号询价。`
+      : `${t.heroLead} ${categories}. Browse by category and request a quote by model.`,
+    image: "/site-images/hero-msa-night.jpg",
+    imageAlt: isZh ? "消防员佩戴正压式空气呼吸器走向火灾现场" : "Firefighters in SCBA at a night fire scene"
+  });
+}
 
 // 首页 5 个分类章（v29 定稿顺序）与配图（Pexels 免费商用图，2026-12-20 按图片应用方案换图）。
 const CHAPTER_IMAGES: Record<string, { image: string; alt: string }> = {

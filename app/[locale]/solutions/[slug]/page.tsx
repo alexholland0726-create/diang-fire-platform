@@ -4,9 +4,29 @@ import { ArrowLeft, ArrowRight, CheckCircle2 } from "lucide-react";
 import { BrandLogo } from "@/components/brand-logo";
 import { SiteFooter } from "@/components/site-footer";
 import { getMarkets, getProductCategoryLinks, getSolutions } from "@/lib/routes";
+import { NOINDEX_METADATA, companyShortName, pageMetadata } from "@/lib/seo";
 import { type Locale } from "@/lib/site";
 
 export const dynamic = "force-dynamic";
+
+export function generateMetadata({
+  params
+}: {
+  params: { locale: Locale; slug: string };
+}) {
+  const locale = params.locale === "en" ? "en" : "zh";
+  const isZh = locale === "zh";
+  const item = [...getSolutions(), ...getMarkets()].find(
+    (entry) => entry.key === params.slug
+  );
+  if (!item) return NOINDEX_METADATA;
+  return pageMetadata({
+    locale,
+    path: `/solutions/${item.key}`,
+    title: `${isZh ? item.zh : item.en} | ${isZh ? "解决方案" : "Solutions"} | ${companyShortName(locale)}`,
+    description: isZh ? item.descZh : item.descEn
+  });
+}
 
 export default function SolutionDetailPage({ params }: { params: { locale: Locale; slug: string } }) {
   const locale = params.locale === "en" ? "en" : "zh";

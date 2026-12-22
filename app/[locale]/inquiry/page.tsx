@@ -3,7 +3,11 @@ import { Mail, MapPin, Phone, Plus } from "lucide-react";
 import { BrandLogo } from "@/components/brand-logo";
 import { SiteFooter } from "@/components/site-footer";
 import { InquiryForm } from "@/components/inquiry-form";
+import { NOINDEX_METADATA } from "@/lib/seo";
 import { productCategories, site, type Locale } from "@/lib/site";
+
+// 询价表单页不进索引、不进 sitemap（robots.txt 不 disallow，以便读到 noindex）。
+export const metadata = NOINDEX_METADATA;
 
 export default function InquiryPage({
   params,

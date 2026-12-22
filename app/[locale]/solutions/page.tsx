@@ -3,9 +3,23 @@ import { ArrowRight, Building2 } from "lucide-react";
 import { BrandLogo } from "@/components/brand-logo";
 import { SiteFooter } from "@/components/site-footer";
 import { getMarkets, getSolutions } from "@/lib/routes";
+import { companyShortName, pageMetadata } from "@/lib/seo";
 import { type Locale } from "@/lib/site";
 
 export const dynamic = "force-dynamic";
+
+export function generateMetadata({ params }: { params: { locale: Locale } }) {
+  const locale = params.locale === "en" ? "en" : "zh";
+  const isZh = locale === "zh";
+  return pageMetadata({
+    locale,
+    path: "/solutions",
+    title: `${isZh ? "解决方案" : "Solutions"} | ${companyShortName(locale)}`,
+    description: isZh
+      ? "按场景进入产品、资料和询价：每个方案页都会继续下钻到适用行业、产品分类和采购需求。"
+      : "Enter products, documents, and quotes by scenario: each solution links to markets, product categories, and quote workflows."
+  });
+}
 
 export default function SolutionsPage({ params }: { params: { locale: Locale } }) {
   const locale = params.locale === "en" ? "en" : "zh";

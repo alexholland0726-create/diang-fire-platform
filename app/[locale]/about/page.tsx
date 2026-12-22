@@ -2,9 +2,24 @@ import Link from "next/link";
 import { ArrowRight, Mail, MapPin, Phone, ShieldCheck } from "lucide-react";
 import { BrandLogo } from "@/components/brand-logo";
 import { SiteFooter } from "@/components/site-footer";
+import type { Metadata } from "next";
+import { companyShortName, pageMetadata } from "@/lib/seo";
 import { site, type Locale } from "@/lib/site";
 
 export const dynamic = "force-dynamic";
+
+export function generateMetadata({ params }: { params: { locale: Locale } }): Metadata {
+  const locale = params.locale === "en" ? "en" : "zh";
+  const isZh = locale === "zh";
+  return pageMetadata({
+    locale,
+    path: "/about",
+    title: `${isZh ? "关于我们" : "About Us"} | ${companyShortName(locale)}`,
+    description: isZh
+      ? "消防救援装备与工业安全产品采购服务商，提供产品选型、询价、资料和项目跟进。"
+      : "A sourcing service provider for fire rescue equipment and industrial safety products."
+  });
+}
 
 export default function AboutPage({ params }: { params: { locale: Locale } }) {
   const locale = params.locale === "en" ? "en" : "zh";

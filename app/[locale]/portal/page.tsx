@@ -9,7 +9,11 @@ import {
 } from "lucide-react";
 import { BrandLogo } from "@/components/brand-logo";
 import { SiteFooter } from "@/components/site-footer";
+import { NOINDEX_METADATA } from "@/lib/seo";
 import type { Locale } from "@/lib/site";
+
+// 客户中心不进索引（robots.txt 亦 disallow）。
+export const metadata = NOINDEX_METADATA;
 
 export default function PortalPage({ params }: { params: { locale: Locale } }) {
   const isZh = params.locale !== "en";
