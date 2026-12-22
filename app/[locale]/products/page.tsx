@@ -1,15 +1,76 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
 import { listProducts } from "@/lib/db";
 import { displayName, displaySummary, fwStrings, productsForGroup } from "@/lib/framework";
 import { getDisplayGroups } from "@/lib/framework-server";
+import { companyShortName, pageMetadata } from "@/lib/seo";
 import { productSubcategoryKey, subcategoriesForGroup } from "@/lib/taxonomy";
 import type { Locale } from "@/lib/site";
 
 export const dynamic = "force-dynamic";
 
 const PAGE_SIZE = 12;
+
+/**
+ * 分类页独立标题/描述：全部产品、6 个展示大类、二级子类各一份（中英分开），
+ * canonical 保留有效的 group/sub/page 参数，无效参数回落到全部产品。
+ */
+export function generateMetadata({
+  params,
+  searchParams
+}: {
+  params: { locale: Locale };
+  searchParams?: { group?: string; sub?: string; page?: string };
+}): Metadata {
+  const locale = params.locale === "en" ? "en" : "zh";
+  const isZh = locale === "zh";
+  const t = fwStrings(locale);
+  const groups = getDisplayGroups();
+  const group = groups.find((g) => g.key === searchParams?.group);
+  const sub =
+    group && searchParams?.sub
+      ? subcategoriesForGroup(group.key).find((s) => s.key === searchParams.sub)
+      : undefined;
+
+  const allProducts = listProducts().filter((p) => p.status === "PUBLISHED");
+  const groupProducts = group ? productsForGroup(group, allProducts) : allProducts;
+  const filtered = sub
+    ? groupProducts.filter((p) => productSubcategoryKey(p) === sub.key)
+    : groupProducts;
+  const totalPages = Math.max(1, Math.ceil(filtered.length / PAGE_SIZE));
+  const page = Math.min(Math.max(1, Number(searchParams?.page) || 1), totalPages);
+
+  const query = new URLSearchParams();
+  if (group) query.set("group", group.key);
+  if (group && sub) query.set("sub", sub.key);
+  if (page > 1) query.set("page", String(page));
+
+  const groupName = group ? (isZh ? group.nameZh : group.nameEn) : "";
+  const subName = sub ? (isZh ? sub.nameZh : sub.nameEn) : "";
+  const head = sub
+    ? `${subName} · ${groupName}`
+    : group
+      ? groupName
+      : t.catalogTitle;
+  const pageSuffix = page > 1 ? (isZh ? `（第 ${page} 页）` : ` (Page ${page})`) : "";
+  const chips = group ? (isZh ? group.chipsZh : group.chipsEn).join(isZh ? "、" : ", ") : "";
+
+  return pageMetadata({
+    locale,
+    path: "/products",
+    query: query.toString() || undefined,
+    title: `${head}${pageSuffix} | ${t.catalogTitle} | ${companyShortName(locale)}`,
+    description: group
+      ? isZh
+        ? `${groupName}：${chips}。共 ${filtered.length} 款，按型号询价，价格与交期以销售报价为准。`
+        : `${groupName}: ${chips}. ${filtered.length} products, quote-based pricing by model.`
+      : t.catalogLede,
+    image: group ? group.thumb : "/site-images/card-all-products.jpg",
+    imageAlt: head
+  });
+}
 
 function pageHref(locale: Locale, group: string, page: number, sub?: string) {
   const query = new URLSearchParams();

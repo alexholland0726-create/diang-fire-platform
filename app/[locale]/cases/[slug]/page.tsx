@@ -4,9 +4,27 @@ import { ArrowLeft, ArrowRight, ClipboardList } from "lucide-react";
 import { BrandLogo } from "@/components/brand-logo";
 import { SiteFooter } from "@/components/site-footer";
 import { caseItems, getProductCategoryLinks } from "@/lib/routes";
+import { NOINDEX_METADATA, companyShortName, pageMetadata } from "@/lib/seo";
 import { type Locale } from "@/lib/site";
 
 export const dynamic = "force-dynamic";
+
+export function generateMetadata({
+  params
+}: {
+  params: { locale: Locale; slug: string };
+}) {
+  const locale = params.locale === "en" ? "en" : "zh";
+  const isZh = locale === "zh";
+  const item = caseItems.find((entry) => entry.key === params.slug);
+  if (!item) return NOINDEX_METADATA;
+  return pageMetadata({
+    locale,
+    path: `/cases/${item.key}`,
+    title: `${isZh ? item.zh : item.en} | ${isZh ? "案例场景" : "Cases"} | ${companyShortName(locale)}`,
+    description: isZh ? item.descZh : item.descEn
+  });
+}
 
 export default function CaseDetailPage({ params }: { params: { locale: Locale; slug: string } }) {
   const locale = params.locale === "en" ? "en" : "zh";

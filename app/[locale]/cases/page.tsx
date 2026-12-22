@@ -3,9 +3,24 @@ import { ArrowRight, Building2 } from "lucide-react";
 import { BrandLogo } from "@/components/brand-logo";
 import { SiteFooter } from "@/components/site-footer";
 import { caseItems } from "@/lib/routes";
+import { companyShortName, pageMetadata } from "@/lib/seo";
 import { type Locale } from "@/lib/site";
 
 export const dynamic = "force-dynamic";
+
+export function generateMetadata({ params }: { params: { locale: Locale } }) {
+  const locale = params.locale === "en" ? "en" : "zh";
+  const isZh = locale === "zh";
+  const names = caseItems.map((item) => (isZh ? item.zh : item.en)).join(isZh ? "、" : ", ");
+  return pageMetadata({
+    locale,
+    path: "/cases",
+    title: `${isZh ? "案例场景" : "Cases"} | ${companyShortName(locale)}`,
+    description: isZh
+      ? `按客户场景进入配置路径：${names}。`
+      : `Open configuration paths by customer scenario: ${names}.`
+  });
+}
 
 export default function CasesPage({ params }: { params: { locale: Locale } }) {
   const locale = params.locale === "en" ? "en" : "zh";

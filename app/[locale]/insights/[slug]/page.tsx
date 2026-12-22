@@ -4,9 +4,27 @@ import { ArrowLeft, ArrowRight, FileText } from "lucide-react";
 import { BrandLogo } from "@/components/brand-logo";
 import { SiteFooter } from "@/components/site-footer";
 import { getProductCategoryLinks, insightItems } from "@/lib/routes";
+import { NOINDEX_METADATA, companyShortName, pageMetadata } from "@/lib/seo";
 import { type Locale } from "@/lib/site";
 
 export const dynamic = "force-dynamic";
+
+export function generateMetadata({
+  params
+}: {
+  params: { locale: Locale; slug: string };
+}) {
+  const locale = params.locale === "en" ? "en" : "zh";
+  const isZh = locale === "zh";
+  const item = insightItems.find((entry) => entry.key === params.slug);
+  if (!item) return NOINDEX_METADATA;
+  return pageMetadata({
+    locale,
+    path: `/insights/${item.key}`,
+    title: `${isZh ? item.zh : item.en} | ${isZh ? "知识库" : "Insights"} | ${companyShortName(locale)}`,
+    description: isZh ? item.descZh : item.descEn
+  });
+}
 
 export default function InsightDetailPage({ params }: { params: { locale: Locale; slug: string } }) {
   const locale = params.locale === "en" ? "en" : "zh";

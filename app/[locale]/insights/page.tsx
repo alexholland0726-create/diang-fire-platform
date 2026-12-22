@@ -3,9 +3,24 @@ import { ArrowRight, FileText } from "lucide-react";
 import { BrandLogo } from "@/components/brand-logo";
 import { SiteFooter } from "@/components/site-footer";
 import { insightItems } from "@/lib/routes";
+import { companyShortName, pageMetadata } from "@/lib/seo";
 import { type Locale } from "@/lib/site";
 
 export const dynamic = "force-dynamic";
+
+export function generateMetadata({ params }: { params: { locale: Locale } }) {
+  const locale = params.locale === "en" ? "en" : "zh";
+  const isZh = locale === "zh";
+  const names = insightItems.map((item) => (isZh ? item.zh : item.en)).join(isZh ? "、" : ", ");
+  return pageMetadata({
+    locale,
+    path: "/insights",
+    title: `${isZh ? "知识库" : "Insights"} | ${companyShortName(locale)}`,
+    description: isZh
+      ? `资料、选型和服务记录入口：${names}。`
+      : `Documents, selection, and service knowledge: ${names}.`
+  });
+}
 
 export default function InsightsPage({ params }: { params: { locale: Locale } }) {
   const locale = params.locale === "en" ? "en" : "zh";
