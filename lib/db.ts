@@ -74,6 +74,10 @@ export type InquiryRecord = {
   phone: string;
   email: string;
   category: string;
+  /** 采购数量（选填，自由文本如「10 套」）；旧数据无此字段，normalize 补空串。 */
+  quantity: string;
+  /** 期望交付时间（选填，自由文本）；旧数据无此字段，normalize 补空串。 */
+  expectedDelivery: string;
   message: string;
   status: "NEW" | "CONTACTED" | "QUOTED" | "CLOSED";
   createdAt: string;
@@ -86,6 +90,8 @@ export type InquiryInput = {
   phone: string;
   email: string;
   category: string;
+  quantity?: string;
+  expectedDelivery?: string;
   message: string;
 };
 
@@ -180,6 +186,8 @@ function normalizeStore(store: Partial<Store>): Store {
   const inquiries = (store.inquiries || []).map((inquiry) => ({
     ...inquiry,
     category: inquiry.category || "",
+    quantity: inquiry.quantity || "",
+    expectedDelivery: inquiry.expectedDelivery || "",
     status: inquiry.status || "NEW"
   }));
 
@@ -391,6 +399,8 @@ export function createInquiry(input: InquiryInput) {
     phone: input.phone,
     email: input.email,
     category: input.category,
+    quantity: input.quantity || "",
+    expectedDelivery: input.expectedDelivery || "",
     message: input.message,
     status: "NEW",
     createdAt: now,

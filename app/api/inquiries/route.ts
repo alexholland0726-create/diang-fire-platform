@@ -10,6 +10,8 @@ const inquirySchema = z.object({
   phone: z.string().trim().max(80).optional().default(""),
   email: z.string().trim().email("请填写有效邮箱").or(z.literal("")).optional().default(""),
   category: z.string().trim().max(120).optional().default(""),
+  quantity: z.string().trim().max(80).optional().default(""),
+  expectedDelivery: z.string().trim().max(80).optional().default(""),
   message: z.string().trim().min(5, "请简单说明采购需求").max(3000)
 });
 

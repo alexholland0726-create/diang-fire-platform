@@ -150,10 +150,15 @@ export function productCategoryName(product: ProductRecord, locale: Locale): str
 export function productTitle(product: ProductRecord, locale: Locale): string {
   const name = displayName(product, locale).trim();
   const brand = product.brand?.trim();
-  const head =
-    brand && !name.toLowerCase().startsWith(brand.toLowerCase())
-      ? `${brand} ${name}`
-      : name;
+  // 品牌常为「MSA 梅思安」式中英并写、名称以其中一段开头（如「MSA M8-1800」），
+  // 任一段已在名称开头出现就不再拼品牌，避免「MSA 梅思安 MSA M8-1800」式重复。
+  const brandParts = brand ? brand.split(/\s+/).filter((part) => part.length >= 2) : [];
+  const nameLower = name.toLowerCase();
+  const brandAlreadyInName =
+    !!brand &&
+    (nameLower.startsWith(brand.toLowerCase()) ||
+      brandParts.some((part) => nameLower.startsWith(part.toLowerCase())));
+  const head = brand && !brandAlreadyInName ? `${brand} ${name}` : name;
   const category = productCategoryName(product, locale);
   const middle = category ? `${head} · ${category}` : head;
   return `${middle} | ${companyShortName(locale)}`;
