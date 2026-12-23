@@ -5,7 +5,7 @@
 // 只要中文名一致，产品就自动归入对应展示分类。
 
 import { listCategories, listProducts } from "@/lib/db";
-import { DISPLAY_GROUPS, type DisplayGroupWithCount } from "@/lib/framework";
+import { DISPLAY_GROUPS, groupForProduct, type DisplayGroupWithCount } from "@/lib/framework";
 
 /** 把数据分类中文名解析为当前数据文件里的分类 id（不存在的名字跳过）。
  *  同名分类可能有多个（种子分类与服务器自定义分类重名，如「消防救援装备」），全部返回。 */
@@ -15,7 +15,7 @@ export function resolveCategoryIds(namesZh: string[]): number[] {
     .map((c) => c.id);
 }
 
-/** 6 个展示分类 + 解析出的分类 id + 运行时算出的款数。 */
+/** 10 个展示分类 + 解析出的分类 id + 运行时算出的款数。 */
 export function getDisplayGroups(): DisplayGroupWithCount[] {
   const products = listProducts().filter((p) => p.status === "PUBLISHED");
   return DISPLAY_GROUPS.map((group) => {
@@ -23,7 +23,8 @@ export function getDisplayGroups(): DisplayGroupWithCount[] {
     return {
       ...group,
       categoryIds,
-      count: products.filter((p) => categoryIds.includes(p.categoryId)).length
+      // 款数按产品实际归属（子类词表优先）算，空类目如实为 0。
+      count: products.filter((p) => groupForProduct(p)?.key === group.key).length
     };
   });
 }

@@ -10,6 +10,8 @@ type Inquiry = {
   phone: string;
   email: string;
   category: string;
+  quantity?: string;
+  expectedDelivery?: string;
   message: string;
   status: "NEW" | "CONTACTED" | "QUOTED" | "CLOSED";
   createdAt: string;
@@ -36,7 +38,7 @@ export function AdminInquiriesManager() {
     }
 
     return inquiries.filter((item) =>
-      [item.company, item.contactName, item.phone, item.email, item.category, item.message]
+      [item.company, item.contactName, item.phone, item.email, item.category, item.quantity || "", item.expectedDelivery || "", item.message]
         .join(" ")
         .toLowerCase()
         .includes(keyword)
@@ -149,6 +151,14 @@ export function AdminInquiriesManager() {
                       </span>
                     )}
                   </div>
+                  {(inquiry.quantity || inquiry.expectedDelivery) && (
+                    <div className="mt-3 flex flex-wrap gap-4 text-sm text-steel">
+                      {inquiry.quantity && <span>采购数量：{inquiry.quantity}</span>}
+                      {inquiry.expectedDelivery && (
+                        <span>期望交付：{inquiry.expectedDelivery}</span>
+                      )}
+                    </div>
+                  )}
                   <p className="mt-4 whitespace-pre-wrap rounded-md bg-mist p-4 text-sm leading-7 text-steel">
                     {inquiry.message}
                   </p>

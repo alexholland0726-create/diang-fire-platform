@@ -3,17 +3,29 @@
 // 可被客户端组件 import。需要读数据文件的 helpers 在 lib/framework-server.ts。
 // 规则：
 // - 分类与产品一律以数据文件为唯一来源；款数在运行时算出，不抄高保真稿里的数。
-// - 展示分组为 6 个一级大类（消防救援装备 / 呼吸防护 / 消防服装 /
-//   灭火设备 / 气体检测 / 工业安全；2026-12-20 空呼统一归呼吸防护，
-//   「消防应急装备」改名「消防救援装备」）。分组按数据分类的中文名匹配，名称到 id 的解析在
-//   服务端（lib/framework-server.ts）完成，这样本地与服务器数据编号不同也不受影响。
+// - 展示分组为 10 个一级大类（2026-12-23 按消防救援产品架构报告：个人防护 /
+//   呼吸防护 / 灭火装备 / 抢险救援 / 侦检搜救·通信照明 / 洗消与危化处置 /
+//   特殊场景救援 / 车辆与智能装备 / 固定灭火与建筑消防 / 工业安全 PPE）。
+//   产品归属先按二级子类词表定，词表没有的再按数据分类中文名匹配；
+//   空类目先行上架作选型询价入口，产品分批补，款数如实显示（含 0）。
+//   旧 6 大类 URL 参数兼容：wear→ppe、gas→detect，fire 为旧组合类单独处理（见目录页）。
 // - 不编造：缺失的数据前台直接不显示，不留占位标签或内部说明文字。
 
 import type { ProductRecord } from "@/lib/db";
 import { productSubcategoryKey, subcategoryDef } from "@/lib/taxonomy";
 import type { Locale } from "@/lib/site";
 
-export type DisplayGroupKey = "fire" | "resp" | "wear" | "ext" | "gas" | "ind";
+export type DisplayGroupKey =
+  | "ppe"
+  | "resp"
+  | "ext"
+  | "rescue"
+  | "detect"
+  | "decon"
+  | "special"
+  | "vehicle"
+  | "fixed"
+  | "ind";
 
 export type DisplayGroup = {
   key: DisplayGroupKey;
@@ -26,18 +38,22 @@ export type DisplayGroup = {
   /** 章节 chips：与二级子类对齐的真实子类名（不写站内无产品的词）。 */
   chipsZh: string[];
   chipsEn: string[];
+  /** 类目可供范围一句话（空类目选型询价页与目录页类目说明共用，只写品类事实）。 */
+  introZh: string;
+  introEn: string;
 };
 
 export const DISPLAY_GROUPS: DisplayGroup[] = [
   {
-    key: "fire",
-    nameZh: "消防救援装备",
-    nameEn: "Fire & Rescue Equipment",
-    // 旧名「消防应急装备」保留作数据分类匹配（服务器旧数据兼容），展示名已改。
-    categoryNamesZh: ["消防应急装备", "消防救援装备"],
-    thumb: "/site-images/card-fire-emergency.jpg",
-    chipsZh: ["消防/救援头盔", "液压破拆救援工具"],
-    chipsEn: ["Fire / rescue helmets", "Hydraulic rescue tools"]
+    key: "ppe",
+    nameZh: "个人防护装备",
+    nameEn: "Personal Protective Equipment",
+    categoryNamesZh: ["消防服装", "个人防护装备"],
+    thumb: "/site-images/card-firewear.jpg",
+    chipsZh: ["灭火/抢险防护服", "特种防护服", "消防头盔", "消防手套", "消防靴"],
+    chipsEn: ["Firefighting / rescue suits", "Special suits", "Fire helmets", "Fire gloves", "Fire boots"],
+    introZh: "灭火、抢险与特种作业的全身防护：防护服、头盔、手套与消防靴，按危害类型与作业场景成套配置。",
+    introEn: "Full-body protection for firefighting, rescue and special operations: suits, helmets, gloves and boots, configured by hazard and scenario."
   },
   {
     key: "resp",
@@ -46,54 +62,120 @@ export const DISPLAY_GROUPS: DisplayGroup[] = [
     categoryNamesZh: ["呼吸防护"],
     thumb: "/site-images/card-respiratory.jpg",
     chipsZh: ["正压式空气呼吸器", "防颗粒物口罩", "半面罩", "全面罩", "滤毒盒/滤棉"],
-    chipsEn: ["SCBA", "Particulate masks", "Half masks", "Full face masks", "Filters"]
-  },
-  {
-    key: "wear",
-    nameZh: "消防服装",
-    nameEn: "Fire Protective Clothing",
-    categoryNamesZh: ["消防服装"],
-    thumb: "/site-images/card-firewear.jpg",
-    chipsZh: ["灭火/抢险防护服", "特种防护服", "消防头盔", "消防手套", "消防靴"],
-    chipsEn: ["Firefighting / rescue suits", "Special suits", "Fire helmets", "Fire gloves", "Fire boots"]
+    chipsEn: ["SCBA", "Particulate masks", "Half masks", "Full face masks", "Filters"],
+    introZh: "供气式与过滤式呼吸防护：空气呼吸器、供气系统、压缩机与过滤式面罩，按缺氧与有害气体环境选型。",
+    introEn: "Supplied-air and air-purifying respiratory protection: SCBA, air supply, compressors and filtering facepieces for oxygen-deficient and hazardous-gas work."
   },
   {
     key: "ext",
-    nameZh: "灭火设备",
+    nameZh: "灭火装备",
     nameEn: "Fire Extinguishing Equipment",
-    categoryNamesZh: ["灭火设备"],
+    categoryNamesZh: ["灭火设备", "灭火装备"],
     thumb: "/site-images/card-extinguishing.jpg",
-    chipsZh: ["锂电池专用灭火装置", "D类金属火灾灭火器"],
-    chipsEn: ["Lithium-battery extinguishing", "Class D extinguishers"]
+    chipsZh: ["灭火器", "锂电池专用灭火装置", "D类金属火灾灭火器", "水带/水枪/接口", "泡沫设备与泡沫液"],
+    chipsEn: ["Extinguishers", "Lithium-battery extinguishing", "Class D extinguishers", "Hose and nozzles", "Foam equipment"],
+    introZh: "从手提灭火器到水带水枪、泵炮与泡沫系统，按火灾类型、保护面积与供水条件配置。",
+    introEn: "From portable extinguishers to hose, nozzles, pumps and foam systems, specified by fire class, protected area and water supply."
   },
   {
-    key: "gas",
-    nameZh: "气体检测",
-    nameEn: "Gas Detection",
-    categoryNamesZh: ["气体检测"],
+    key: "rescue",
+    nameZh: "抢险救援",
+    nameEn: "Technical Rescue",
+    categoryNamesZh: ["消防应急装备", "消防救援装备", "抢险救援"],
+    thumb: "/site-images/vehicle-rescue-hydraulic-tool.jpg",
+    chipsZh: ["液压破拆救援工具", "机动破拆", "顶撑支护", "绳索救援", "救生器材", "堵漏"],
+    chipsEn: ["Hydraulic rescue tools", "Powered rescue tools", "Shoring", "Rope rescue", "Lifesaving", "Leak sealing"],
+    introZh: "破拆、顶撑、绳索、救生与堵漏装备，按救援流程成套配置，适用于消防队与企业专职队。",
+    introEn: "Extrication, shoring, rope, lifesaving and sealing equipment, configured as one rescue workflow for fire and enterprise brigades."
+  },
+  {
+    key: "detect",
+    nameZh: "侦检搜救·通信照明",
+    nameEn: "Detection, Search, Comms and Lighting",
+    categoryNamesZh: ["气体检测", "侦检搜救"],
     thumb: "/site-images/card-gas-detection.jpg",
-    chipsZh: ["固定式气体探测器", "火焰探测器"],
-    chipsEn: ["Fixed gas detectors", "Flame detectors"]
+    chipsZh: ["固定式气体探测器", "火焰探测器", "热成像", "生命探测/侦检", "照明排烟", "通信指挥"],
+    chipsEn: ["Fixed gas detectors", "Flame detectors", "Thermal imaging", "Life detection", "Lighting and ventilation", "Communications"],
+    introZh: "气体与火焰检测、热成像、生命探测、照明排烟与通信指挥，先侦检、再处置。",
+    introEn: "Gas and flame detection, thermal imaging, life detection, lighting, ventilation and command communications — detect first, then act."
+  },
+  {
+    key: "decon",
+    nameZh: "洗消与危化处置",
+    nameEn: "Decontamination and Hazmat",
+    categoryNamesZh: ["洗消与危化处置"],
+    thumb: "/site-images/scenario-hazmat.jpg",
+    chipsZh: ["输转", "洗消帐篷/淋浴/洗消剂", "危化围堵收集"],
+    chipsEn: ["Transfer equipment", "Decontamination", "Hazmat containment"],
+    introZh: "危化泄漏的输转、围堵收集与人员装备洗消，按处置流程成套配置。",
+    introEn: "Transfer, containment and decontamination for hazardous-material incidents, configured as one response workflow."
+  },
+  {
+    key: "special",
+    nameZh: "特殊场景救援",
+    nameEn: "Special-Scenario Rescue",
+    categoryNamesZh: ["特殊场景救援"],
+    thumb: "/site-images/high-rise-rescue-ladder.jpg",
+    chipsZh: ["水域救援", "森林消防"],
+    chipsEn: ["Water rescue", "Forest firefighting"],
+    introZh: "水域与森林等特殊场景的救援装备，按地域风险与季节储备配置。",
+    introEn: "Rescue equipment for water and forest scenarios, provisioned by regional risk and season."
+  },
+  {
+    key: "vehicle",
+    nameZh: "车辆与智能装备",
+    nameEn: "Vehicles and Smart Equipment",
+    categoryNamesZh: ["车辆与智能装备"],
+    thumb: "/site-images/fire-truck-equipment-shelves.jpg",
+    chipsZh: ["消防车", "消防机器人/无人机"],
+    chipsEn: ["Fire vehicles", "Fire robots and drones"],
+    introZh: "消防车、消防机器人与侦察无人机，按辖区风险与站点配置做方案型选型询价。",
+    introEn: "Fire vehicles, firefighting robots and recon drones, specified as project inquiries by district risk and station provision."
+  },
+  {
+    key: "fixed",
+    nameZh: "固定灭火与建筑消防",
+    nameEn: "Fixed Suppression and Building Fire Systems",
+    categoryNamesZh: ["固定灭火与建筑消防"],
+    thumb: "/site-images/equipment-supply-compartments.jpg",
+    chipsZh: ["气体/细水雾/厨房/储能灭火", "报警与应急照明疏散"],
+    chipsEn: ["Fixed suppression systems", "Alarm and emergency lighting"],
+    introZh: "固定灭火、火灾报警与应急照明疏散产品询价；设计、施工与验收须由具备相应资质的单位承担。",
+    introEn: "Fixed suppression, fire alarm and emergency-lighting products; design, installation and acceptance require qualified contractors."
   },
   {
     key: "ind",
-    nameZh: "工业安全",
-    nameEn: "Industrial Safety",
+    nameZh: "工业安全 PPE",
+    nameEn: "Industrial Safety PPE",
     categoryNamesZh: ["眼面防护", "听力防护", "手部防护", "坠落防护", "工业安全", "工业安全综合"],
     thumb: "/site-images/card-industrial.jpg",
     chipsZh: ["听力防护", "眼面防护", "坠落防护", "足部防护", "手部防护"],
-    chipsEn: ["Hearing", "Eye & face", "Fall protection", "Foot protection", "Hand protection"]
+    chipsEn: ["Hearing", "Eye & face", "Fall protection", "Foot protection", "Hand protection"],
+    introZh: "听力、眼面、手部、坠落、足部与头部防护，按工业作业危害逐项配置。",
+    introEn: "Hearing, eye, hand, fall, foot and head protection, specified hazard by hazard for industrial work."
   }
-];
+]
 
 /** 服务端解析后的展示分类：带数据分类 id 与运行时款数。 */
 export type DisplayGroupWithCount = DisplayGroup & { count: number; categoryIds: number[] };
 
 export function productsForGroup(
-  group: Pick<DisplayGroupWithCount, "categoryIds">,
+  group: Pick<DisplayGroup, "key">,
   products: ProductRecord[]
 ): ProductRecord[] {
-  return products.filter((p) => group.categoryIds.includes(p.categoryId));
+  return products.filter((p) => groupForProduct(p)?.key === group.key);
+}
+
+/** 旧 6 大类 URL 参数兼容：wear（消防服装）→ ppe，gas（气体检测）→ detect。
+ *  fire（消防救援装备）是旧组合类（头盔+液压工具，现分属 ppe/rescue），目录页单独处理。 */
+export const LEGACY_GROUP_ALIASES: Record<string, DisplayGroupKey> = {
+  wear: "ppe",
+  gas: "detect"
+};
+
+export function resolveGroupKey(key: string | undefined): string {
+  if (!key) return "";
+  return LEGACY_GROUP_ALIASES[key] || key;
 }
 
 /** 产品所属一级大类：先按二级子类词表定，词表没有的再按数据分类中文名匹配。 */
@@ -170,8 +252,10 @@ export const FW_STRINGS = {
     allProducts: "全部产品",
     totalCount: (n: number) => `共 ${n} 款`,
     perPageNote: "每页 12 款",
-    noProducts: "该分类暂无产品",
-    noProductsNote: "可以先提交该分类的采购需求，销售会按实际库存与供方确认。",
+    noProducts: "选型询价",
+    noProductsNote: "该类装备按场景与规格选型询价：说清使用场景、数量与期望交付时间，销售确认选型、货期与报价。",
+    selectionPoints: "选型要点",
+    inquireCategory: "按该类装备询价",
     detail: "查看详情 →",
     inquire: "询价",
     backToCatalog: "← 返回产品目录",
@@ -184,6 +268,10 @@ export const FW_STRINGS = {
     materialsTitle: "材料与特点",
     materialsRequest: "样本目录与证书资料请联系销售索取",
     sameSeries: "同系列",
+    relatedProducts: "相关产品",
+    backToCategory: "← 返回该分类目录",
+    browseAll: "浏览全部产品 →",
+    applicableScenario: "适用场景",
     inquiryTitle: "提交采购需求",
     inquiryLede: "询价制，不公开标价。填好需求，销售会联系你确认选型、货期与报价。",
     selectedConfig: "已选配置",
@@ -218,8 +306,10 @@ export const FW_STRINGS = {
     allProducts: "All Products",
     totalCount: (n: number) => `${n} products`,
     perPageNote: "12 per page",
-    noProducts: "No products in this category yet",
-    noProductsNote: "You can still submit a quote request for this category, and sales will confirm availability.",
+    noProducts: "Selection Inquiry",
+    noProductsNote: "This equipment is quoted by scenario and specification: share the use case, quantity and expected delivery, and sales will confirm selection, lead time and pricing.",
+    selectionPoints: "Selection points",
+    inquireCategory: "Inquire for this category",
     detail: "Details →",
     inquire: "Inquire",
     backToCatalog: "← Back to catalog",
@@ -232,6 +322,10 @@ export const FW_STRINGS = {
     materialsTitle: "Materials and Features",
     materialsRequest: "Catalogs and certificates are available from sales on request",
     sameSeries: "Same Series",
+    relatedProducts: "Related Products",
+    backToCategory: "← Back to this category",
+    browseAll: "Browse all products →",
+    applicableScenario: "Applicable scenarios",
     inquiryTitle: "Request a Quote",
     inquiryLede: "Quote-based, no public prices. Sales will confirm selection, lead time and pricing.",
     selectedConfig: "Selected configuration",

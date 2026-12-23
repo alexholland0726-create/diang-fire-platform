@@ -4,7 +4,8 @@ import { BrandLogo } from "@/components/brand-logo";
 import { SiteFooter } from "@/components/site-footer";
 import { InquiryForm } from "@/components/inquiry-form";
 import { NOINDEX_METADATA } from "@/lib/seo";
-import { productCategories, site, type Locale } from "@/lib/site";
+import { site, type Locale } from "@/lib/site";
+import { DISPLAY_GROUPS } from "@/lib/framework";
 
 // 询价表单页不进索引、不进 sitemap（robots.txt 不 disallow，以便读到 noindex）。
 export const metadata = NOINDEX_METADATA;
@@ -47,7 +48,7 @@ export default function InquiryPage({
           </p>
           <InquiryForm
             isZh={isZh}
-            categories={productCategories.map((category) => ({ zh: category.zh, en: category.en }))}
+            categories={DISPLAY_GROUPS.map((group) => ({ zh: group.nameZh, en: group.nameEn }))}
             initialCategory={initialCategory}
             initialMessage={initialMessage}
           />
@@ -56,13 +57,13 @@ export default function InquiryPage({
           <section className="rounded-md bg-ink p-6 text-white">
             <h2 className="text-xl font-semibold">{isZh ? "常用产品分类" : "Common Categories"}</h2>
             <div className="mt-5 space-y-3">
-              {productCategories.map((category) => (
+              {DISPLAY_GROUPS.map((group) => (
                 <Link
-                  key={category.key}
-                  href={`/${params.locale}/inquiry?category=${encodeURIComponent(isZh ? category.zh : category.en)}`}
+                  key={group.key}
+                  href={`/${params.locale}/inquiry?category=${encodeURIComponent(isZh ? group.nameZh : group.nameEn)}`}
                   className="flex w-full items-center justify-between rounded-md border border-white/12 px-4 py-3 text-left text-sm text-white/78"
                 >
-                  {isZh ? category.zh : category.en}
+                  {isZh ? group.nameZh : group.nameEn}
                   <Plus className="h-4 w-4 text-gold" />
                 </Link>
               ))}

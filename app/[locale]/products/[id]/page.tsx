@@ -9,6 +9,7 @@ import {
   DISPLAY_GROUPS,
   configSiblings,
   displayName,
+  groupForProduct,
   sameCategoryProducts
 } from "@/lib/framework";
 import {
@@ -78,19 +79,41 @@ export default function ProductDetailPage({
 
   const allProducts = listProducts().filter((p) => p.status === "PUBLISHED");
 
-  // 同系列：优先同二级子类，不足 4 款再用同数据分类补齐。
+  // 相关产品：同二级子类优先，不足依次用同大类、同数据分类补齐到 4 款。
+  // 服务器/后台产品 subcategoryKey 可能为空（靠 id 映射或大类兜底），
+  // 配置选项里已展示的同款优先让位，避免同一产品在页面出现两次。
+  const siblings = configSiblings(product, allProducts);
+  const siblingIds = new Set(siblings.map((s) => s.id));
   const subKey = productSubcategoryKey(product);
-  const sameSub = subKey
-    ? allProducts
-        .filter((p) => p.id !== product.id && productSubcategoryKey(p) === subKey)
-        .sort((a, b) => a.id - b.id)
-    : [];
-  const sameSeries = [
-    ...sameSub,
-    ...sameCategoryProducts(product, allProducts, 8).filter(
-      (p) => !sameSub.some((s) => s.id === p.id)
-    )
-  ].slice(0, 4);
+  const groupKey = groupForProduct(product)?.key;
+  const byId = (a: (typeof allProducts)[number], b: (typeof allProducts)[number]) => a.id - b.id;
+  const tiers = [
+    subKey
+      ? allProducts.filter((p) => p.id !== product.id && productSubcategoryKey(p) === subKey)
+      : [],
+    groupKey
+      ? allProducts.filter((p) => p.id !== product.id && groupForProduct(p)?.key === groupKey)
+      : [],
+    sameCategoryProducts(product, allProducts, allProducts.length)
+  ];
+  const picked = new Map<number, (typeof allProducts)[number]>();
+  for (const tier of tiers) {
+    for (const candidate of [...tier].sort(byId)) {
+      if (picked.size >= 4) break;
+      if (!siblingIds.has(candidate.id)) picked.set(candidate.id, candidate);
+    }
+    if (picked.size >= 4) break;
+  }
+  if (picked.size < 4) {
+    for (const tier of tiers) {
+      for (const candidate of [...tier].sort(byId)) {
+        if (picked.size >= 4) break;
+        picked.set(candidate.id, candidate);
+      }
+      if (picked.size >= 4) break;
+    }
+  }
+  const sameSeries = Array.from(picked.values()).slice(0, 4);
 
   return (
     <>
@@ -101,7 +124,7 @@ export default function ProductDetailPage({
           <ProductDetailView
             locale={locale}
             product={product}
-            siblings={configSiblings(product, allProducts)}
+            siblings={siblings}
             sameSeries={sameSeries}
             backHref={backHref}
             groups={DISPLAY_GROUPS}

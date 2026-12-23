@@ -14,6 +14,7 @@ import {
   type DisplayGroup
 } from "@/lib/framework";
 import { productSubcategoryKey, subcategoryDef } from "@/lib/taxonomy";
+import { applicableScenario } from "@/lib/scenarios";
 import type { ProductRecord } from "@/lib/db";
 import type { Locale } from "@/lib/site";
 
@@ -263,6 +264,10 @@ export default function ProductDetailView({
                   <td>{subcategoryName}</td>
                 </tr>
               ) : null}
+              <tr>
+                <th>{t.applicableScenario}</th>
+                <td>{applicableScenario(product, locale)}</td>
+              </tr>
               {specs.map((row, i) => (
                 <tr key={`${row.key}-${i}`}>
                   <th>{row.key || (locale === "zh" ? "说明" : "Note")}</th>
@@ -375,11 +380,9 @@ export default function ProductDetailView({
         <section className="g-row fw-section">
           <div className="g-full">
             <p className="label fw-sec-label">
-              {t.sameSeries} · {categoryName}
+              {t.relatedProducts} · {categoryName}
             </p>
-            <h2 className="t-3">
-              {locale === "zh" ? "同分类其他产品" : "More in this category"}
-            </h2>
+            <h2 className="t-3">{t.relatedProducts}</h2>
             <div className="fw-same-grid">
               {sameSeries.map((item) => (
                 <article key={item.id} className="fw-same-card">
@@ -410,6 +413,23 @@ export default function ProductDetailView({
           </div>
         </section>
       ) : null}
+
+      {/* 7b. 返回目录入口：看完相关产品不走死胡同 */}
+      <div className="g-row fw-return-row">
+        <Link
+          className="fw-return-link"
+          href={
+            group
+              ? `/${locale}/products?group=${group.key}${subDef ? `&sub=${subDef.key}` : ""}`
+              : backHref
+          }
+        >
+          {t.backToCategory}
+        </Link>
+        <Link className="fw-return-link" href={`/${locale}/products`}>
+          {t.browseAll}
+        </Link>
+      </div>
 
       {/* 8. 询价区（接入现有 POST /api/inquiries；询价成功提示措辞待 Alex 确认，沿用现有表单文案） */}
       <section className="g-row fw-section" id="fw-inquiry">

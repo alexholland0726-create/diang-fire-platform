@@ -16,6 +16,8 @@ const emptyForm = {
   phone: "",
   email: "",
   category: "",
+  quantity: "",
+  expectedDelivery: "",
   message: ""
 };
 
@@ -112,6 +114,26 @@ export function InquiryForm({ isZh, categories, initialCategory = "", initialMes
           ))}
         </select>
       </label>
+      <div className="grid gap-4 md:grid-cols-2">
+        <label className="grid gap-2 text-sm font-medium text-ink">
+          {isZh ? "采购数量（选填）" : "Quantity (optional)"}
+          <input
+            value={form.quantity}
+            onChange={(event) => updateForm("quantity", event.target.value)}
+            placeholder={isZh ? "如：10 套" : "e.g. 10 sets"}
+            className="h-12 rounded-md border border-ink/10 bg-white px-4 outline-none focus:border-gold"
+          />
+        </label>
+        <label className="grid gap-2 text-sm font-medium text-ink">
+          {isZh ? "期望交付时间（选填）" : "Expected delivery (optional)"}
+          <input
+            value={form.expectedDelivery}
+            onChange={(event) => updateForm("expectedDelivery", event.target.value)}
+            placeholder={isZh ? "如：2026 年 1 月前" : "e.g. before Jan 2026"}
+            className="h-12 rounded-md border border-ink/10 bg-white px-4 outline-none focus:border-gold"
+          />
+        </label>
+      </div>
       <label className="grid gap-2 text-sm font-medium text-ink">
         {isZh ? "需求说明" : "Requirement Details"}
         <textarea

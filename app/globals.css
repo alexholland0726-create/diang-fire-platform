@@ -673,6 +673,10 @@ a {
 }
 .fw-sc-link { display: inline-block; margin-top: 10px; font-size: 14px; font-weight: 700; color: #191878; }
 
+.fw-return-row { display: flex; gap: 24px; flex-wrap: wrap; padding-top: 28px; }
+.fw-return-link { display: inline-flex; align-items: center; min-height: 44px; font-size: 14px; font-weight: 700; color: #191878; }
+.fw-return-link:hover { text-decoration: underline; }
+
 .fw-inquiry-box { margin-top: 24px; border: 1px solid #d2cdc4; border-radius: 10px; background: #fff; padding: 24px; }
 .fw-inquiry-prod { font-size: 15px; line-height: 1.9; }
 .fw-inquiry-prod b { font-weight: 700; }
