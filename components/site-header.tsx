@@ -22,7 +22,7 @@ export function SiteHeader({ locale, variant, light = false, onGotoScreen }: Sit
   const t = fwStrings(locale);
   const [menuOpen, setMenuOpen] = useState(false);
 
-  const chapters = DISPLAY_GROUPS.filter((g) => ["fire", "resp", "wear", "ext", "ind"].includes(g.key));
+  const chapters = DISPLAY_GROUPS.filter((g) => ["rescue", "resp", "ppe", "ext", "ind"].includes(g.key));
 
   function gotoScreen(index: number) {
     setMenuOpen(false);

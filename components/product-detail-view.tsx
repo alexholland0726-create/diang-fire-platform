@@ -416,7 +416,14 @@ export default function ProductDetailView({
 
       {/* 7b. 返回目录入口：看完相关产品不走死胡同 */}
       <div className="g-row fw-return-row">
-        <Link className="fw-return-link" href={backHref}>
+        <Link
+          className="fw-return-link"
+          href={
+            group
+              ? `/${locale}/products?group=${group.key}${subDef ? `&sub=${subDef.key}` : ""}`
+              : backHref
+          }
+        >
           {t.backToCategory}
         </Link>
         <Link className="fw-return-link" href={`/${locale}/products`}>

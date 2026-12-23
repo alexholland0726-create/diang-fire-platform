@@ -28,9 +28,9 @@ export function generateMetadata({ params }: { params: { locale: Locale } }): Me
 
 // 首页 5 个分类章（v29 定稿顺序）与配图（Pexels 免费商用图，2026-12-20 按图片应用方案换图）。
 const CHAPTER_IMAGES: Record<string, { image: string; alt: string }> = {
-  fire: { image: "/site-images/chapter-fire-emergency.jpg", alt: "消防员佩戴正压式空气呼吸器走向火灾现场" },
+  rescue: { image: "/site-images/vehicle-rescue-hydraulic-tool.jpg", alt: "液压破拆救援工具作业" },
   resp: { image: "/site-images/chapter-respiratory.jpg", alt: "红烟中佩戴全面罩的两名消防员" },
-  wear: { image: "/site-images/chapter-firewear.jpg", alt: "身穿灭火防护服的消防员站在火焰前" },
+  ppe: { image: "/site-images/chapter-firewear.jpg", alt: "身穿灭火防护服的消防员站在火焰前" },
   ext: { image: "/site-images/chapter-extinguishing.jpg", alt: "身着银色隔热服的消防员持水枪压制火墙" },
   ind: { image: "/site-images/chapter-industrial.jpg", alt: "消防员手持照明灯" }
 };
@@ -48,7 +48,8 @@ export default function HomePage({ params }: { params: { locale: Locale } }) {
   const groups = getDisplayGroups();
   const groupByKey = new Map(groups.map((g) => [g.key, g]));
 
-  const chapterKeys = ["fire", "resp", "wear", "ext", "ind"] as const;
+  // 首页只保留 5 个章节（克制路线），10 一级类全量入口在产品中心目录页。
+  const chapterKeys = ["rescue", "resp", "ppe", "ext", "ind"] as const;
   const chapters: HomeChapter[] = chapterKeys.map((key) => {
     const group = groupByKey.get(key) ?? DISPLAY_GROUPS.find((g) => g.key === key)!;
     const img = CHAPTER_IMAGES[key];
@@ -64,7 +65,7 @@ export default function HomePage({ params }: { params: { locale: Locale } }) {
 
   // 场景卡款数一律运行时计数（按数据分类中文名匹配，与服务器数据编号无关）；
   // 某分类当前无产品时，该款数不写进文案。
-  const fireCount = groupByKey.get("fire")?.count ?? 0;
+  const fireCount = groupByKey.get("rescue")?.count ?? 0;
   const respCount = groupByKey.get("resp")?.count ?? 0;
   const fallCount = countByCategoryNameZh("坠落防护");
   const gasCount = countByCategoryNameZh("气体检测");
@@ -84,12 +85,12 @@ export default function HomePage({ params }: { params: { locale: Locale } }) {
     {
       title: isZh ? "消防救援" : "Fire Rescue",
       desc: withCounts(isZh ? "消防灭火与应急救援现场" : "Firefighting and emergency rescue", [
-        [isZh ? "消防救援装备" : "fire & rescue equipment", fireCount],
+        [isZh ? "抢险救援" : "technical rescue", fireCount],
         [isZh ? "呼吸防护" : "respiratory protection", respCount]
       ]),
       image: SCENARIO_IMAGES.fire.image,
       alt: SCENARIO_IMAGES.fire.alt,
-      href: `/${locale}/products?group=fire`
+      href: `/${locale}/products?group=rescue`
     },
     {
       title: isZh ? "工业检修" : "Industrial Maintenance",
@@ -121,7 +122,7 @@ export default function HomePage({ params }: { params: { locale: Locale } }) {
       ]),
       image: SCENARIO_IMAGES.chemical.image,
       alt: SCENARIO_IMAGES.chemical.alt,
-      href: `/${locale}/products?group=gas`
+      href: `/${locale}/products?group=detect`
     }
   ];
 

@@ -130,7 +130,7 @@ const SUBCATEGORY_SCENARIOS: Record<string, ScenarioText> = {
 };
 
 const GROUP_SCENARIOS: Record<string, ScenarioText> = {
-  fire: {
+  rescue: {
     zh: "消防灭火与抢险救援作业装备配置",
     en: "Equipment for firefighting and rescue operations"
   },
@@ -138,15 +138,15 @@ const GROUP_SCENARIOS: Record<string, ScenarioText> = {
     zh: "消防救援与工业作业的呼吸防护配置，具体适用范围请结合参数向销售确认",
     en: "Respiratory protection for fire rescue and industrial work; confirm the applicable scope with sales"
   },
-  wear: {
-    zh: "灭火与抢险救援作业的个人防护服装配置",
-    en: "Personal protective clothing for firefighting and rescue operations"
+  ppe: {
+    zh: "灭火与抢险救援作业的个人防护装备配置",
+    en: "Personal protective equipment for firefighting and rescue operations"
   },
   ext: {
     zh: "场所初期火灾灭火配置，具体适用火灾类型请结合参数向销售确认",
     en: "Incipient-fire extinguishing provision; confirm applicable fire classes with sales"
   },
-  gas: {
+  detect: {
     zh: "工业场所气体与火焰监测报警配置",
     en: "Gas and flame detection and alarm provision in industrial facilities"
   },

@@ -1,6 +1,7 @@
 import type { MetadataRoute } from "next";
 import { listProducts } from "@/lib/db";
 import { DISPLAY_GROUPS } from "@/lib/framework";
+import { SUBCATEGORIES } from "@/lib/taxonomy";
 import { caseItems, getMarkets, getSolutions, insightItems } from "@/lib/routes";
 import { absoluteUrl } from "@/lib/seo";
 import type { Locale } from "@/lib/site";
@@ -9,7 +10,7 @@ import type { Locale } from "@/lib/site";
 export const dynamic = "force-dynamic";
 
 /**
- * sitemap.xml：中英首页、产品中心与 6 个展示分类、全部已发布产品，
+ * sitemap.xml：中英首页、产品中心与 10 个展示分类及其二级子类（含空类目选型询价页）、全部已发布产品，
  * 以及关于/解决方案/案例/知识库等公开页；排除 admin/portal/inquiry。
  * 每条带 zh/en hreflang 互指。
  */
@@ -49,6 +50,13 @@ export default function sitemap(): MetadataRoute.Sitemap {
     push("/products", {
       query: `group=${group.key}`,
       priority: 0.8,
+      changeFrequency: "weekly"
+    });
+  }
+  for (const sub of SUBCATEGORIES) {
+    push("/products", {
+      query: `group=${sub.group}&sub=${sub.key}`,
+      priority: 0.6,
       changeFrequency: "weekly"
     });
   }
