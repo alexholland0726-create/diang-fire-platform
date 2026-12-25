@@ -7,6 +7,7 @@ import { displayName, displaySummary, fwStrings, productsForGroup, resolveGroupK
 import { getDisplayGroups } from "@/lib/framework-server";
 import { companyShortName, pageMetadata } from "@/lib/seo";
 import { productSubcategoryKey, resolveSubcategoryKey, subcategoriesForGroup } from "@/lib/taxonomy";
+import { selectionSlotsForGroup } from "@/lib/selection-slots";
 import type { Locale } from "@/lib/site";
 
 export const dynamic = "force-dynamic";
@@ -247,6 +248,40 @@ export default function ProductsPage({
                   </Link>
               ))}
             </nav>
+          ) : null}
+
+          {/* 选型询价位（首批 12 位，2026-12-25）：类目页入口卡，点进独立选型页；
+              选型位不是产品款数，类目计数仍只算已发布产品。 */}
+          {activeGroupDef && !activeSubDef && selectionSlotsForGroup(activeGroupDef.key).length ? (
+            <section className="mt-6" aria-label={isZh ? "选型询价位" : "Selection inquiry"}>
+              <div className="text-sm font-bold">
+                {isZh ? "选型询价位" : "Selection inquiry"}
+                <span className="ml-2 font-normal text-[#7a716d]">
+                  {isZh
+                    ? "按场景与规格选型询价，不等具体型号"
+                    : "Quote by scenario and specification, no model needed"}
+                </span>
+              </div>
+              <div className="mt-3 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+                {selectionSlotsForGroup(activeGroupDef.key).map((slot) => (
+                  <Link
+                    key={slot.slug}
+                    href={`/${locale}/products/selection/${slot.slug}`}
+                    className="rounded-md border border-[#d2cdc4] bg-white p-5 transition-colors hover:border-[#191878]"
+                  >
+                    <span className="block text-base font-semibold">
+                      {isZh ? slot.nameZh : slot.nameEn}
+                    </span>
+                    <span className="mt-2 block text-sm leading-6 text-[#524945]">
+                      {isZh ? slot.scenarioZh : slot.scenarioEn}
+                    </span>
+                    <span className="mt-3 block text-sm font-semibold text-[#191878]">
+                      {isZh ? "查看选型口径 →" : "View selection scope →"}
+                    </span>
+                  </Link>
+                ))}
+              </div>
+            </section>
           ) : null}
 
           {/* 产品网格 */}
