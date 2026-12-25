@@ -1,6 +1,7 @@
 import { listProducts } from "@/lib/db";
 import { DISPLAY_GROUPS } from "@/lib/framework";
 import { SUBCATEGORIES } from "@/lib/taxonomy";
+import { SELECTION_SLOTS } from "@/lib/selection-slots";
 import { caseItems, getMarkets, getSolutions, insightItems } from "@/lib/routes";
 import { absoluteUrl } from "@/lib/seo";
 import type { Locale } from "@/lib/site";
@@ -70,6 +71,13 @@ export function GET(): Response {
   for (const sub of SUBCATEGORIES) {
     push("/products", {
       query: `group=${sub.group}&sub=${sub.key}`,
+      priority: 0.6,
+      changeFrequency: "weekly"
+    });
+  }
+  // 首批 12 个选型询价位独立页（2026-12-25）。
+  for (const slot of SELECTION_SLOTS) {
+    push(`/products/selection/${slot.slug}`, {
       priority: 0.6,
       changeFrequency: "weekly"
     });
