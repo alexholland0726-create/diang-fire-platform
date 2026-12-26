@@ -250,7 +250,7 @@ export default function ProductsPage({
             </nav>
           ) : null}
 
-          {/* 选型询价位（首批 12 位，2026-12-25）：类目页入口卡，点进独立选型页；
+          {/* 选型询价位（首批 12 位 + 第二批 9 位）：类目页入口卡，点进独立选型页；
               选型位不是产品款数，类目计数仍只算已发布产品。 */}
           {activeGroupDef && !activeSubDef && selectionSlotsForGroup(activeGroupDef.key).length ? (
             <section className="mt-6" aria-label={isZh ? "选型询价位" : "Selection inquiry"}>
