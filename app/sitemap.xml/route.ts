@@ -75,7 +75,7 @@ export function GET(): Response {
       changeFrequency: "weekly"
     });
   }
-  // 首批 12 个选型询价位独立页（2026-12-25）。
+  // 选型询价位独立页（首批 12 位 + 第二批 9 位）。
   for (const slot of SELECTION_SLOTS) {
     push(`/products/selection/${slot.slug}`, {
       priority: 0.6,
