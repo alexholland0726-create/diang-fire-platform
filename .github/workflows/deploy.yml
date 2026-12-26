@@ -138,10 +138,10 @@ jobs:
           fi
 
           sleep 3
-          curl -fsS http://127.0.0.1:3000/zh | grep -E "装备入口|Equipment Entry"
+          curl -fsS http://127.0.0.1:3000/zh | grep -E "从选型到交付"
           if [ -n "${SSL_CERT:-}" ] && [ -n "${SSL_KEY:-}" ]; then
-            curl -k -fsSL --resolve www.da-fire.com:443:127.0.0.1 https://www.da-fire.com/zh | grep -E "装备入口|Equipment Entry"
+            curl -k -fsSL --resolve www.da-fire.com:443:127.0.0.1 https://www.da-fire.com/zh | grep -E "从选型到交付"
           else
-            curl -fsS -H "Host: 116.62.231.113" http://127.0.0.1/zh | grep -E "装备入口|Equipment Entry"
+            curl -fsS -H "Host: 116.62.231.113" http://127.0.0.1/zh | grep -E "从选型到交付"
           fi
           EOF
