@@ -15,6 +15,38 @@ const SUBCATEGORY_SCENARIOS: Record<string, ScenarioText> = {
     zh: "消防灭火与抢险救援作业的头部防护配置",
     en: "Head protection for firefighting and rescue operations"
   },
+  "powered-rescue-tools": {
+    zh: "交通事故、建筑倒塌等抢险救援中的机动切割破拆作业",
+    en: "Powered cutting work in road-traffic and collapse rescue"
+  },
+  shoring: {
+    zh: "车辆事故稳定、建筑倒塌顶撑支护等抢险救援作业",
+    en: "Vehicle stabilization and structural shoring in rescue operations"
+  },
+  "rope-rescue": {
+    zh: "高空、深井、山岳等绳索救援与人员升降作业",
+    en: "Rope rescue and personnel lowering/raising at height, in shafts and in mountain terrain"
+  },
+  lifesaving: {
+    zh: "高层建筑人员疏散逃生与伤员搬运转移等救生作业",
+    en: "Evacuation from height and casualty handling and transfer"
+  },
+  plugging: {
+    zh: "危化品泄漏、管道破裂等事故的临时堵漏作业",
+    en: "Temporary leak sealing for hazardous-material spills and pipe failures"
+  },
+  "fire-extinguisher": {
+    zh: "建筑、仓储、工业场所初起火灾的手提式灭火配置",
+    en: "Portable extinguishing provision for incipient fires in buildings, warehouses and industrial sites"
+  },
+  "hose-nozzle": {
+    zh: "消防供水与灭火射水作业的水带、水枪配置",
+    en: "Hose and nozzle provision for firefighting water supply and suppression"
+  },
+  foam: {
+    zh: "油类、化工等 B 类及 A 类火灾的泡沫灭火配置",
+    en: "Foam extinguishing provision for Class B liquid-fuel and Class A fires"
+  },
   "hydraulic-rescue-tools": {
     zh: "交通事故、建筑倒塌等抢险救援中的破拆与扩张作业",
     en: "Forcible entry and spreading work in road-traffic and collapse rescue"

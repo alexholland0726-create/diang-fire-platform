@@ -86,11 +86,14 @@ export default function ProductDetailView({
   }\n${t.selectedConfig}：${selectedName}`;
 
   // 参数行里没有实际内容的（空值或占位话）不显示。
-  const specs = parseSpecs(product.specs).filter(
+  const specsText = locale === "en" && product.specsEn ? product.specsEn : product.specs;
+  const specs = parseSpecs(specsText).filter(
     (row) => row.value && !row.value.startsWith("待提供")
   );
-  const configLine = specValue(product.specs, "配置");
-  const materialLine = specValue(product.specs, "材料") || specValue(product.specs, "材质");
+  const configLine = specValue(specsText, locale === "en" ? "Configuration" : "配置");
+  const materialLine =
+    specValue(specsText, locale === "en" ? "Material" : "材料") ||
+    specValue(specsText, "材质");
   const configChips = configLine
     ? configLine
         .split(/[、，,]/)

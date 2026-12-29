@@ -35,6 +35,8 @@ export type ProductRecord = {
   /** 二级子类受控词表 key（lib/taxonomy.ts）；服务器后台产品为空，靠 id 映射表补。 */
   subcategoryKey: string;
   specs: string;
+  /** 英文参数表（2026-12-29 第一批补全起）；旧产品为空，详情页英文回落 specs。 */
+  specsEn: string;
   referencePrice: string;
   sourceUrl: string;
   sourceDocument: string;
@@ -58,6 +60,7 @@ export type ProductInput = {
   subcategoryEn: string;
   subcategoryKey?: string;
   specs: string;
+  specsEn?: string;
   referencePrice: string;
   sourceUrl: string;
   sourceDocument: string;
@@ -174,6 +177,7 @@ function normalizeStore(store: Partial<Store>): Store {
     subcategoryZh: product.subcategoryZh || "",
     subcategoryEn: product.subcategoryEn || "",
     subcategoryKey: product.subcategoryKey || "",
+    specsEn: product.specsEn || "",
     brand: product.brand || "",
     referencePrice: product.referencePrice || "",
     sourceUrl: product.sourceUrl || "",
@@ -337,6 +341,7 @@ export function createProduct(input: ProductInput) {
     subcategoryEn: input.subcategoryEn,
     subcategoryKey: input.subcategoryKey || "",
     specs: input.specs,
+    specsEn: input.specsEn || "",
     referencePrice: input.referencePrice,
     sourceUrl: input.sourceUrl,
     sourceDocument: input.sourceDocument,
@@ -366,6 +371,7 @@ export function updateProduct(id: number, input: ProductInput) {
   store.products[index] = {
     ...store.products[index],
     ...input,
+    specsEn: input.specsEn ?? store.products[index].specsEn ?? "",
     updatedAt: new Date().toISOString()
   };
   writeStore(store);
