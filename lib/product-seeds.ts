@@ -1612,9 +1612,9 @@ export const productSeeds: ProductStoredRecord[] = [
     specsEn: "Jaw opening: 182 mm\nTheoretical cutting force: 1,389 kN / 141.6 t\nWeight (incl. battery): approx. 21.6 kg\nRating: NFPA 1960 A8 B8 C7 D9 E9 F4\nSelection notes: size the cutting force to the section and strength of the material to be cut; the battery platform is shared with Pentheon spreaders and rams, so confirm battery and charger quantities for set orders",
     sourceUrl: "https://www.holmatro.com/app/uploads/2026/01/F0004715_0008.pdf",
     sourceDocument: "Holmatro 官方目录 PDF（F0004715_0008）PCU50 参数页",
-    imageSourceUrl: "A 档：Holmatro 官网公开图 1024×683，授权待品牌确认；预览期外链品牌/经销商图，本地文件 public/product-images/batch1/ 待浏览器上传后换本地路径",
-    imageUrl: "https://www.holmatro.com/app/uploads/2026/06/50021318-1-1024x683.webp",
-    images: ["https://www.holmatro.com/app/uploads/2026/06/50021318-1-1024x683.webp"]
+    imageSourceUrl: "A 档：Holmatro 官网公开图 1024×683，授权待品牌确认；本地图 public/product-images/batch1/",
+    imageUrl: "/product-images/batch1/109-holmatro-pcu50.jpg",
+    images: ["/product-images/batch1/109-holmatro-pcu50.jpg"]
   }),
   product({
     id: 110,
@@ -1632,9 +1632,9 @@ export const productSeeds: ProductStoredRecord[] = [
     specsEn: "Spreading distance: 725 mm\nMax. spreading force: 280 kN / 28.6 t\nEN 13204 minimum spreading force: 43 kN / 4.4 t\nSelection notes: size by required spreading travel and minimum spreading force, not maximum force alone; configure as a set with cutter and ram on the same battery platform",
     sourceUrl: "https://www.holmatro.com/app/uploads/2026/01/F0004715_0008.pdf",
     sourceDocument: "Holmatro 官方目录 PDF（F0004715_0008）PSP40 参数页",
-    imageSourceUrl: "A 档：Holmatro 官网公开图 1024×683，授权待品牌确认；预览期外链品牌/经销商图，本地文件 public/product-images/batch1/ 待浏览器上传后换本地路径",
-    imageUrl: "https://www.holmatro.com/app/uploads/2026/06/50021320-1024x683.webp",
-    images: ["https://www.holmatro.com/app/uploads/2026/06/50021320-1024x683.webp"]
+    imageSourceUrl: "A 档：Holmatro 官网公开图 1024×683，授权待品牌确认；本地图 public/product-images/batch1/",
+    imageUrl: "/product-images/batch1/110-holmatro-psp40.jpg",
+    images: ["/product-images/batch1/110-holmatro-psp40.jpg"]
   }),
   product({
     id: 111,
@@ -1652,9 +1652,9 @@ export const productSeeds: ProductStoredRecord[] = [
     specsEn: "Max. cutting force: 885 kN\nMax. spreading force: 1,500 kN\nSpreading distance: 475 mm\nCutter opening: 400 mm\nRound steel cutting capacity: Ø40 mm\nWeight: 23.5 kg\nOperating pressure: 700 bar\nProtection class: IP58\nDimensions: 980×266×253 mm\nRating: NFPA 1960 A8/B9/C9/D9/E9/F5; EN 13204 1J-2K-3K-4K-5K\nPart no.: 92-30-35\nSelection notes: a combi tool saves space but single-function performance is below dedicated cutters/spreaders; confirm the division of roles when configuring a vehicle-rescue set",
     sourceUrl: "https://mcprod.lukas.com/en/sc-758-e3-battery-combi-tool",
     sourceDocument: "LUKAS 官网 SC 758 e3 产品页",
-    imageSourceUrl: "A 档：LUKAS 官网图 600×400，授权待品牌确认；预览期外链品牌/经销商图，本地文件 public/product-images/batch1/ 待浏览器上传后换本地路径",
-    imageUrl: "https://lukas.com/rescue/media/image/d6/c1/4a/SC758-E3_03_MDDS6BpHT8B7H97_600x600.jpg",
-    images: ["https://lukas.com/rescue/media/image/d6/c1/4a/SC758-E3_03_MDDS6BpHT8B7H97_600x600.jpg"]
+    imageSourceUrl: "A 档：LUKAS 官网图 600×400，授权待品牌确认；本地图 public/product-images/batch1/",
+    imageUrl: "/product-images/batch1/111-lukas-sc758e3.jpg",
+    images: ["/product-images/batch1/111-lukas-sc758e3.jpg"]
   }),
   product({
     id: 112,
@@ -1672,9 +1672,9 @@ export const productSeeds: ProductStoredRecord[] = [
     specsEn: "Power output: 4.8 kW\nDisplacement: 93.6 cm³ (two-stroke)\nMax. cutting depth: 125 mm\nBlade diameter: max. 350 mm\nArbor size: 25.4 mm\nWeight: 11 kg\nDimensions: 695×214×444 mm\nSound power level: 115 dB(A)\nSelection notes: match the blade to the material (concrete/metal); the Rescue version guard differs from the general-purpose version, so state Rescue in the inquiry",
     sourceUrl: "https://www.husqvarna.com/za/power-cutters/k970-rescue/?article=967635601",
     sourceDocument: "Husqvarna 官网 K 970 Rescue 产品页（公制版）",
-    imageSourceUrl: "B 档：经销商目录图 800×800，授权待品牌确认；预览期外链品牌/经销商图，本地文件 public/product-images/batch1/ 待浏览器上传后换本地路径",
-    imageUrl: "https://toolman.ie/cdn/shop/products/Husqvarna-k970-rescue-power-cutter-HC210-0426.png?crop=center&height=1200&v=1529257698&width=1200",
-    images: ["https://toolman.ie/cdn/shop/products/Husqvarna-k970-rescue-power-cutter-HC210-0426.png?crop=center&height=1200&v=1529257698&width=1200"]
+    imageSourceUrl: "B 档：经销商目录图 800×800，授权待品牌确认；本地图 public/product-images/batch1/",
+    imageUrl: "/product-images/batch1/112-husqvarna-k970-rescue.jpg",
+    images: ["/product-images/batch1/112-husqvarna-k970-rescue.jpg"]
   }),
   product({
     id: 113,
@@ -1692,9 +1692,9 @@ export const productSeeds: ProductStoredRecord[] = [
     specsEn: "Displacement: 72.2 cm³\nPower: 3.90 kW\nWeight: 10.2 kg\nCutting wheel: 350 mm class\nMax. cutting depth: 125 mm\nNote: general-purpose cut-off machine, not a fire-service certified rescue version\nSelection notes: for dedicated fire-rescue configuration choose a rescue-version cutter first; inquire this model for construction cutting use",
     sourceUrl: "https://www.stihl.ca/en/p/cut-off-machines-ts-500i-2016",
     sourceDocument: "STIHL 官网 TS 500i 产品页",
-    imageSourceUrl: "A 档：STIHL 官方 DAM 图 960×786，授权待品牌确认；预览期外链品牌/经销商图，本地文件 public/product-images/batch1/ 待浏览器上传后换本地路径",
-    imageUrl: "https://dam.stihl.cloud/celum-assets/ImageWEBP960px/39840_T-TS-K001.webp",
-    images: ["https://dam.stihl.cloud/celum-assets/ImageWEBP960px/39840_T-TS-K001.webp"]
+    imageSourceUrl: "A 档：STIHL 官方 DAM 图 960×786，授权待品牌确认；本地图 public/product-images/batch1/",
+    imageUrl: "/product-images/batch1/113-stihl-ts500i.jpg",
+    images: ["/product-images/batch1/113-stihl-ts500i.jpg"]
   }),
   product({
     id: 114,
@@ -1712,9 +1712,9 @@ export const productSeeds: ProductStoredRecord[] = [
     specsEn: "Length range: 37–58 in / 94–147 cm\nNet weight: 22.4 lb / 10.2 kg\nConstruction: 3 in aluminium tube, 2½ in threaded aluminium shaft, lock-ring square thread\nExtension: manual or pneumatic (air/CO2/nitrogen)\nWorking load: varies with length; system load chart at 4:1 safety factor is 21,750 lb / 9,866 kg at 2 ft, 20,000 lb / 9,072 kg at 4 ft, 14,125 lb / 6,407 kg at 6 ft\nSelection notes: choose the length class by support height and check the load at that length on the official load chart; confirm bases, heads and other accessories as a set",
     sourceUrl: "https://paratech.com/products/vsk/vehicle-stabilization-shoring/",
     sourceDocument: "Paratech 官网车辆稳定/顶撑产品页及 RSS 目录载荷表",
-    imageSourceUrl: "A 档：Paratech 官网场景图 1152×692，授权待品牌确认；预览期外链品牌/经销商图，本地文件 public/product-images/batch1/ 待浏览器上传后换本地路径",
-    imageUrl: "https://paratech.com/wp-content/uploads/2019/11/Acmethread-Strut-Hinged-Base-12-Stabilizing-Car.png",
-    images: ["https://paratech.com/wp-content/uploads/2019/11/Acmethread-Strut-Hinged-Base-12-Stabilizing-Car.png"]
+    imageSourceUrl: "A 档：Paratech 官网场景图 1152×692，授权待品牌确认；本地图 public/product-images/batch1/",
+    imageUrl: "/product-images/batch1/114-paratech-acmethread.jpg",
+    images: ["/product-images/batch1/114-paratech-acmethread.jpg"]
   }),
   product({
     id: 115,
@@ -1732,9 +1732,9 @@ export const productSeeds: ProductStoredRecord[] = [
     specsEn: "Length range: 72–116 in / 183–295 cm\nNet weight: 41 lb / 18.6 kg\nConstruction: 3½ in aluminium tube, 3 in threaded shaft\nExtension: manual or pneumatic\nWorking load: varies with length; load chart at 4:1 safety factor is 22,000 lb / 9,980 kg at 2–5 ft and decreases at longer lengths\nSelection notes: size by support height and the load at that length; confirm transport and deployment space for long struts",
     sourceUrl: "https://paratech.com/products/structural/structural-shoring/",
     sourceDocument: "Paratech 官网结构顶撑产品页及目录载荷表",
-    imageSourceUrl: "B 档：经销商目录图 1999×1545，授权待品牌确认；预览期外链品牌/经销商图，本地文件 public/product-images/batch1/ 待浏览器上传后换本地路径",
-    imageUrl: "https://rmh.cl/wp-content/uploads/2024/02/LongShore-Struts.png",
-    images: ["https://rmh.cl/wp-content/uploads/2024/02/LongShore-Struts.png"]
+    imageSourceUrl: "B 档：经销商目录图 1999×1545，授权待品牌确认；本地图 public/product-images/batch1/",
+    imageUrl: "/product-images/batch1/115-paratech-longshore.jpg",
+    images: ["/product-images/batch1/115-paratech-longshore.jpg"]
   }),
   product({
     id: 116,
@@ -1752,9 +1752,9 @@ export const productSeeds: ProductStoredRecord[] = [
     specsEn: "Length range: 25.2–35.0 in / 64.0–88.9 cm\nNet weight: 28.3 lb / 12.8 kg\nWorking load: 25,000 lb / 11,300 kg (4:1 safety factor)\nSelection notes: choose the hydraulic type when lifting under load is required and threaded struts for static shoring only; confirm accessories and bases as a set",
     sourceUrl: "https://paratech.com/products/vsk/hydra-fushion/",
     sourceDocument: "Paratech 官网 HydraFusion AutoShore 产品页",
-    imageSourceUrl: "A 档：Paratech 官网图 1152×692（HydraFusion 系列图），授权待品牌确认；预览期外链品牌/经销商图，本地文件 public/product-images/batch1/ 待浏览器上传后换本地路径",
-    imageUrl: "https://paratech.com/wp-content/uploads/2019/05/22-79HA10-Hydrafusion-HFS10-1152x692-1.png",
-    images: ["https://paratech.com/wp-content/uploads/2019/05/22-79HA10-Hydrafusion-HFS10-1152x692-1.png"]
+    imageSourceUrl: "A 档：Paratech 官网图 1152×692（HydraFusion 系列图），授权待品牌确认；本地图 public/product-images/batch1/",
+    imageUrl: "/product-images/batch1/116-paratech-hydrafusion.jpg",
+    images: ["/product-images/batch1/116-paratech-hydrafusion.jpg"]
   }),
   product({
     id: 117,
@@ -1772,9 +1772,9 @@ export const productSeeds: ProductStoredRecord[] = [
     specsEn: "Part no.: D020BA00 (red) / D020BA01 (black)\nRope diameter: 12.5–13 mm\nWeight: 600 g\nWorking load: 150 kg single person, 280 kg two-person rescue\nFeatures: anti-panic, AUTO-LOCK\nCertification: EN 341 type 2 class A, CE EN 12841 type C, ANSI Z359.9/3, NFPA 2500 General Use, GB/T 38230 II A, XF 494 FZL-X-T12.5/13\nSelection notes: rope diameter must match the descender; verify load and companion equipment per the instructions for two-person rescue",
     sourceUrl: "https://www.petzl.com/us/en/professional/products/rope-access-descenders/id-l/I-D-L_PRO_a2m1r000000ZgrUAAS.html",
     sourceDocument: "Petzl 官网 I'D L 产品页",
-    imageSourceUrl: "B 档：Petzl 官网 LowRes 图 600×1314，授权待品牌确认；预览期外链品牌/经销商图，本地文件 public/product-images/batch1/ 待浏览器上传后换本地路径",
-    imageUrl: "https://www.petzl.com/dw/image/v2/BLQG_PRD/on/demandware.static/-/Sites-petzl-master-catalog/default/dw63c370d4/media/product/D020BA00-ID-L_LowRes_0681r0000078VqfAAE.jpeg?sw=600",
-    images: ["https://www.petzl.com/dw/image/v2/BLQG_PRD/on/demandware.static/-/Sites-petzl-master-catalog/default/dw63c370d4/media/product/D020BA00-ID-L_LowRes_0681r0000078VqfAAE.jpeg?sw=600"]
+    imageSourceUrl: "B 档：Petzl 官网 LowRes 图 600×1314，授权待品牌确认；本地图 public/product-images/batch1/",
+    imageUrl: "/product-images/batch1/117-petzl-id-l.jpg",
+    images: ["/product-images/batch1/117-petzl-id-l.jpg"]
   }),
   product({
     id: 118,
@@ -1792,9 +1792,9 @@ export const productSeeds: ProductStoredRecord[] = [
     specsEn: "Part no.: B070AB00\nRope diameter: 10–13 mm\nWeight: 190 g\nLocking: locks when fall or uncontrolled descent exceeds 2 m/s\nCompanion loads: up to 140 kg single person with ASAP'SORBER 20/40; up to 250 kg two-person rescue with AXESS\nCertification: CE EN 12841 type A, CE EN 353-2, ANSI Z359.15, GB/T 24537, XF 494 FZL-Z-Q10/13 (all subject to companion-equipment conditions)\nSelection notes: must be used with the specified energy absorber/connectors; the device alone is not a complete fall-arrest system",
     sourceUrl: "https://www.petzl.com/fi/en/operators/products/mobile-fall-arresters/asap/ASAP_OPE_a2mTx000001RYUrIAO.html",
     sourceDocument: "Petzl 官网 ASAP 产品页",
-    imageSourceUrl: "B 档：经销商目录图 1570×1154，授权待品牌确认；预览期外链品牌/经销商图，本地文件 public/product-images/batch1/ 待浏览器上传后换本地路径",
-    imageUrl: "https://worksafegear.com.au/cdn/shop/files/B070AB00-ASAP_1570x.jpg?v=1781159188",
-    images: ["https://worksafegear.com.au/cdn/shop/files/B070AB00-ASAP_1570x.jpg?v=1781159188"]
+    imageSourceUrl: "B 档：经销商目录图 1570×1154，授权待品牌确认；本地图 public/product-images/batch1/",
+    imageUrl: "/product-images/batch1/118-petzl-asap.jpg",
+    images: ["/product-images/batch1/118-petzl-asap.jpg"]
   }),
   product({
     id: 119,
@@ -1812,9 +1812,9 @@ export const productSeeds: ProductStoredRecord[] = [
     specsEn: "Part no.: C071CB00 / C071CB01 / C071CB02 (sizes 0/1/2)\nWaist belt: 65–80 / 70–93 / 83–120 cm\nLeg loops: 44–59 / 47–62 / 50–65 cm\nHeight reference: 160–180 / 165–185 / 175–200 cm\nWeight: 1935 / 1975 / 2075 g\nCertification: CE EN 361, EN 813, EN 358, ANSI Z359.11, ANSI Z459.1, CSA Z259.10, NFPA 2500 class 3, GB 6095 Q-W-Z\nSelection notes: choose the size by waist and height; inquire as a system together with descender, fall arrester and connectors",
     sourceUrl: "https://www.petzl.com/se/en/professional/products/rope-access-harnesses/avao-international-version/AVAO-version-internationale_PRO_a2m680000004L5SAAU.html",
     sourceDocument: "Petzl 官网 AVAO International Version 产品页",
-    imageSourceUrl: "B 档：经销商转官网 LowRes 图 618×1200，授权待品牌确认；预览期外链品牌/经销商图，本地文件 public/product-images/batch1/ 待浏览器上传后换本地路径",
-    imageUrl: "https://cdn11.bigcommerce.com/s-g5r31xgxtx/images/stencil/1280x1280/products/2089/7414/C071CB00-AVAO-INT_LowRes__47061.1736953546.jpg?c=1?imbypass=on",
-    images: ["https://cdn11.bigcommerce.com/s-g5r31xgxtx/images/stencil/1280x1280/products/2089/7414/C071CB00-AVAO-INT_LowRes__47061.1736953546.jpg?c=1?imbypass=on"]
+    imageSourceUrl: "B 档：经销商转官网 LowRes 图 618×1200，授权待品牌确认；本地图 public/product-images/batch1/",
+    imageUrl: "/product-images/batch1/119-petzl-avao.jpg",
+    images: ["/product-images/batch1/119-petzl-avao.jpg"]
   }),
   product({
     id: 120,
@@ -1832,9 +1832,9 @@ export const productSeeds: ProductStoredRecord[] = [
     specsEn: "Jump height: up to 16 m\nDimensions: 350×350×170 cm\nInflation time: approx. 30 s\nRecovery time: approx. 10 s\nWeight (incl. air cylinder): 55 kg\nFolded size: 87×52×44 cm\nOperating pressure: 0.37 bar\nTest pressure: 0.48 bar\nTemperature range: -20/+50 °C\nStandard: EN 14151-3 (stated as approved in official data)\nSelection notes: choose SP16/SP25 class by building height; confirm deployment area, inflation air source and crew training together; for emergency rescue only, not for training jump demonstrations",
     sourceUrl: "https://vetter.de/images/content/downloads/produktbroschueren/Vetter_SC_PG_Product_Sheet_EN99MkP0ZgeDifU.pdf",
     sourceDocument: "Vetter 官方 Safety Cushion 产品资料 PDF",
-    imageSourceUrl: "B 档：经销商目录图 600×600，授权待品牌确认；预览期外链品牌/经销商图，本地文件 public/product-images/batch1/ 待浏览器上传后换本地路径",
-    imageUrl: "https://cdn.quable.com/dumont-securite/8a7338c8-ca41-4e01-9701-front/thumbnail/764099-sp16-croix-noire-jpg.jpg",
-    images: ["https://cdn.quable.com/dumont-securite/8a7338c8-ca41-4e01-9701-front/thumbnail/764099-sp16-croix-noire-jpg.jpg"]
+    imageSourceUrl: "B 档：经销商目录图 600×600，授权待品牌确认；本地图 public/product-images/batch1/",
+    imageUrl: "/product-images/batch1/120-vetter-sp16.jpg",
+    images: ["/product-images/batch1/120-vetter-sp16.jpg"]
   }),
   product({
     id: 121,
@@ -1852,9 +1852,9 @@ export const productSeeds: ProductStoredRecord[] = [
     specsEn: "Jump height: up to 25 m\nDimensions: 460×460×240 cm\nInflation time: approx. 60 s\nRecovery time: approx. 20 s\nWeight (incl. air cylinder): 83.2 kg\nFolded size: 110×63×45 cm\nOperating pressure: 0.48 bar\nTest pressure: 0.62 bar\nStandard: EN 14151-3 (stated as tested based on the standard in official data)\nSelection notes: choose the class by building height; the deployment area must fit the 4.6 m square cushion plus safety margin; for emergency rescue only, not for training jump demonstrations",
     sourceUrl: "https://vetter.de/images/content/downloads/produktbroschueren/Vetter_SC_PG_Product_Sheet_EN99MkP0ZgeDifU.pdf",
     sourceDocument: "Vetter 官方 Safety Cushion 产品资料 PDF",
-    imageSourceUrl: "B 档：经销商目录图 1000×602，授权待品牌确认；预览期外链品牌/经销商图，本地文件 public/product-images/batch1/ 待浏览器上传后换本地路径",
-    imageUrl: "https://kauppa.teknosafe.fi/wp-content/uploads/2025/01/hyppytyyny.jpg.webp",
-    images: ["https://kauppa.teknosafe.fi/wp-content/uploads/2025/01/hyppytyyny.jpg.webp"]
+    imageSourceUrl: "B 档：经销商目录图 1000×602，授权待品牌确认；本地图 public/product-images/batch1/",
+    imageUrl: "/product-images/batch1/121-vetter-sp25.jpg",
+    images: ["/product-images/batch1/121-vetter-sp25.jpg"]
   }),
   product({
     id: 122,
@@ -1872,9 +1872,9 @@ export const productSeeds: ProductStoredRecord[] = [
     specsEn: "Length: adjustable approx. 1647–2010 mm\nFolded length: approx. 1200 mm\nWidth: approx. 432 mm\nWeight: 8 kg\nLoad capacity: 227 kg\nConstruction: aluminium frame with HDPE panels\nSelection notes: configure with restraints and head/neck immobilization; check stowage dimensions in the ambulance or transfer vehicle",
     sourceUrl: "https://fernonorden.com/products/stabilization-and-fixation/spineboard-scoop/scoop-exl-stretcher-yellow",
     sourceDocument: "Ferno 区域官网 Scoop EXL 产品页（参数多源一致，落单前以官方说明书版次为准）",
-    imageSourceUrl: "B 档：经销商目录图 1080×1080，授权待品牌确认；预览期外链品牌/经销商图，本地文件 public/product-images/batch1/ 待浏览器上传后换本地路径",
-    imageUrl: "https://sands.ca/cdn/shop/files/scoop-ferno-exl-8053338.jpg?v=1768216207&width=1080",
-    images: ["https://sands.ca/cdn/shop/files/scoop-ferno-exl-8053338.jpg?v=1768216207&width=1080"]
+    imageSourceUrl: "B 档：经销商目录图 1080×1080，授权待品牌确认；本地图 public/product-images/batch1/",
+    imageUrl: "/product-images/batch1/122-ferno-scoop-exl.jpg",
+    images: ["/product-images/batch1/122-ferno-scoop-exl.jpg"]
   }),
   product({
     id: 123,
@@ -1892,9 +1892,9 @@ export const productSeeds: ProductStoredRecord[] = [
     specsEn: "Part no.: 1500028400\nDimensions: 304.8×304.8×15.9 mm\nWeight: 5.35 kg\nBack pressure: min. 1.72 bar / 25 psi\nMedia: liquids and gases\nService life: reusable, up to 15 years\nPackaging: 35×35×8 cm, incl. Teflon sheet and shielded storage bag\nSelection notes: only for magnetically attractable metal surfaces; for non-magnetic surfaces or large damage use sealing bags / strap-on solutions instead",
     sourceUrl: "https://products.vetter.de/en/Magnaseal/1500028600",
     sourceDocument: "Vetter 官方产品站 MAGNASEAL 页及 datasheet",
-    imageSourceUrl: "A 档：Vetter 官方产品站图 3000×2001（MAGNASEAL L 图，S/L 同系列），授权待品牌确认；预览期外链品牌/经销商图，本地文件 public/product-images/batch1/ 待浏览器上传后换本地路径",
-    imageUrl: "https://products.vetter.de/media/18/a3/52/1723120846/240507_Vetter_MagnaSeal_L_01.png?ts=1725952051",
-    images: ["https://products.vetter.de/media/18/a3/52/1723120846/240507_Vetter_MagnaSeal_L_01.png?ts=1725952051"]
+    imageSourceUrl: "A 档：Vetter 官方产品站图 3000×2001（MAGNASEAL L 图，S/L 同系列），授权待品牌确认；本地图 public/product-images/batch1/",
+    imageUrl: "/product-images/batch1/123-vetter-magnaseal.jpg",
+    images: ["/product-images/batch1/123-vetter-magnaseal.jpg"]
   }),
   product({
     id: 124,
@@ -1912,9 +1912,9 @@ export const productSeeds: ProductStoredRecord[] = [
     specsEn: "Dimensions: 61.5×30×2 cm\nSealing area: 50×30 cm\nSealing pressure: 14 m water column\nOperating pressure: 1.5 bar\nBag weight: 6.9 kg\nSelection notes: size the sealing area to the damage; confirm foot pump/air source, ratchet straps and sealing plate as a set, and state the required set configuration in the inquiry",
     sourceUrl: "https://products.vetter.de/en/Leak-sealing-bags/SW10128",
     sourceDocument: "Vetter 官方产品站 Leak Sealing Bags 页（规格表参数经经销商表交叉核对）",
-    imageSourceUrl: "B 档：经销商目录图 1000×707，授权待品牌确认；预览期外链品牌/经销商图，本地文件 public/product-images/batch1/ 待浏览器上传后换本地路径",
-    imageUrl: "https://foppa.ch/wp-content/uploads/2023/03/231340a-3.jpg",
-    images: ["https://foppa.ch/wp-content/uploads/2023/03/231340a-3.jpg"]
+    imageSourceUrl: "B 档：经销商目录图 1000×707，授权待品牌确认；本地图 public/product-images/batch1/",
+    imageUrl: "/product-images/batch1/124-vetter-ld5030s.jpg",
+    images: ["/product-images/batch1/124-vetter-ld5030s.jpg"]
   }),
   product({
     id: 125,
@@ -1932,9 +1932,9 @@ export const productSeeds: ProductStoredRecord[] = [
     specsEn: "Part no.: 1482000900\nPipe diameter: 20–40 cm / 8–16 in\nOperating pressure: 1.5 bar / 21.75 psi\nTest pressure: 1.95 bar / 28.5 psi\nTest counter-pressure: 5 m water column / 7.25 psi\nCylinder length: 65.5 cm\nWeight: approx. 3.5 kg\nSelection notes: choose the size class by pipe diameter; distinguish in-pipe sealing from surface leak sealing when configuring",
     sourceUrl: "https://www.idexfiresafety.com/rdk-20-40-fs-pipe-sealing-bag",
     sourceDocument: "IDEX Fire Safety（Vetter 母公司）RDK 20/40 FS 产品页",
-    imageSourceUrl: "A 档：IDEX 官方图 905×720（FS 系列图），授权待品牌确认；预览期外链品牌/经销商图，本地文件 public/product-images/batch1/ 待浏览器上传后换本地路径",
-    imageUrl: "https://media.idexcorp.com/transform/Base/6e314911-064b-43ab-9945-d7a8575d45af/FS-Pipe-Sealing-Bag",
-    images: ["https://media.idexcorp.com/transform/Base/6e314911-064b-43ab-9945-d7a8575d45af/FS-Pipe-Sealing-Bag"]
+    imageSourceUrl: "A 档：IDEX 官方图 905×720（FS 系列图），授权待品牌确认；本地图 public/product-images/batch1/",
+    imageUrl: "/product-images/batch1/125-vetter-rdk2040fs.jpg",
+    images: ["/product-images/batch1/125-vetter-rdk2040fs.jpg"]
   }),
   product({
     id: 126,
@@ -1952,9 +1952,9 @@ export const productSeeds: ProductStoredRecord[] = [
     specsEn: "Agent: ABC dry chemical (monoammonium phosphate)\nAgent capacity: 10 lb / 4.54 kg\nUL/ULC rating: 4-A:80-B:C\nDischarge time: 21 s\nMax. effective range: 6.1 m\nCharged weight: 7.73 kg\nDimensions (H×W×D): 521×210×133 mm\nOperating temperature: -54 to 49 °C\nPart no.: 436500 (domestic) / 442662 (international)\nCertification note: fire extinguishers are CCC mandatory-certification products in China; verify the CCC certificate and model match before supply. UL/EN ratings do not replace CCC\nSelection notes: determine quantity and placement by fire class and protected area; plan refilling, annual inspection and brackets/cabinets together",
     sourceUrl: "https://fireresq-documents.s3.amazonaws.com/fireresq/BRK-SPEC-AS438735.pdf",
     sourceDocument: "ANSUL SENTRY 干粉手提式灭火器官方 datasheet（Johnson Controls，Form F-90178-21）",
-    imageSourceUrl: "B 档：经销商目录图 700×700，授权待品牌确认；预览期外链品牌/经销商图，本地文件 public/product-images/batch1/ 待浏览器上传后换本地路径",
-    imageUrl: "https://profireandsafety.com/cdn/shop/files/ansul-fire-extinguisher-default-title-10lb-ansul-sentry-aa10s-abc-dry-chemical-fire-extinguisher-31569597366437_b04f2c95-faaf-44d7-9180-f697b7af124e.webp?v=1771287198&width=700",
-    images: ["https://profireandsafety.com/cdn/shop/files/ansul-fire-extinguisher-default-title-10lb-ansul-sentry-aa10s-abc-dry-chemical-fire-extinguisher-31569597366437_b04f2c95-faaf-44d7-9180-f697b7af124e.webp?v=1771287198&width=700"]
+    imageSourceUrl: "B 档：经销商目录图 700×700，授权待品牌确认；本地图 public/product-images/batch1/",
+    imageUrl: "/product-images/batch1/126-ansul-sentry-aa10s.jpg",
+    images: ["/product-images/batch1/126-ansul-sentry-aa10s.jpg"]
   }),
   product({
     id: 127,
@@ -1972,9 +1972,9 @@ export const productSeeds: ProductStoredRecord[] = [
     specsEn: "Agent: carbon dioxide\nAgent capacity: 10 lb / 4.5 kg\nUL/ULC rating: 10-B:C\nMax. effective range: 1.8 m\nCharged weight: 12.1 kg\nDischarge time: 8.7 s\nHeight: 540 mm\nCylinder diameter: 175 mm\nOperating pressure: 124 bar\nOperating temperature: -30 to 49 °C\nCertification note: fire extinguishers are CCC mandatory-certification products in China; verify the CCC certificate and model match before supply. UL/EN ratings do not replace CCC\nSelection notes: prefer residue-free CO2 for electrical areas; the range is short, so place units close to the protected equipment and train users",
     sourceUrl: "https://docs.johnsoncontrols.com/specialhazards/api/khub/documents/O6t6uNwH2wFdeyHtf9AWLQ/content",
     sourceDocument: "ANSUL SENTRY CO2 官方 datasheet（Johnson Controls）",
-    imageSourceUrl: "B 档：经销商目录图 700×700，授权待品牌确认；预览期外链品牌/经销商图，本地文件 public/product-images/batch1/ 待浏览器上传后换本地路径",
-    imageUrl: "https://www.steelfire.com/UserFiles/Products/AN_CD10A.png",
-    images: ["https://www.steelfire.com/UserFiles/Products/AN_CD10A.png"]
+    imageSourceUrl: "B 档：经销商目录图 700×700，授权待品牌确认；本地图 public/product-images/batch1/",
+    imageUrl: "/product-images/batch1/127-ansul-sentry-cd10a1.jpg",
+    images: ["/product-images/batch1/127-ansul-sentry-cd10a1.jpg"]
   }),
   product({
     id: 128,
@@ -1992,9 +1992,9 @@ export const productSeeds: ProductStoredRecord[] = [
     specsEn: "Agent: FORAY ABC dry chemical\nAgent capacity: 8.5 lb / 3.7 kg\nUL/ULC rating: 4-A:40-B:C\nDischarge time: 15 s\nFlow rate: 0.50 lb/s (0.22 kg/s)\nOperation: cartridge-operated\nCertification note: fire extinguishers are CCC mandatory-certification products in China; verify the CCC certificate and model match before supply. UL/EN ratings do not replace CCC\nSelection notes: choose RED LINE industrial grade for high-risk industrial points; cartridge and refill maintenance differ from stored-pressure types, so confirm servicing arrangements in the inquiry",
     sourceUrl: "https://www.ansul.be/producten/poederblussers/?attachment_id=759&download_file=1",
     sourceDocument: "ANSUL RED LINE 手提式灭火器 datasheet（Models 5/10/20/30）",
-    imageSourceUrl: "B 档：经销商目录图 700×700（CR 防腐版外观图），授权待品牌确认；预览期外链品牌/经销商图，本地文件 public/product-images/batch1/ 待浏览器上传后换本地路径",
-    imageUrl: "https://www.steelfire.com/UserFiles/Products/AN_CR-I-A-10-G.png",
-    images: ["https://www.steelfire.com/UserFiles/Products/AN_CR-I-A-10-G.png"]
+    imageSourceUrl: "B 档：经销商目录图 700×700（CR 防腐版外观图），授权待品牌确认；本地图 public/product-images/batch1/",
+    imageUrl: "/product-images/batch1/128-ansul-redline-ia10g.jpg",
+    images: ["/product-images/batch1/128-ansul-redline-ia10g.jpg"]
   }),
   product({
     id: 129,
@@ -2012,9 +2012,9 @@ export const productSeeds: ProductStoredRecord[] = [
     specsEn: "Diameter: 64/65 mm (2½ in class)\nWeight: 0.47 kg/m (excluding couplings)\nAverage short-length burst pressure: 48 bar\nMax. recommended working pressure: 22.5 bar (or coupling limit, whichever is lower)\nTemperature range: -20 to +50 °C\nColour: red (standard)\nSelection notes: coupling type must match existing equipment; state coupling type and length per length in the inquiry; working pressure is the lower of hose and coupling limits",
     sourceUrl: "http://www.angusfire.co.uk/sector/industrial",
     sourceDocument: "Angus Fire 官网工业板块页及 Duraline datasheet 参数表",
-    imageSourceUrl: "A 档：Angus Fire 官网图 1080×1080，授权待品牌确认；预览期外链品牌/经销商图，本地文件 public/product-images/batch1/ 待浏览器上传后换本地路径",
-    imageUrl: "https://images.squarespace-cdn.com/content/v1/63f7311b915ceb19b1b51217/1699519473464-HA78OP98MQ8DJ6QZZGJD/1005_Duraline-Covered-Fire-Hose_TN-f.jpg?format=1500w",
-    images: ["https://images.squarespace-cdn.com/content/v1/63f7311b915ceb19b1b51217/1699519473464-HA78OP98MQ8DJ6QZZGJD/1005_Duraline-Covered-Fire-Hose_TN-f.jpg?format=1500w"]
+    imageSourceUrl: "A 档：Angus Fire 官网图 1080×1080，授权待品牌确认；本地图 public/product-images/batch1/",
+    imageUrl: "/product-images/batch1/129-angus-duraline.jpg",
+    images: ["/product-images/batch1/129-angus-duraline.jpg"]
   }),
   product({
     id: 130,
@@ -2032,9 +2032,9 @@ export const productSeeds: ProductStoredRecord[] = [
     specsEn: "Flow: 70–200 gpm (260–760 l/min)\nInlet: 1.5 in / 38 mm\nPressure: 100 psi / 7 bar\nWeight: 6 lb / 2.721 kg\nControl: slide valve; fog teeth\nCertification: NFPA / FM (as stated on the official page)\nSelection notes: check the flow class against pump capacity and hose diameter; state the inlet thread type in the inquiry",
     sourceUrl: "https://www.taskforcetips.com/productsearch/product_details.cfm?product=HM-V&ProductGroup=Mid-Matic%20Series",
     sourceDocument: "Task Force Tips 官网 HM-V 产品页",
-    imageSourceUrl: "A 档：TFT 官网图 2000×2000，授权待品牌确认；预览期外链品牌/经销商图，本地文件 public/product-images/batch1/ 待浏览器上传后换本地路径",
-    imageUrl: "https://tft.com/wp-content/uploads/2025/05/hm-v_00-10.png",
-    images: ["https://tft.com/wp-content/uploads/2025/05/hm-v_00-10.png"]
+    imageSourceUrl: "A 档：TFT 官网图 2000×2000，授权待品牌确认；本地图 public/product-images/batch1/",
+    imageUrl: "/product-images/batch1/130-tft-hmv.jpg",
+    images: ["/product-images/batch1/130-tft-hmv.jpg"]
   }),
   product({
     id: 131,
@@ -2052,9 +2052,9 @@ export const productSeeds: ProductStoredRecord[] = [
     specsEn: "Inlet: 1½ in\nFlow settings: 30-60-95-125 GPM (115-230-360-475 lpm) at 100/75 psi (7/5 bar)\nAt CE 6 bar: 100-200-300-450 LPM\nFog angle: wide fog min. 110°\nBody: Pyrolite\nFeature: flush without shutting down\nSelection notes: choose the flow calibration for your supply pressure (US psi / CE bar); state the inlet thread type in the inquiry",
     sourceUrl: "https://www.akronbrass.com/1-1-2-turbojet-nozzle-with-pistol-grip",
     sourceDocument: "Akron Brass 官网 Turbojet Style 1720 产品页",
-    imageSourceUrl: "B 档：经销商目录图 600×600，授权待品牌确认；预览期外链品牌/经销商图，本地文件 public/product-images/batch1/ 待浏览器上传后换本地路径",
-    imageUrl: "https://fire-end.com/cdn/shop/products/new--1720--red.jpg?v=1680585014&width=720",
-    images: ["https://fire-end.com/cdn/shop/products/new--1720--red.jpg?v=1680585014&width=720"]
+    imageSourceUrl: "B 档：经销商目录图 600×600，授权待品牌确认；本地图 public/product-images/batch1/",
+    imageUrl: "/product-images/batch1/131-akron-turbojet1720.jpg",
+    images: ["/product-images/batch1/131-akron-turbojet1720.jpg"]
   }),
   product({
     id: 132,
@@ -2072,9 +2072,9 @@ export const productSeeds: ProductStoredRecord[] = [
     specsEn: "Type: fluorine-free, no intentionally added PFAS\nProportioning: 3% (3:97)\nApplication: Class B hydrocarbon fuels; not for polar solvents\nSpecific gravity: 1.060–1.100\npH: 6.5–7.5\nFreezing point: -5 °C\nStorage temperature: 1.7–49 °C\nShelf life: 20 years in original packaging / recommended equipment\nPackaging: 20 L pail / 200 L drum / 1000 L tote\nStandards: UL 162, ULC S564, FM 5130, EN 1568 Part 3, ICAO B/C (as stated in the datasheet)\nSelection notes: do not select this concentrate for polar-solvent fires; proportioning must match the proportioner setting, and storage temperature/shelf life belong in the maintenance plan",
     sourceUrl: "https://www.perimeter-solutions.com/wp-content/uploads/2025/04/SOLB-RE-HEALING-RF3_202504-8-Letter.pdf",
     sourceDocument: "Perimeter Solutions 官方 SOLBERG RE-HEALING RF3 datasheet",
-    imageSourceUrl: "B 档：经销商目录图 1200×1200，授权待品牌确认；预览期外链品牌/经销商图，本地文件 public/product-images/batch1/ 待浏览器上传后换本地路径",
-    imageUrl: "https://cdn11.bigcommerce.com/s-mw2ustcglh/images/stencil/1280w/products/1629/3950/solberg-re-healing-rf3-3-percent-class-b-foam-concentrate-02__62918.1638994644.jpg?c=1",
-    images: ["https://cdn11.bigcommerce.com/s-mw2ustcglh/images/stencil/1280w/products/1629/3950/solberg-re-healing-rf3-3-percent-class-b-foam-concentrate-02__62918.1638994644.jpg?c=1"]
+    imageSourceUrl: "B 档：经销商目录图 1200×1200，授权待品牌确认；本地图 public/product-images/batch1/",
+    imageUrl: "/product-images/batch1/132-solberg-rf3.jpg",
+    images: ["/product-images/batch1/132-solberg-rf3.jpg"]
   }),
   product({
     id: 133,
@@ -2092,9 +2092,9 @@ export const productSeeds: ProductStoredRecord[] = [
     specsEn: "Water flow class: 250–4000 l/min\nMax. pressure: 16 bar\nSeries proportioning rates: 0.5%, 1%, 3%, 3+3%, 6%\nSeries water flow range: 70–25,000 l/min\nSelection notes: size by system design flow and concentrate proportioning rate; fixed systems must be designed, installed and accepted by qualified units — this site provides equipment inquiry and referral, not engineering works",
     sourceUrl: "https://www.firedos.com/stationary-fire-protection/proportioners-stationary",
     sourceDocument: "FireDos 官网固定式比例混合器产品页",
-    imageSourceUrl: "A 档：FireDos 官网图 500×375，授权待品牌确认；预览期外链品牌/经销商图，本地文件 public/product-images/batch1/ 待浏览器上传后换本地路径",
-    imageUrl: "https://www.firedos.de/files/en/271/fd4000-3-s.png?89653",
-    images: ["https://www.firedos.de/files/en/271/fd4000-3-s.png?89653"]
+    imageSourceUrl: "A 档：FireDos 官网图 500×375，授权待品牌确认；本地图 public/product-images/batch1/",
+    imageUrl: "/product-images/batch1/133-firedos-fd4000.jpg",
+    images: ["/product-images/batch1/133-firedos-fd4000.jpg"]
   }),
   product({
     id: 134,
@@ -2112,8 +2112,8 @@ export const productSeeds: ProductStoredRecord[] = [
     specsEn: "Proportioning: 0.1%–1.0% (mop-up 0.25%, initial suppression 0.5%, fire-brake 0.75%, protection 1.0%)\nAppearance: clear, light yellow liquid\nSpecific gravity: 1.000–1.040\npH: 7.0–8.5\nFreezing point: -3 °C\nStorage temperature: -3 to 49 °C\nShelf life: 10 years or more in original packaging / recommended equipment\nStandards: USDA Forest Service QPL 5100-307b, NFPA 1150 (as stated in the datasheet)\nSelection notes: low proportioning for Class A fires; do not interchange or co-store with Class B concentrates; different concentrates must not be mixed",
     sourceUrl: "https://www.perimeter-solutions.com/wp-content/uploads/2022/01/PERI_Firebrake_FoamConcentrate_Datasheet-APAC_v1.pdf",
     sourceDocument: "Perimeter Solutions 官方 SOLBERG FIRE-BRAKE 3150A datasheet",
-    imageSourceUrl: "B 档：经销商目录图 1200×1200，授权待品牌确认；预览期外链品牌/经销商图，本地文件 public/product-images/batch1/ 待浏览器上传后换本地路径",
-    imageUrl: "https://cdn11.bigcommerce.com/s-mw2ustcglh/images/stencil/1280w/products/1628/3946/solberg-fire-brake-class-a-foam-concentrate-02__59017.1638994644.jpg?c=1",
-    images: ["https://cdn11.bigcommerce.com/s-mw2ustcglh/images/stencil/1280w/products/1628/3946/solberg-fire-brake-class-a-foam-concentrate-02__59017.1638994644.jpg?c=1"]
+    imageSourceUrl: "B 档：经销商目录图 1200×1200，授权待品牌确认；本地图 public/product-images/batch1/",
+    imageUrl: "/product-images/batch1/134-solberg-firebrake.jpg",
+    images: ["/product-images/batch1/134-solberg-firebrake.jpg"]
   })
 ];

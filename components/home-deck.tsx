@@ -4,6 +4,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
+import BrandVideo from "@/components/brand-video";
 import { fwStrings } from "@/lib/framework";
 import type { Locale } from "@/lib/site";
 
@@ -295,6 +296,9 @@ export default function HomeDeck({ locale, heroImage, chapters, scenarios }: Hom
           />
         ))}
       </div>
+
+      {/* 品牌片：7 屏滚动之后、页脚之前，懒加载不抢首屏 */}
+      <BrandVideo locale={locale} />
 
       <SiteFooter locale={locale} />
     </>
