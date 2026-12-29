@@ -389,6 +389,28 @@ a {
 }
 
 /* ============================================================
+   首页品牌片（7 屏滚动之后、页脚之前；浅色克制，不抢首屏）
+   ============================================================ */
+.fw-brand-film { position: relative; z-index: 44; background: #f6f6f4; color: #1c1c1e; padding: 88px 0 96px; }
+.fw-brand-film-kicker { display: block; font-size: 14px; font-weight: 700; letter-spacing: .2em; color: #191878; }
+.fw-brand-film-title { margin-top: 12px; font-size: clamp(28px, 4vw, 42px); line-height: 1.2; letter-spacing: 0; }
+.fw-brand-film-sub { margin-top: 14px; max-width: 720px; font-size: 16px; line-height: 1.7; color: #4a4a4f; }
+.fw-brand-film-frame { position: relative; margin-top: 36px; aspect-ratio: 16 / 9; background: #101014; overflow: hidden; }
+.fw-brand-film-video { display: block; width: 100%; height: 100%; object-fit: cover; }
+.fw-brand-film-play {
+  position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%);
+  width: 64px; height: 64px; border-radius: 50%; border: 0; cursor: pointer;
+  display: flex; align-items: center; justify-content: center;
+  background: #e60013; color: #fff;
+}
+.fw-brand-film-play svg { margin-left: 3px; }
+.fw-brand-film-play:focus-visible { outline: 3px solid #191878; outline-offset: 3px; }
+@media (max-width: 640px) {
+  .fw-brand-film { padding: 56px 0 64px; }
+  .fw-brand-film-frame { margin-top: 24px; }
+}
+
+/* ============================================================
    炭灰页脚（v12/v19/v23 定稿）
    ============================================================ */
 .fw-footer { position: relative; z-index: 45; background: #232323; color: #e8e8e8; overflow: hidden; }
