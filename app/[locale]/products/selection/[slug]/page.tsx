@@ -4,7 +4,7 @@ import { notFound } from "next/navigation";
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
 import { listProducts } from "@/lib/db";
-import { DISPLAY_GROUPS, displayName, displaySummary, fwStrings } from "@/lib/framework";
+import { DISPLAY_GROUPS, displayBrand, displayName, displaySummary, fwStrings } from "@/lib/framework";
 import { selectionSlotBySlug } from "@/lib/selection-slots";
 import { NOINDEX_METADATA, companyShortName, pageMetadata, truncateDescription } from "@/lib/seo";
 import { productSubcategoryKey } from "@/lib/taxonomy";
@@ -181,7 +181,7 @@ export default function SelectionSlotPage({
                     </Link>
                     <div className="fw-prod-body">
                       <span className="fw-prod-brand">
-                        {product.brand ||
+                        {displayBrand(product, locale) ||
                           (isZh ? product.categoryNameZh : product.categoryNameEn)}
                       </span>
                       <h3>{displayName(product, locale)}</h3>

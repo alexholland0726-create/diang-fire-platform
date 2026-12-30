@@ -94,7 +94,7 @@ export const DISPLAY_GROUPS: DisplayGroup[] = [
     nameEn: "Detection, Search, Comms and Lighting",
     categoryNamesZh: ["气体检测", "侦检搜救"],
     thumb: "/site-images/card-gas-detection.jpg",
-    chipsZh: ["固定式气体探测器", "火焰探测器", "热成像", "生命探测/侦检", "照明排烟", "通信指挥"],
+    chipsZh: ["气体探测报警", "火焰探测器", "热成像", "生命探测/侦检", "照明排烟", "通信指挥"],
     chipsEn: ["Fixed gas detectors", "Flame detectors", "Thermal imaging", "Life detection", "Lighting and ventilation", "Communications"],
     introZh: "气体与火焰检测、热成像、生命探测、照明排烟与通信指挥，先侦检、再处置。",
     introEn: "Gas and flame detection, thermal imaging, life detection, lighting, ventilation and command communications — detect first, then act."
@@ -355,4 +355,29 @@ export function displaySummary(product: ProductRecord, locale: Locale): string {
   return locale === "en"
     ? product.summaryEn || product.summaryZh
     : product.summaryZh || product.summaryEn;
+}
+
+/**
+ * 英文页品牌显示：品牌常为「MSA 梅思安」「霍尼韦尔 Honeywell」式中英并写，
+ * 英文版只留非中文段；纯中文品牌无英文段时返回空串（不露中文、不编造译名）。
+ */
+export function displayBrand(product: ProductRecord, locale: Locale): string {
+  const brand = (product.brand || "").trim();
+  if (locale !== "en" || !brand) return brand;
+  return brand
+    .split(/\s+/)
+    .filter((part) => !/[\u4e00-\u9fff]/.test(part))
+    .join(" ");
+}
+
+/** 参数来源显示：英文版只显示 sourceDocumentEn，缺失或含中文时隐藏该行。 */
+export function displaySourceDocument(
+  product: ProductRecord,
+  locale: Locale
+): string {
+  if (locale === "en") {
+    const en = (product.sourceDocumentEn || "").trim();
+    return en && !/[\u4e00-\u9fff]/.test(en) ? en : "";
+  }
+  return (product.sourceDocument || "").trim();
 }

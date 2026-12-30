@@ -5,7 +5,9 @@ import Image from "next/image";
 import Link from "next/link";
 import { InquiryForm } from "@/components/inquiry-form";
 import {
+  displayBrand,
   displayName,
+  displaySourceDocument,
   displaySummary,
   fwStrings,
   groupForProduct,
@@ -51,6 +53,8 @@ export default function ProductDetailView({
   const isZh = locale === "zh";
   const name = displayName(product, locale);
   const summary = displaySummary(product, locale);
+  const brand = displayBrand(product, locale);
+  const sourceDocument = displaySourceDocument(product, locale);
   // 一级大类 + 二级子类（受控词表）；词表没有时回落到数据分类名/自由文本子类。
   const group = groupForProduct(product);
   const subDef = subcategoryDef(productSubcategoryKey(product));
@@ -193,8 +197,8 @@ export default function ProductDetailView({
 
         <div className="fw-info-col stagger">
           <p className="label fw-brandline">
-            {product.brand}
-            {product.brand ? " · " : ""}
+            {brand}
+            {brand ? " · " : ""}
             {categoryName}
           </p>
           <h1 className="t-2">{name}</h1>
@@ -215,10 +219,10 @@ export default function ProductDetailView({
               <dt>{t.selectedConfig}</dt>
               <dd>{selectedName}</dd>
             </div>
-            {product.brand ? (
+            {brand ? (
               <div>
                 <dt>{t.brand}</dt>
-                <dd>{product.brand}</dd>
+                <dd>{brand}</dd>
               </div>
             ) : null}
             {categoryName ? (
@@ -249,10 +253,10 @@ export default function ProductDetailView({
           <h2 className="t-3">{t.specsTitle}</h2>
           <table className="fw-spec-table">
             <tbody>
-              {product.brand ? (
+              {brand ? (
                 <tr>
                   <th>{t.brand}</th>
-                  <td>{product.brand}</td>
+                  <td>{brand}</td>
                 </tr>
               ) : null}
               {product.sku ? (
@@ -279,6 +283,12 @@ export default function ProductDetailView({
               ))}
             </tbody>
           </table>
+          {sourceDocument ? (
+            <p className="mt-3 text-sm text-[#7a716d]">
+              {locale === "zh" ? "参数来源：" : "Specification source: "}
+              {sourceDocument}
+            </p>
+          ) : null}
         </div>
       </section>
 
@@ -400,7 +410,7 @@ export default function ProductDetailView({
                     )}
                   </Link>
                   <div className="fw-sc-body">
-                    <span className="fw-sc-brand">{item.brand}</span>
+                    <span className="fw-sc-brand">{displayBrand(item, locale)}</span>
                     <h3>{displayName(item, locale)}</h3>
                     <p>{displaySummary(item, locale)}</p>
                     <Link

@@ -3,7 +3,7 @@ import Link from "next/link";
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
 import { listProducts } from "@/lib/db";
-import { displayName, displaySummary, fwStrings, productsForGroup, resolveGroupKey } from "@/lib/framework";
+import { displayBrand, displayName, displaySummary, fwStrings, productsForGroup, resolveGroupKey } from "@/lib/framework";
 import { getDisplayGroups } from "@/lib/framework-server";
 import { companyShortName, pageMetadata } from "@/lib/seo";
 import { productSubcategoryKey, resolveSubcategoryKey, subcategoriesForGroup } from "@/lib/taxonomy";
@@ -70,7 +70,7 @@ export function generateMetadata({
   const subName = sub ? (isZh ? sub.nameZh : sub.nameEn) : "";
   const head = sub
     ? `${subName} · ${groupName}`
-    : group
+    : group || legacyFire
       ? groupName
       : t.catalogTitle;
   const pageSuffix = page > 1 ? (isZh ? `（第 ${page} 页）` : ` (Page ${page})`) : "";
@@ -80,7 +80,11 @@ export function generateMetadata({
     locale,
     path: "/products",
     query: query.toString() || undefined,
-    title: `${head}${pageSuffix} | ${t.catalogTitle} | ${companyShortName(locale)}`,
+    // 无类目时 head 本身就是 catalogTitle，只留一份，避免「产品中心 | 产品中心」重复。
+    title:
+      group || legacyFire
+        ? `${head}${pageSuffix} | ${t.catalogTitle} | ${companyShortName(locale)}`
+        : `${head}${pageSuffix} | ${companyShortName(locale)}`,
     description:
       group || legacyFire
         ? filtered.length > 0
@@ -301,7 +305,7 @@ export default function ProductsPage({
                   </Link>
                   <div className="fw-prod-body">
                     <span className="fw-prod-brand">
-                      {product.brand || (isZh ? product.categoryNameZh : product.categoryNameEn)}
+                      {displayBrand(product, locale) || (isZh ? product.categoryNameZh : product.categoryNameEn)}
                     </span>
                     <h3>{displayName(product, locale)}</h3>
                     <p>{displaySummary(product, locale)}</p>
