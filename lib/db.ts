@@ -1,6 +1,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { productSeeds } from "@/lib/product-seeds";
+import { PRODUCT_EN_OVERLAY } from "@/lib/product-en-overlay";
 
 const dataDir = process.env.DIANG_DATA_DIR || path.join(process.cwd(), "data");
 const storePath = path.join(dataDir, "diang-data.json");
@@ -40,6 +41,8 @@ export type ProductRecord = {
   referencePrice: string;
   sourceUrl: string;
   sourceDocument: string;
+  /** 英文版参数来源（目录名英译）；缺失时英文页不显示来源行，不露中文。 */
+  sourceDocumentEn?: string;
   imageSourceUrl: string;
   imageUrl: string;
   images: string[];
@@ -64,6 +67,7 @@ export type ProductInput = {
   referencePrice: string;
   sourceUrl: string;
   sourceDocument: string;
+  sourceDocumentEn?: string;
   imageSourceUrl: string;
   imageUrl: string;
   images?: string[];
@@ -172,20 +176,31 @@ function normalizeStore(store: Partial<Store>): Store {
     (product) => !productSeeds.some((seed) => seed.id === product.id)
   );
 
-  const products = [...seededProducts, ...customProducts].map((product) => ({
-    ...product,
-    subcategoryZh: product.subcategoryZh || "",
-    subcategoryEn: product.subcategoryEn || "",
-    subcategoryKey: product.subcategoryKey || "",
-    specsEn: product.specsEn || "",
-    brand: product.brand || "",
-    referencePrice: product.referencePrice || "",
-    sourceUrl: product.sourceUrl || "",
-    sourceDocument: product.sourceDocument || "",
-    imageSourceUrl: product.imageSourceUrl || "",
-    imageUrl: product.imageUrl || "",
-    images: product.images || (product.imageUrl ? [product.imageUrl] : [])
-  }));
+  const products = [...seededProducts, ...customProducts].map((product) => {
+    // 旧产品英文覆盖层（lib/product-en-overlay.ts）：种子旧 78 款补 specsEn，
+    // 服务器后台 30 款补 nameEn/summaryEn/specsEn。仅当原字段为空或含中文时
+    // 才用覆盖层，后台已填的合格英文不被覆盖。
+    const overlay = PRODUCT_EN_OVERLAY[product.id];
+    const pickEn = (current: string | undefined, fallback: string | undefined) =>
+      current && !/[\u4e00-\u9fff]/.test(current) ? current : fallback || current || "";
+    return {
+      ...product,
+      nameEn: pickEn(product.nameEn, overlay?.nameEn),
+      summaryEn: pickEn(product.summaryEn, overlay?.summaryEn),
+      subcategoryZh: product.subcategoryZh || "",
+      subcategoryEn: product.subcategoryEn || "",
+      subcategoryKey: product.subcategoryKey || "",
+      specsEn: pickEn(product.specsEn, overlay?.specsEn),
+      brand: product.brand || "",
+      referencePrice: product.referencePrice || "",
+      sourceUrl: product.sourceUrl || "",
+      sourceDocument: product.sourceDocument || "",
+      sourceDocumentEn: pickEn(product.sourceDocumentEn, overlay?.sourceDocumentEn),
+      imageSourceUrl: product.imageSourceUrl || "",
+      imageUrl: product.imageUrl || "",
+      images: product.images || (product.imageUrl ? [product.imageUrl] : [])
+    };
+  });
 
   const inquiries = (store.inquiries || []).map((inquiry) => ({
     ...inquiry,
@@ -345,6 +360,7 @@ export function createProduct(input: ProductInput) {
     referencePrice: input.referencePrice,
     sourceUrl: input.sourceUrl,
     sourceDocument: input.sourceDocument,
+    sourceDocumentEn: input.sourceDocumentEn || "",
     imageSourceUrl: input.imageSourceUrl,
     imageUrl: input.imageUrl,
     images: input.images || (input.imageUrl ? [input.imageUrl] : []),
@@ -372,6 +388,8 @@ export function updateProduct(id: number, input: ProductInput) {
     ...store.products[index],
     ...input,
     specsEn: input.specsEn ?? store.products[index].specsEn ?? "",
+    sourceDocumentEn:
+      input.sourceDocumentEn ?? store.products[index].sourceDocumentEn ?? "",
     updatedAt: new Date().toISOString()
   };
   writeStore(store);

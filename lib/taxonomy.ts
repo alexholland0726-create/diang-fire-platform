@@ -95,7 +95,11 @@ export const SUBCATEGORIES: SubcategoryDef[] = [
     selectionEn: "Match to medium, pressure and breach shape; configure with protective suits, respiratory protection and decontamination as one hazmat workflow" },
 
   // 5 侦检搜救·通信照明（已有气体/火焰检测，其余为选型询价空类目）
-  { key: "gas-detector", group: "detect", nameZh: "固定式气体探测器", nameEn: "Fixed Gas Detectors" },
+  { key: "gas-detector", group: "detect", nameZh: "气体探测报警", nameEn: "Gas Detection",
+    scopeZh: "固定式与便携式气体探测报警装备，适用于工业场所可燃/有毒气体监测与个人气体防护。",
+    scopeEn: "Fixed and portable gas detection and alarm equipment for combustible/toxic gas monitoring and personal gas protection in industrial facilities.",
+    selectionZh: "固定式按点位与联动要求选型，便携式按气体组合与采样方式选型；可燃气体探测报警供货前逐款核对 CCC 证书",
+    selectionEn: "Fixed units by monitoring points and alarm integration, portables by gas combination and sampling method; verify CCC certificates per unit for combustible-gas detection" },
   { key: "flame-detector", group: "detect", nameZh: "火焰探测器", nameEn: "Flame Detectors" },
   { key: "thermal-imaging", group: "detect", nameZh: "热成像", nameEn: "Thermal Imaging",
     scopeZh: "消防热像仪，适用于火场搜救、火点定位与余火排查。",

@@ -4,7 +4,7 @@
 
 import type { Metadata } from "next";
 import type { ProductRecord } from "@/lib/db";
-import { displayName, displaySummary, groupForProduct } from "@/lib/framework";
+import { displayBrand, displayName, displaySummary, groupForProduct } from "@/lib/framework";
 import { site, type Locale } from "@/lib/site";
 
 // canonical / OG / sitemap 的绝对地址基准。正式域名见 DESIGN.md 与登录路由默认值；
@@ -149,7 +149,7 @@ export function productCategoryName(product: ProductRecord, locale: Locale): str
 /** 产品页标题：「品牌 型号/名称 · 类别 | 上海帝昂实业」（名称已含品牌时不重复）。 */
 export function productTitle(product: ProductRecord, locale: Locale): string {
   const name = displayName(product, locale).trim();
-  const brand = product.brand?.trim();
+  const brand = displayBrand(product, locale);
   // 品牌常为「MSA 梅思安」式中英并写、名称以其中一段开头（如「MSA M8-1800」），
   // 任一段已在名称开头出现就不再拼品牌，避免「MSA 梅思安 MSA M8-1800」式重复。
   const brandParts = brand ? brand.split(/\s+/).filter((part) => part.length >= 2) : [];
@@ -192,7 +192,9 @@ export function productJsonLd(product: ProductRecord, locale: Locale) {
     ...(summary ? { description: summary } : {}),
     url: localizedUrl(locale, `/products/${product.id}`),
     ...(images.length ? { image: images } : {}),
-    ...(product.brand ? { brand: { "@type": "Brand", name: product.brand } } : {}),
+    ...(displayBrand(product, locale)
+      ? { brand: { "@type": "Brand", name: displayBrand(product, locale) } }
+      : {}),
     ...(product.sku ? { sku: product.sku } : {}),
     category: productCategoryName(product, locale),
     inLanguage: locale === "en" ? "en" : "zh-CN"

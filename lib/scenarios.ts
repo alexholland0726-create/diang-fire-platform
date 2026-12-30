@@ -116,8 +116,36 @@ const SUBCATEGORY_SCENARIOS: Record<string, ScenarioText> = {
     en: "Class D fire extinguishing provision for metalworking and metal storage areas"
   },
   "gas-detector": {
-    zh: "工业场所固定点位的可燃/有毒气体监测配置",
-    en: "Fixed-point combustible and toxic gas monitoring in industrial facilities"
+    zh: "工业场所固定点位监测与便携巡检、有限空间作业的气体探测报警配置",
+    en: "Gas detection and alarm provision for fixed-point monitoring, portable inspection and confined-space work in industrial facilities"
+  },
+  "thermal-imaging": {
+    zh: "火场搜救、火点定位与余火排查的热成像配置",
+    en: "Thermal imaging provision for fireground search and rescue, fire location and overhaul"
+  },
+  "life-detection": {
+    zh: "倒塌搜救被困人员定位与危化、放射现场侦检配置",
+    en: "Life detection for collapse search and recon provision for hazmat and radiological incidents"
+  },
+  "lighting-ventilation": {
+    zh: "火场与夜间救援照明、建筑火灾排烟与地下空间通风配置",
+    en: "Lighting for firegrounds and night rescue, plus smoke ventilation and below-grade air movement"
+  },
+  communications: {
+    zh: "消防队伍日常通信、现场指挥联络与爆炸危险环境通信配置",
+    en: "Fire-service daily communications, incident command links and communications in explosive atmospheres"
+  },
+  transfer: {
+    zh: "危化液体泄漏输转、回收与临时收集暂存配置",
+    en: "Transfer, recovery and temporary collection of spilled hazardous liquids"
+  },
+  decontamination: {
+    zh: "危化事故现场人员与装备洗消配置",
+    en: "Personnel and equipment decontamination at hazmat incidents"
+  },
+  containment: {
+    zh: "泄漏扩散围堵控制与污染物吸附收集配置",
+    en: "Spill containment and absorbent collection of pollutants"
   },
   "flame-detector": {
     zh: "工业场所火焰监测与火灾报警联动配置",
@@ -179,8 +207,12 @@ const GROUP_SCENARIOS: Record<string, ScenarioText> = {
     en: "Incipient-fire extinguishing provision; confirm applicable fire classes with sales"
   },
   detect: {
-    zh: "工业场所气体与火焰监测报警配置",
-    en: "Gas and flame detection and alarm provision in industrial facilities"
+    zh: "侦检搜救、通信照明与气体火焰监测报警配置",
+    en: "Detection and search, communications and lighting, and gas/flame monitoring provision"
+  },
+  decon: {
+    zh: "危化泄漏输转、围堵收集与现场洗消处置配置",
+    en: "Hazardous-liquid transfer, containment and on-site decontamination provision"
   },
   ind: {
     zh: "工业作业场所的个人安全防护配置",
